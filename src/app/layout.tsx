@@ -143,6 +143,13 @@ const localBusinessSchema = {
         "https://www.google.com/maps/place/SGK+Software+Development/",
         "https://clutch.co/profile/sgk-software-development"
     ],
+    "owns": {
+        "@type": "SoftwareApplication",
+        "name": "Renigen AI",
+        "url": "https://www.renigen.app/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11"
+    },
     "priceRange": "€€",
     "areaServed": { "@type": "Country", "name": "Greece" },
     "knowsAbout": [

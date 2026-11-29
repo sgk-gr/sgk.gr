@@ -64,6 +64,7 @@
 - [AI Agents για E-Commerce & E-Shop Support](https://www.sgk.gr/ai-agents-ecommerce): Omnichannel AI υποστήριξη σε Website Chat, WhatsApp, Instagram & Messenger με live tracking αποστολών courier (ACS, BoxNow, Speedex, Γενική) και αυτοματοποίηση επιστροφών.
 - [Live Video AI Agents & Ψηφιακοί Υπάλληλοι (24/7 WebRTC)](https://www.sgk.gr/order-ai-agent): Διαδραστικοί ψηφιακοί υπάλληλοι με ζωντανό video WebRTC, οπτική ταυτοποίηση KYC με κάμερα και άμεση σύνδεση με ERP/CRM. Setup 500€, μηνιαία πλάνα από 150€/μήνα.
 - [Custom AI Agents για Επιχειρήσεις (Όλες οι Υπηρεσίες)](https://www.sgk.gr/ai-agents): Ολοκληρωμένη επισκόπηση δυνατοτήτων agentic automation, multi-agent pipelines και δωρεάν αρχικής αξιολόγησης.
+- [Renigen AI - Autonomous AI Video Desktop Studio](https://www.renigen.app/): Παγκόσμιο Native Desktop Studio αυτόνομης σκηνοθεσίας, μοντάζ, 1-pass lip-sync UGC και Vision QA βίντεο για Windows (και σύντομα macOS), αναπτυγμένο από την SGK Digital.
 
 ---
 

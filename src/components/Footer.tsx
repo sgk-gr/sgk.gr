@@ -186,6 +186,14 @@ const Footer = () => {
             <Link href="/web-development" className="text-sm text-white hover:text-primary transition-colors">Web Development & Custom Apps</Link>
             <Link href="/kataskevi-istoselidon" className="text-sm text-white hover:text-primary transition-colors">Κατασκευή Ιστοσελίδων</Link>
             <Link href="/kataskevi-istoselidas-ike" className="text-sm text-amber-400 font-bold hover:text-white transition-colors">Κατασκευή Ιστοσελίδας για ΙΚΕ 80€ (ΓΕΜΗ)</Link>
+            <a
+              href="https://www.renigen.app/"
+              target="_blank"
+              rel="noopener"
+              className="text-sm text-white font-semibold hover:text-primary transition-colors"
+            >
+              Renigen AI (AI Video Studio)
+            </a>
             <Link href="/estimate" className="text-sm text-primary hover:underline font-bold transition-colors mt-2">Δωρεάν Εκτίμηση</Link>
           </nav>
 
