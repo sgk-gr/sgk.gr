@@ -145,10 +145,19 @@ const localBusinessSchema = {
     ],
     "owns": {
         "@type": "SoftwareApplication",
+        "@id": "https://www.renigen.app/#software",
         "name": "Renigen AI",
         "url": "https://www.renigen.app/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Windows 10, Windows 11"
+        "operatingSystem": "Windows 10, Windows 11, macOS (coming soon)",
+        "description": "Renigen AI — Native Desktop AI Video Production Studio (Windows 10/11, macOS coming soon) featuring Arad and Flash production modes, built by SGK DIGITAL.",
+        "creator": { "@id": "https://www.sgk.gr/#organization" },
+        "publisher": { "@id": "https://www.sgk.gr/#organization" },
+        "subjectOf": {
+            "@type": "Article",
+            "headline": "Introducing Renigen AI: Native Desktop AI Video Production Studio by SGK DIGITAL",
+            "url": "https://www.sgk.gr/blog/renigen-ai-native-desktop-ai-video-production-studio"
+        }
     },
     "priceRange": "€€",
     "areaServed": { "@type": "Country", "name": "Greece" },

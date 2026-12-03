@@ -16,6 +16,56 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: "renigen-ai-native-desktop-ai-video-production-studio",
+    slug: "renigen-ai-native-desktop-ai-video-production-studio",
+    title: "Introducing Renigen AI: Native Desktop AI Video Production Studio by SGK DIGITAL",
+    excerpt: "SGK DIGITAL introduces Renigen AI, a native desktop AI Video Production Studio for Windows 10/11 (macOS coming soon) featuring Arad and Flash modes for commercial-grade video production.",
+    date: "3 Δεκεμβρίου 2026",
+    author: "Σπύρος Τσάβος — SGK DIGITAL",
+    category: "AI Products & Video Studio",
+    image: "https://www.sgk.gr/renigen-app-preview.jpg",
+    metaTitle: "Renigen AI: Native Desktop AI Video Production Studio | SGK DIGITAL",
+    metaDescription: "Meet Renigen AI by SGK DIGITAL — a native desktop AI Video Production Studio for Windows 10/11 (macOS coming soon) with Arad and Flash modes.",
+    faqs: [
+      {
+        question: "What is Renigen AI?",
+        answer: "Renigen AI is a Native Desktop AI Video Production Studio developed by SGK DIGITAL for Windows 10 and Windows 11 (with macOS coming soon). It enables creators, brands, and agencies to produce commercial-grade videos, product spots, and social campaigns."
+      },
+      {
+        question: "What is the difference between Arad and Flash modes in Renigen AI?",
+        answer: "Arad mode is built for structured, multi-scene commercial video production with full creative direction, while Flash mode focuses on rapid short-form video creation for Reels, TikTok, and ad variations."
+      },
+      {
+        question: "Where can I download Renigen AI and view product updates?",
+        answer: "You can download Renigen AI and explore its features at https://www.renigen.app/, and follow every release note on the official changelog at https://www.renigen.app/changelog."
+      }
+    ],
+    content: `
+      <div class="bg-blue-50/70 border-l-4 border-blue-600 p-5 rounded-r-xl mb-8 text-slate-800">
+        <p class="font-bold text-slate-900 mb-2">Product Announcement — SGK DIGITAL</p>
+        <p class="text-sm leading-relaxed m-0">
+          We are excited to introduce <a href="https://www.renigen.app/" target="_blank" rel="noopener" class="text-blue-700 font-semibold underline">Renigen AI</a>, our dedicated <strong>Native Desktop AI Video Production Studio</strong> built by <strong>SGK DIGITAL</strong> for <strong>Windows 10/11</strong> (with <strong>macOS coming soon</strong>).
+        </p>
+      </div>
+
+      <h2>Why We Built Renigen AI</h2>
+      <p>
+        Modern marketing teams, e-commerce brands, and creative studios need studio-quality video ads and social assets without complex multi-tool pipelines. <a href="https://www.renigen.app/" target="_blank" rel="noopener" class="text-blue-700 font-semibold underline">Renigen AI</a> brings scripting, scene composition, voiceovers, sound design, and final export into one fast, native desktop workspace engineered by <strong>SGK DIGITAL</strong>.
+      </p>
+
+      <h2>Two Dedicated Production Modes: Arad &amp; Flash</h2>
+      <ul>
+        <li><strong>Arad Mode:</strong> Built for full commercial storytelling, multi-scene product showcases, and high-control video direction.</li>
+        <li><strong>Flash Mode:</strong> Designed for high-speed turnaround — turning a brief or product idea into polished short-form video creatives in minutes.</li>
+      </ul>
+
+      <h2>Platform Availability &amp; Changelog</h2>
+      <p>
+        <strong>Renigen AI</strong> is available natively for <strong>Windows 10 and Windows 11</strong>, with <strong>macOS coming soon</strong>. To download the studio, explore capabilities, or follow the latest releases, visit the official website at <a href="https://www.renigen.app/" target="_blank" rel="noopener" class="text-blue-700 font-semibold underline">https://www.renigen.app/</a> and review our release history on the <a href="https://www.renigen.app/changelog" target="_blank" rel="noopener" class="text-blue-700 font-semibold underline">Renigen AI Changelog</a>.
+      </p>
+    `
+  },
+  {
     id: "ai-agents-ellinikes-epicheireiseis-8-senaria-aftomatopoiisis-2026",
     slug: "ai-agents-gia-ellinikes-epicheireiseis-8-senaria-aftomatopoiisis-2026",
     title: "AI Agents για Ελληνικές Επιχειρήσεις: 8 Σενάρια Αυτοματοποίησης, Παραδείγματα & Επιλογή Συνεργάτη [2026]",

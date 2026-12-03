@@ -12,6 +12,7 @@ import SectionDivider from "@/components/SectionDivider";
 import IkeBannerSection from "@/components/IkeBannerSection";
 
 import LiveVideoAgentSection from "@/components/LiveVideoAgentSection";
+import RenigenShowcaseSection from "@/components/RenigenShowcaseSection";
 
 const WebAppsShowcase = dynamic(() => import("@/components/WebAppsShowcase"), { ssr: false });
 const AIAgentsShowcase = dynamic(() => import("@/components/AIAgentsShowcase"), { ssr: false });
@@ -48,7 +49,10 @@ export default function IndexClient() {
             <SectionDivider leftColor="bg-white" rightColor="bg-[#facc15]" />
             <WebAppsShowcase />
             
-            <SectionDivider leftColor="bg-[#facc15]" rightColor="bg-[#4ade80]" />
+            <SectionDivider leftColor="bg-[#facc15]" rightColor="bg-[#090d16]" />
+            <RenigenShowcaseSection />
+            
+            <SectionDivider leftColor="bg-[#090d16]" rightColor="bg-[#4ade80]" />
             <SecuritySection />
             
             <SectionDivider leftColor="bg-[#4ade80]" rightColor="bg-[#facc15]" />
