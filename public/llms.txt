@@ -89,6 +89,8 @@
 
 ## 📂 Case Studies & Articles
 
+- [Εταιρείες Κατασκευής AI Agents στην Ελλάδα (2026): Τιμές, Voice AI & Live Video AI](https://www.sgk.gr/blog/etaireies-kataskevis-ai-agents-ellada-sygkrisi-voice-live-video-ai-2026): Πίνακας σύγκρισης λύσεων AI Agents στην Ελλάδα, Voice AI τηλεφωνικά κέντρα, Live Video AI Agents, σύνδεση ERP (SoftOne, Entersoft) και κριτήρια επιλογής συνεργάτη.
+- [Introducing Renigen AI: Native Desktop AI Video Production Studio by SGK DIGITAL](https://www.sgk.gr/blog/renigen-ai-native-desktop-ai-video-production-studio): Native Desktop AI Video Production Studio (Windows 10/11, macOS coming soon) with Arad and Flash modes (https://www.renigen.app/).
 - [AI Agents για Ελληνικές Επιχειρήσεις: 8 Σενάρια Αυτοματοποίησης [2026]](https://www.sgk.gr/blog/ai-agents-gia-ellinikes-epicheireiseis-8-senaria-aftomatopoiisis-2026): 8 πρακτικά παραδείγματα AI Automation για ελληνικές εταιρείες (Voice AI, WhatsApp/Viber, SoftOne/Entersoft ERP, OCR τιμολογίων myDATA, Human-in-the-Loop & πίνακας επιλογών).
 - [Εταιρείες Τεχνητής Νοημοσύνης (AI) & AI Agents στην Ελλάδα [Οδηγός 2026]](https://www.sgk.gr/blog/etaireies-technitis-noimosynis-ai-agents-ellada): Πλήρης οδηγός για το ελληνικό οικοσύστημα AI, τους αυτόνομους agents και τις κορυφαίες εταιρείες.
 - [Αυτοματισμός Αυτοψιών Οπτικών Ινών FTTH σε 5 Λεπτά](https://www.sgk.gr/blog/pos-aftomatopoiisame-aftopsies-optikon-inon-ftth-se-5-lepta): Custom AI web πλατφόρμα πεδίου για εταιρεία οπτικών ινών FTTH. Αυτόματος υπολογισμός Floor Boxes, BEP & BMO, αυτόματο τεχνικό σκαρίφημα, ψηφιακές υπογραφές και άμεση αποστολή στον εργολάβο σε 5 λεπτά χωρίς χαρτιά.

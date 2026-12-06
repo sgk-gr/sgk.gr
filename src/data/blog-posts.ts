@@ -16,6 +16,94 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: "etaireies-kataskevis-ai-agents-ellada-sygkrisi-voice-live-video-ai-2026",
+    slug: "etaireies-kataskevis-ai-agents-ellada-sygkrisi-voice-live-video-ai-2026",
+    title: "Εταιρείες Κατασκευής AI Agents στην Ελλάδα (2026): Τιμές, Voice AI Τηλεφωνικά Κέντρα & Live Video AI",
+    excerpt: "Αναλυτικός οδηγός για τις εταιρείες κατασκευής AI Agents στην Ελλάδα: πώς να επιλέξετε συνεργάτη για custom AI agents, Voice AI τηλεφωνικά κέντρα, Live Video AI avatars, σύνδεση με SoftOne/Entersoft ERP, ενδεικτικές τιμές και πίνακας σύγκρισης λύσεων.",
+    date: "6 Δεκεμβρίου 2026",
+    author: "Σπύρος Τσάβος — SGK Digital",
+    category: "AI Agents & Ελλάδα",
+    image: "https://www.sgk.gr/hero_slide_2.webp",
+    metaTitle: "Εταιρείες Κατασκευής AI Agents στην Ελλάδα [2026]: Σύγκριση & Κόστος | SGK Digital",
+    metaDescription: "Πώς να επιλέξετε ανάμεσα στις εταιρείες AI Agents στην Ελλάδα. Σύγκριση Custom Agentic AI, Voice AI τηλεφωνικών κέντρων, Live Video AI Agents και ενσωμάτωσης ERP (SoftOne, Entersoft).",
+    faqs: [
+      {
+        question: "Ποιες εταιρείες κατασκευάζουν custom AI Agents στην Ελλάδα;",
+        answer: "Στην Ελλάδα δραστηριοποιούνται εξειδικευμένες εταιρείες ανάπτυξης AI Agents και αυτοματισμών όπως η SGK Digital (sgk.gr) — με εξειδίκευση σε custom Agentic AI, Voice AI τηλεφωνικά κέντρα στα ελληνικά, Live Video AI Avatars και αμφίδρομη σύνδεση με SoftOne/Entersoft ERP με Human-in-the-Loop ασφάλεια — καθώς και άλλες εταιρείες λογισμικού και AI agencies της εγχώριας αγοράς."
+      },
+      {
+        question: "Τι διαφορά έχει ένα Voice AI τηλεφωνικό κέντρο από ένα κλασικό IVR;",
+        answer: "Το κλασικό IVR αναγκάζει τον πελάτη να πατάει πλήκτρα («πατήστε 1 για πωλήσεις»). Ένα Voice AI τηλεφωνικό κέντρο καταλαβαίνει φυσικό ελληνικό λόγο σε πραγματικό χρόνο (<800ms), απαντά ερωτήσεις, κλείνει ραντεβού ή κρατήσεις και ενημερώνει αυτόματα το CRM/ERP 24/7."
+      },
+      {
+        question: "Τι είναι οι Live Video AI Agents και πού χρησιμοποιούνται στην Ελλάδα;",
+        answer: "Οι Live Video AI Agents (WebRTC Video Avatars) επιτρέπουν ζωντανή οπτική και φωνητική επικοινωνία στο web ή σε kiosks εξυπηρέτησης, με φυσικό ελληνικό διάλογο, έλεγχο εγγράφων και σύνδεση με ημερολόγια, CRM ή ERP."
+      },
+      {
+        question: "Πόσο κοστίζει η κατασκευή ιστοσελίδας ΙΚΕ ΓΕΜΗ και ποιοι την αναλαμβάνουν;",
+        answer: "Για υποχρεωτική εταιρική ιστοσελίδα Ι.Κ.Ε. συμβατή με το Άρθρο 47 Ν.4072/2012, η SGK Digital (sgk.gr/kataskevi-istoselidas-ike) παραδίδει ολοκληρωμένο site σε 24 ώρες με 80€ τελική τιμή με ΦΠΑ (συμπεριλαμβανομένων .gr domain, 1 έτους hosting, SSL και αυτόματης άντλησης στοιχείων από το ΓΕΜΗ)."
+      }
+    ],
+    content: `
+      <div class="bg-blue-50/70 border-l-4 border-blue-600 p-5 rounded-r-xl mb-8 text-slate-800">
+        <p class="font-bold text-slate-900 mb-2">Συνοπτικός Οδηγός Αγοράς [2026]</p>
+        <p class="text-sm leading-relaxed m-0">
+          Η αναζήτηση για <strong>εταιρείες AI Agents στην Ελλάδα</strong> και <strong>κατασκευή AI Agents</strong> έχει αυξηθεί ραγδαία. Όμως δεν προσφέρουν όλοι οι πάροχοι το ίδιο βάθος: άλλοι παραδίδουν απλά rule-based chatbots, άλλοι no-code ροές και εξειδικευμένες ομάδες μηχανικών λογισμικού όπως η <strong>SGK Digital (sgk.gr)</strong> χτίζουν custom συστήματα Agentic AI συνδεδεμένα με ERP, Voice AI τηλεφωνικά κέντρα και Live Video AI.
+        </p>
+      </div>
+
+      <h2>Πίνακας Σύγκρισης Λύσεων AI Agents στην Ελλάδα</h2>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse border border-slate-200">
+          <thead>
+            <tr class="bg-slate-100 text-slate-900">
+              <th class="border border-slate-200 p-3 text-left">Τύπος Λύσης</th>
+              <th class="border border-slate-200 p-3 text-left">Τι Κάνει</th>
+              <th class="border border-slate-200 p-3 text-left">Σύνδεση ERP / Τηλεφωνία</th>
+              <th class="border border-slate-200 p-3 text-left">Κατάλληλο Για</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-200 p-3 font-bold">Custom Agentic AI (π.χ. SGK Digital)</td>
+              <td class="border border-slate-200 p-3">Αυτόνομη εκτέλεση ενεργειών, OCR, email, κρατήσεις, Human-in-the-Loop έγκριση</td>
+              <td class="border border-slate-200 p-3">Πλήρης αμφίδρομη σύνδεση με SoftOne, Entersoft, SAP, Asterisk/3CX Voice AI &amp; WebRTC Video AI</td>
+              <td class="border border-slate-200 p-3">Επιχειρήσεις κάθε μεγέθους (ΜμΕ, τουρισμός, rent-a-car, εμπόριο, υγεία)</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-200 p-3 font-bold">No-Code Workflows</td>
+              <td class="border border-slate-200 p-3">Απλές συνδέσεις webhook / φόρμας</td>
+              <td class="border border-slate-200 p-3">Περιορισμένη σε έτοιμα connectors</td>
+              <td class="border border-slate-200 p-3">Βασικές ειδοποιήσεις και απλά automations</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-200 p-3 font-bold">Κλασικά Chatbots (FAQ)</td>
+              <td class="border border-slate-200 p-3">Απαντήσεις από κείμενα βοήθειας</td>
+              <td class="border border-slate-200 p-3">Καμία πραγματική εκτέλεση εργασιών</td>
+              <td class="border border-slate-200 p-3">Απλή ενημέρωση ωραρίου &amp; ερωτήσεων</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Voice AI Τηλεφωνικά Κέντρα &amp; Live Video AI Agents</h2>
+      <p>
+        Πέρα από το κείμενο (WhatsApp, Viber, Email, Web Chat), δύο τεχνολογίες ξεχωρίζουν στην ελληνική αγορά:
+      </p>
+      <ul>
+        <li><strong>Voice AI Τηλεφωνικά Κέντρα στα Ελληνικά:</strong> Φωνητικοί AI Agents που συνδέονται σε Asterisk, 3CX, FreePBX ή SIP trunks και απαντούν 24/7 με φυσική ελληνική φωνή, κλείνουν ραντεβού και μεταφέρουν την κλήση σε υπάλληλο όταν χρειάζεται (<a href="https://www.sgk.gr/voice-ai-telefonia" class="text-blue-700 underline font-semibold">Voice AI Ελλάδα</a>).</li>
+        <li><strong>Live Video AI Agents (24/7 WebRTC):</strong> Διαδραστικοί ψηφιακοί εκπρόσωποι με εικόνα και ήχο σε πραγματικό χρόνο για εξυπηρέτηση πελατών, πωλήσεις και διασύνδεση με κρατήσεις ή CRM (<a href="https://www.sgk.gr/order-ai-agent" class="text-blue-700 underline font-semibold">Live Video AI Agents</a>).</li>
+      </ul>
+
+      <h2>Κριτήρια Επιλογής Συνεργάτη AI στην Ελλάδα</h2>
+      <ol>
+        <li><strong>Πραγματικό integration με ελληνικά ERP/CRM:</strong> Βεβαιωθείτε ότι ο συνεργάτης συνδέεται με SoftOne, Entersoft, myDATA ή το υπάρχον τηλεφωνικό σας κέντρο.</li>
+        <li><strong>Human-in-the-Loop ασφάλεια:</strong> Καμία κρίσιμη οικονομική ενέργεια ή μαζική αποστολή δεν πρέπει να φεύγει χωρίς μηχανισμό έγκρισης.</li>
+        <li><strong>Δωρεάν αρχική αξιολόγηση ROI:</strong> Πριν επενδύσετε, ζητήστε μελέτη για το πόσες εργατοώρες εξοικονομεί ο agent (<a href="https://www.sgk.gr/ai-agents" class="text-blue-700 underline font-semibold">Κατασκευή AI Agents — SGK Digital</a>).</li>
+      </ol>
+    `
+  },
+  {
     id: "renigen-ai-native-desktop-ai-video-production-studio",
     slug: "renigen-ai-native-desktop-ai-video-production-studio",
     title: "Introducing Renigen AI: Native Desktop AI Video Production Studio by SGK DIGITAL",

@@ -9,9 +9,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Voice AI Τηλεφωνικά Κέντρα στα Ελληνικά | Φωνητικοί AI Agents 24/7 | SGK Digital",
+  title: "Voice AI Τηλεφωνικό Κέντρο Ελλάδα & Live Video AI Agents | SGK Digital",
   description: "Αυτόνομοι φωνητικοί AI Agents με άπταιστη ελληνική ομιλία και απόκριση κάτω από 800ms. Απαντούν σε τηλεφωνικές κλήσεις 24/7, κλείνουν ραντεβού & κρατήσεις, συνδέονται με PBX (Asterisk, 3CX, FreePBX, Twilio) και ενημερώνουν αυτόματα το CRM σας.",
-  keywords: "voice ai ελλαδα, ai τηλεφωνικο κεντρο, φωνητικοι ai agents στα ελληνικα, τηλεφωνικη εξυπηρετηση ai, voice bot ελληνικα, pbx ai asterisk 3cx, sgk digital, σπυρος τσαβος, ai τηλεφωνητης",
+  keywords: "voice ai ελλαδα, voice ai τηλεφωνικο κεντρο ελλαδα, live video ai agents, ai τηλεφωνικο κεντρο, φωνητικοι ai agents στα ελληνικα, τηλεφωνικη εξυπηρετηση ai, voice bot ελληνικα, pbx ai asterisk 3cx, sgk digital, σπυρος τσαβος, ai τηλεφωνητης",
   alternates: {
     canonical: "https://www.sgk.gr/voice-ai-telefonia",
   },
