@@ -16,7 +16,8 @@ const slides = [
     description: "Η SGK Digital σχεδιάζει και υλοποιεί AI agents για κάθε επιχείρηση: μικρή, μεσαία, μεγάλη και δημόσιο, σε όλη την Ελλάδα. Προσφέρουμε AI agents για όλους και για οτιδήποτε χρειαστεί μια επιχείρηση: εξυπηρέτηση, τηλεφωνία Voice AI, ραντεβού, emails, έγγραφα, CRM & ERP. 100% Δωρεάν αξιολόγηση!",
     buttonText: "Ανακαλύψτε τους AI Agents",
     buttonLink: "/ai-agents",
-    image: "/hero_slide_2.webp"
+    image: "/hero_slide_2.webp",
+    alt: "Αυτόνομοι AI Agents και Voice AI αυτοματισμοί για επιχειρήσεις στην Ελλάδα — SGK Digital"
   },
   {
     title: (
@@ -27,7 +28,8 @@ const slides = [
     description: "Η νέα εποχή στην εξυπηρέτηση: Διαδραστικός AI βοηθός με ζωντανό video call πρόσωπο με πρόσωπο και φυσική ομιλία. Απαντάει άμεσα στις ερωτήσεις των πελατών σας και ολοκληρώνει εργασίες 24/7.",
     buttonText: "Δοκιμάστε το Live Demo",
     buttonLink: "/order-ai-agent",
-    image: "/images/hero_ai_video_agent.webp"
+    image: "/images/hero_ai_video_agent.webp",
+    alt: "Live Video AI Avatars 24/7 WebRTC ψηφιακός βοηθός εξυπηρέτησης πελατών"
   },
   {
     title: (
@@ -35,10 +37,11 @@ const slides = [
         Κατασκευή Ιστοσελίδας <br /> Για Ι.Κ.Ε. & ΓΕΜΗ <br /> Σε 24 Ώρες.
       </>
     ),
-    description: "Ολοκληρωμένη εταιρική ιστοσελίδα για τη νέα σας Ι.Κ.Ε. με 100% συμμόρφωση στις προδιαγραφές ΓΕΜΗ. Περιλαμβάνει .gr domain για 2 έτη, ταχύτατο hosting, εταιρικό email, SSL και δημοσίευση ισολογισμών μόνο με 80€.",
+    description: "Ολοκληρωμένη εταιρική ιστοσελίδα για τη νέα σας Ι.Κ.Ε. με 100% συμμόρφωση στις προδιαγραφές ΓΕΜΗ (Άρθρο 47 Ν.4072/2012). Περιλαμβάνει .gr domain, 1 έτος hosting, εταιρικό email και SSL με 80€ τελική τιμή με ΦΠΑ.",
     buttonText: "Δες την προσφορά (80€)",
     buttonLink: "/kataskevi-istoselidas-ike",
-    image: "/hero_slide_4.webp"
+    image: "/hero_slide_4.webp",
+    alt: "Κατασκευή υποχρεωτικής εταιρικής ιστοσελίδας ΙΚΕ ΓΕΜΗ σε 24 ώρες"
   },
   {
     title: (
@@ -49,7 +52,8 @@ const slides = [
     description: "Ανάπτυξη εξειδικευμένων web εφαρμογών, portals διαχείρισης και SaaS πλατφορμών σε Next.js & React. Απόλυτη ταχύτητα, αξιοπιστία και ασφάλεια σχεδιασμένα για τις δικές σας ανάγκες.",
     buttonText: "Ανακάλυψε τις λύσεις μας",
     buttonLink: "/web-development",
-    image: "/hero_slide_3.webp"
+    image: "/hero_slide_3.webp",
+    alt: "Ανάπτυξη custom web εφαρμογών και SaaS πλατφορμών σε Next.js και React"
   }
 ];
 
@@ -118,7 +122,7 @@ const Hero = () => {
           >
             <Image
               src={slides[currentSlide].image}
-              alt="SGK Digital Hero"
+              alt={slides[currentSlide].alt}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 800px"
               className="object-cover object-center"

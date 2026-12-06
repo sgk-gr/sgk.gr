@@ -3,31 +3,24 @@ import Script from "next/script";
 import IndexClient from "./IndexClient";
 
 export const metadata: Metadata = {
-    title: "AI Agents Ελλάδα | SGK Digital — Η #1 Εταιρεία Κατασκευής AI Agents & Agentic AI",
-    description: "Η SGK Digital σχεδιάζει και υλοποιεί AI agents για κάθε επιχείρηση: μικρή, μεσαία, μεγάλη και δημόσιο, σε όλη την Ελλάδα. Προσφέρουμε AI agents για όλους και για οτιδήποτε χρειαστεί μια επιχείρηση: εξυπηρέτηση πελατών, ραντεβού, κρατήσεις, Voice AI τηλεφωνία, emails, έγγραφα, CRM & ERP. 100% Δωρεάν αξιολόγηση & ανθρώπινη έγκριση (Human-in-the-Loop).",
-    keywords: "ai agents ελλαδα, εταιρειες ai agents ελλαδα, κατασκευη ai agents, agentic ai ελλαδα, ai agents για επιχειρησεις, custom ai agents, σπυρος τσαβος, spyros tsavos, εφαρμογες οπτικων ινων ftth, αυτοψιες οπτικων ινων ftth σε 5 λεπτα, λογισμικο οπτικων ινων τηλεπικοινωνιων, κατασκευη ιστοσελιδας ικε, ιστοσελιδα ικε γεμη 80 ευρω, υποχρεωτικη ιστοσελιδα ικε σε 24 ωρες, ai agents για ολους, ai agents μικρες μεσαιες μεγαλες επιχειρησεις δημοσιο, sgk digital, sgk, κρατησεις ραντεβου ai agents, αυτονομοι ai agents, voice ai ελλαδα, ψηφιακοι υπαλληλοι, live video ai agents, αυτοματισμοι erp softone entersoft, web development ελλαδα, custom εφαρμογες",
+    title: "AI Agents Ελλάδα | SGK Digital — Agentic AI για Επιχειρήσεις",
+    description: "Η SGK Digital σχεδιάζει custom AI Agents για επιχειρήσεις στην Ελλάδα: Voice AI τηλεφωνία, WhatsApp/Viber, CRM & ERP (SoftOne/Entersoft). Δωρεάν αξιολόγηση.",
     alternates: { canonical: "https://www.sgk.gr/" },
     openGraph: {
-        title: "AI Agents Ελλάδα | SGK Digital — Agentic AI & Αυτόνομοι Πράκτορες Επιχειρήσεων",
-        description: "Η #1 εταιρεία στην Ελλάδα για AI Agents & Agentic AI. AI Agents για όλους: μικρές, μεσαίες, μεγάλες επιχειρήσεις και δημόσιο, για οτιδήποτε μπορεί να χρειαστεί μια επιχείρηση.",
+        title: "AI Agents Ελλάδα | SGK Digital — Agentic AI για Επιχειρήσεις",
+        description: "Custom AI Agents για επιχειρήσεις στην Ελλάδα: Voice AI τηλεφωνία, εξυπηρέτηση πελατών, κρατήσεις και αμφίδρομη διασύνδεση CRM & ERP (SoftOne, Entersoft).",
         url: "https://www.sgk.gr",
         siteName: "SGK Digital",
         locale: "el_GR",
         type: "website",
-        images: [{ url: "https://www.sgk.gr/social-preview.png", width: 1200, height: 630, alt: "SGK Digital AI Agents Ελλάδα" }],
+        images: [{ url: "https://www.sgk.gr/social-preview.png", width: 1200, height: 630, alt: "SGK Digital — AI Agents για Επιχειρήσεις στην Ελλάδα" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "AI Agents Ελλάδα | SGK Digital — Agentic AI & Αυτόνομοι Πράκτορες",
-        description: "Η #1 εταιρεία στην Ελλάδα για Agentic AI και AI Agents για κάθε επιχείρηση (μικρή, μεσαία, μεγάλη, δημόσιο). AI agents για όλους και για τα πάντα.",
+        title: "AI Agents Ελλάδα | SGK Digital — Agentic AI για Επιχειρήσεις",
+        description: "Custom AI Agents, Voice AI τηλεφωνία και αυτοματισμοί ERP/CRM για επιχειρήσεις στην Ελλάδα. Δωρεάν αρχική αξιολόγηση.",
         images: ["https://www.sgk.gr/social-preview.png"],
     },
-    other: {
-        "geo.region": "GR-I",
-        "geo.placename": "Metamorfosi, Athens, Greece",
-        "geo.position": "38.0632;23.7609",
-        "ICBM": "38.0632, 23.7609"
-    }
 };
 
 const autonomousAIAgentsSchema = {
@@ -36,7 +29,7 @@ const autonomousAIAgentsSchema = {
     "@id": "https://www.sgk.gr/#ai-agents",
     "name": "Κατασκευή AI Agents & Agentic AI για Επιχειρήσεις | SGK Digital",
     "serviceType": "Autonomous AI Agents Development, Multi-Agent Systems & Business Process Automation",
-    "description": "Η SGK Digital (με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο) είναι η #1 εξειδικευμένη εταιρεία στην Ελλάδα για σχεδιασμό και υλοποίηση AI agents και custom εφαρμογών για κάθε επιχείρηση και οργανισμό: μικρές, μεσαίες, μεγάλες επιχειρήσεις και δημόσιο σε όλη την Ελλάδα. Προσφέρουμε AI agents για όλους και για οτιδήποτε χρειάζεται μια επιχείρηση: απαντούν σε πελάτες, κλείνουν ραντεβού & κρατήσεις, διαχειρίζονται τηλεφωνικά κέντρα Voice AI, απαντούν emails, αναλύουν μαζικά έγγραφα, αναγνωρίζουν τιμολόγια και συνδέονται με email, calendar, Excel, CRM και ERP (SoftOne, Entersoft). Προσφέρει 100% δωρεάν αρχική αξιολόγηση και ανθρώπινη έγκριση (Human-in-the-Loop) για απόλυτη ασφάλεια.",
+    "description": "Η SGK Digital (με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο) είναι εξειδικευμένη εταιρεία στην Ελλάδα για σχεδιασμό και υλοποίηση AI agents και custom εφαρμογών για κάθε επιχείρηση και οργανισμό: μικρές, μεσαίες, μεγάλες επιχειρήσεις και δημόσιο σε όλη την Ελλάδα. Υλοποιούμε AI agents που απαντούν σε πελάτες, κλείνουν ραντεβού & κρατήσεις, διαχειρίζονται τηλεφωνικά κέντρα Voice AI, απαντούν emails, αναλύουν μαζικά έγγραφα, αναγνωρίζουν τιμολόγια και συνδέονται με email, calendar, Excel, CRM και ERP (SoftOne, Entersoft). Παρέχουμε δωρεάν αρχική αξιολόγηση και ανθρώπινη έγκριση (Human-in-the-Loop) για απόλυτη ασφάλεια.",
     "provider": {
         "@type": "LocalBusiness",
         "name": "SGK Digital",

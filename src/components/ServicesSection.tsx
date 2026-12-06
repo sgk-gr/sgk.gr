@@ -60,7 +60,7 @@ export default function ServicesSection() {
                 href="/services"
                 className="inline-block bg-[#4ade80] text-black hover:bg-[#22c55e] transition-colors duration-300 font-bold py-3 px-8 rounded-sm shadow-lg text-center"
               >
-                Μάθε περισσότερα
+                Δες όλες τις υπηρεσίες AI &amp; Web
               </Link>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function ServicesSection() {
           <div className="w-full md:w-[60%] relative h-[400px] md:h-[650px] z-0">
             <Image 
               src="/cool.webp" 
-              alt="Happy Client with their Digital Project" 
+              alt="Υλοποίηση custom web εφαρμογών και AI Agents από την SGK Digital" 
               fill
               sizes="(max-width: 768px) 100vw, 60vw"
               className="object-cover shadow-xl"
@@ -95,7 +95,7 @@ export default function ServicesSection() {
           <div className="w-full md:w-[60%] relative h-[400px] md:h-[550px] z-0">
             <Image 
               src="/et.webp" 
-              alt="AI for Business" 
+              alt="Αυτοματισμοί επιχειρήσεων με AI Agents και διασύνδεση ERP στην Ελλάδα" 
               fill
               sizes="(max-width: 768px) 100vw, 60vw"
               className="object-cover shadow-xl"
@@ -129,10 +129,10 @@ export default function ServicesSection() {
             
             <div>
               <Link 
-                href="/services"
+                href="/solutions"
                 className="inline-block bg-[#4ade80] text-black hover:bg-[#22c55e] transition-colors duration-300 font-bold py-3 px-8 rounded-sm shadow-lg text-center"
               >
-                Μάθε περισσότερα
+                Ανακάλυψε λύσεις αυτοματισμού
               </Link>
             </div>
           </div>

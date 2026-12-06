@@ -104,7 +104,7 @@ export default function LiveVideoAgentSection() {
                             </Link>
 
                             <Link 
-                                href="/order-ai-agent"
+                                href="/estimate"
                                 className="inline-flex items-center justify-center gap-2 bg-white/10 text-white hover:bg-white/20 transition-all font-medium py-3.5 px-6 rounded-sm text-center text-sm border border-white/20"
                             >
                                 <span>Ζητήστε Προσφορά</span>

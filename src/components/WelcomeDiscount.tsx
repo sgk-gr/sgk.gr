@@ -21,13 +21,13 @@ export default function WelcomeDiscount() {
         <div 
           className="bg-[#3b5bdb] w-full flex flex-col md:flex-row items-stretch relative z-10 shadow-2xl overflow-hidden border border-[#3b5bdb]"
         >
-          {/* Left section: Welcome Rewards */}
+          {/* Left section: Προσφορά Καλωσορίσματος */}
           <div className="flex flex-col justify-center shrink-0 pl-6 md:pl-10 py-8 relative">
             <div className="bg-[#facc15] self-start px-3 py-1 mb-1">
-              <span className="text-black font-black text-xs md:text-sm tracking-widest uppercase">Welcome</span>
+              <span className="text-black font-black text-xs md:text-sm tracking-widest uppercase">ΠΡΟΣΦΟΡΑ</span>
             </div>
             <div className="bg-[#111111] self-start px-5 py-2 -ml-4 relative z-10 shadow-md">
-              <h2 className="text-white font-black text-3xl md:text-5xl uppercase tracking-wide">Rewards</h2>
+              <span className="text-white font-black text-2xl md:text-4xl uppercase tracking-wide block">ΚΑΛΩΣΟΡΙΣΜΑΤΟΣ</span>
             </div>
           </div>
 
@@ -44,11 +44,18 @@ export default function WelcomeDiscount() {
           {/* Right section: Logos */}
           <div className="shrink-0 flex items-center justify-center px-6 md:px-10 py-8">
             <div className="grid grid-cols-3 gap-3 md:gap-4">
-              {[1, 2, 3, 4, 5, 6].map((i) => {
-                const isDarkBg = i === 1 || i === 2;
+              {[
+                { id: 1, name: "K.M. Fiber — Έργα Οπτικών Ινών FTTH" },
+                { id: 2, name: "Yolo8 — Ενοικιάσεις Αυτοκινήτων" },
+                { id: 3, name: "Skinnera — Ελληνικό E-Shop Καλλυντικών" },
+                { id: 4, name: "Glavinas Energy — Ενεργειακές Λύσεις" },
+                { id: 5, name: "Paul Tools — Επαγγελματικά Εργαλεία" },
+                { id: 6, name: "LiveTourGuide — Τουριστικές Εμπειρίες" },
+              ].map((client) => {
+                const isDarkBg = client.id === 1 || client.id === 2;
                 return (
                   <div 
-                    key={i} 
+                    key={client.id} 
                     className={`w-24 h-14 transition-all duration-200 rounded flex items-center justify-center p-1.5 border shadow-sm ${
                       isDarkBg 
                         ? "bg-[#010101] border-white/10 hover:bg-[#111111]" 
@@ -56,8 +63,8 @@ export default function WelcomeDiscount() {
                     }`}
                   >
                     <img
-                      src={`/images/logos/client-${i}.png?v=5`}
-                      alt={`Client logo ${i}`}
+                      src={`/images/logos/client-${client.id}.png?v=5`}
+                      alt={`Λογότυπο πελάτη ${client.name}`}
                       className="max-w-full max-h-full object-contain opacity-90 hover:opacity-100 transition-opacity"
                     />
                   </div>

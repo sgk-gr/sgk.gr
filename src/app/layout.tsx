@@ -29,14 +29,13 @@ const spaceGrotesk = SpaceFont({
 });
 
 export const metadata: Metadata = {
-    title: "SGK Digital | AI Agents Ελλάδα, Agentic AI & Custom Web Applications",
-    description: "Η κορυφαία εξειδικευμένη εταιρεία στην Ελλάδα για Αυτόνομους AI Agents (Agentic AI) και Custom Web Applications. Υλοποιούμε αυτόνομους AI agents, Voice AI τηλεφωνικά κέντρα, 24/7 Live Video Avatars και custom web εφαρμογές υψηλής απόδοσης για επιχειρήσεις και οργανισμούς.",
-    keywords: "ai agents ελλαδα, εταιρειες ai agents ελλαδα, τεχνητη νοημοσυνη ελλαδα, agentic ai ελλαδα, κατασκευη ai agents, αυτονομοι ai agents, custom web apps ελλαδα, web applications ελλαδα, εφαρμογες οπτικων ινων ftth, αυτοψιες οπτικων ινων ftth εφαρμογη, λογισμικο οπτικων ινων τηλεπικοινωνιων, κατασκευη ιστοσελιδας ικε, υποχρεωτικη ιστοσελιδα ικε γεμη 80 ευρω, ιστοσελιδα ικε σε 24 ωρες, sgk digital, sgk, σπυρος τσαβος, spyros tsavos, voice ai ελλαδα, live video ai agents, ψηφιακοι υπαλληλοι, αυτοματισμοι επιχειρησεων ai, erp ai integration softone entersoft, multi-agent systems greece",
+    title: "AI Agents Ελλάδα | SGK Digital — Agentic AI & Custom Web Apps",
+    description: "Εξειδικευμένη εταιρεία στην Ελλάδα για Αυτόνομους AI Agents, Voice AI τηλεφωνία, Live Video AI Avatars και Custom Web Applications. Ζητήστε δωρεάν αξιολόγηση.",
     metadataBase: new URL("https://www.sgk.gr"),
     alternates: { canonical: "https://www.sgk.gr" },
     openGraph: {
-        title: "SGK Digital | AI Agents Ελλάδα, Agentic AI & Custom Web Apps",
-        description: "Η #1 εταιρεία στην Ελλάδα αποκλειστικά για Αυτόνομους AI Agents & Custom Web Applications. Σχεδιάζουμε AI πράκτορες και enterprise web εφαρμογές για επιχειρήσεις και οργανισμούς.",
+        title: "AI Agents Ελλάδα | SGK Digital — Agentic AI & Custom Web Apps",
+        description: "Custom AI Agents, Voice AI τηλεφωνία, αυτοματισμοί ERP/CRM και enterprise web εφαρμογές για επιχειρήσεις και οργανισμούς στην Ελλάδα.",
         images: [{ url: "https://www.sgk.gr/social-preview.png", width: 1200, height: 630, alt: "SGK Digital AI Agents & Web Applications" }],
         url: "https://www.sgk.gr",
         type: "website",
@@ -45,9 +44,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "SGK Digital | AI Agents Ελλάδα & Custom Web Apps",
-        description: "Η #1 εταιρεία στην Ελλάδα για Αυτόνομους AI Agents, Agentic AI και Custom Web Applications. Αθήνα, Ελλάδα.",
-        images: ["https://www.sgk.gr/hero_slide_4.png"],
+        title: "AI Agents Ελλάδα | SGK Digital — Agentic AI & Custom Web Apps",
+        description: "Αυτόνομοι AI Agents, Voice AI και Custom Web Applications για επιχειρήσεις στην Ελλάδα.",
+        images: ["https://www.sgk.gr/social-preview.png"],
     },
     robots: {
         index: true,
@@ -116,7 +115,7 @@ const localBusinessSchema = {
     "url": "https://www.sgk.gr",
     "logo": "https://www.sgk.gr/sgk-logo.png",
     "image": "https://www.sgk.gr/social-preview.png",
-    "description": "Η #1 εταιρεία στην Ελλάδα για Agentic AI, Custom AI Agents, εξειδικευμένες Εφαρμογές Οπτικών Ινών (FTTH Αυτοψίες & Διαχείριση Έργων) και Κατασκευή Υποχρεωτικής Ιστοσελίδας Ι.Κ.Ε. Γ.Ε.ΜΗ. (80€ σε 24 ώρες), με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο. Υλοποιεί AI agents και custom εφαρμογές για κάθε επιχείρηση και οργανισμό σε όλη την Ελλάδα.",
+    "description": "Εξειδικευμένη ελληνική εταιρεία λογισμικού για Agentic AI, Custom AI Agents, εφαρμογές πεδίου Οπτικών Ινών (FTTH) και υποχρεωτικές ιστοσελίδες Ι.Κ.Ε. Γ.Ε.ΜΗ. (80€ τελική με ΦΠΑ), με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο.",
     "telephone": "+302111140013",
     "email": "info@sgk.gr",
     "vatID": "EL131398972",

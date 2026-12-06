@@ -45,7 +45,7 @@ export default function IkeBannerSection() {
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                <span className="text-sm font-medium text-slate-200">Αποφυγή προστίμων έως 100.000€</span>
+                <span className="text-sm font-medium text-slate-200">Πλήρης συμμόρφωση ΓΕΜΗ (Ν.4072/2012 &amp; ΚΥΑ 46982/2025)</span>
               </div>
             </div>
 
