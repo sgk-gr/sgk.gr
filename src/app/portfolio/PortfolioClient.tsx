@@ -266,6 +266,30 @@ const gridProjects = [
     tags: ["ΓΕΜΗ Compliance", "Accounting", "Next.js", "Tax Advisory"],
     image: "/images/solutions/unsplash_web.jpg",
     link: "/case-study/gikaccounting",
+  },
+  {
+    title: "TERRA BUILD Ι.Κ.Ε.",
+    category: "Κατασκευές & ΓΕΜΗ Web",
+    description: "Κατασκευή σύγχρονης εταιρικής ιστοσελίδας για την τεχνική-κατασκευαστική εταιρεία TERRA BUILD Ι.Κ.Ε. με αυτόματη 24/7 διασύνδεση με το Γ.Ε.ΜΗ. OpenData API για διαφάνεια, δημοσιεύσεις και έργα.",
+    tags: ["Construction", "ΓΕΜΗ Compliance", "Next.js", "Live API"],
+    image: "/images/solutions/unsplash_web.jpg",
+    link: "https://www.terrabuild-ike.gr/",
+  },
+  {
+    title: "EUNEXORA TECHNOLOGIES Ι.Κ.Ε.",
+    category: "Software, Cloud & R&D",
+    description: "Εταιρική ψηφιακή παρουσία υψηλής τεχνολογίας για την EUNEXORA TECHNOLOGIES Ι.Κ.Ε. (λογισμικό, cloud υποδομές, κυβερνοασφάλεια & R&D), με αυτόματη διασύνδεση Γ.Ε.ΜΗ., custom vector branding και full SEO.",
+    tags: ["Software & Cloud", "Cybersecurity", "ΓΕΜΗ Compliance", "Next.js"],
+    image: "/images/solutions/unsplash_ai.jpg",
+    link: "https://eunexora.com/",
+  },
+  {
+    title: "DYNASTY TRAVEL AGENCY Ι.Κ.Ε.",
+    category: "Travel & Exclusive Concierge",
+    description: "Minimalist luxury ιστοσελίδα για το ταξιδιωτικό πρακτορείο DYNASTY TRAVEL AGENCY (e-service) Ι.Κ.Ε. (Travel & Hospitality, Exclusive Concierge, Transfers & Car Rentals) με αυτόματη συμμόρφωση Γ.Ε.ΜΗ.",
+    tags: ["Travel & Hospitality", "Concierge", "ΓΕΜΗ Compliance", "Next.js"],
+    image: "/images/solutions/unsplash_web.jpg",
+    link: "https://dynas-two.vercel.app/",
   }
 ];
 
