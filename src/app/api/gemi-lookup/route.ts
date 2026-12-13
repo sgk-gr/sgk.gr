@@ -211,6 +211,10 @@ function parseGemiCompany(co: any) {
     representativeFatherName: repFather,
     representativeTitle: repTitle,
     detectedIndustry: detectIndustryFromGemi(co),
+    websiteUrl: typeof co.url === "string" ? co.url.trim() : "",
+    isActive: typeof co.isActive === "boolean" ? co.isActive : true,
+    legalType: co.legalType?.desc || co.legalType || "",
+    incorporationDate: co.dateStart || co.incorporationDate || "",
     ymsFound: false,
     ymsDocumentUrl: ""
   };
@@ -241,6 +245,9 @@ export async function GET(req: NextRequest) {
         representativeFatherName: "ΧΡΗΣΤΟΣ",
         representativeTitle: "τον μοναδικό εταίρο και διαχειριστή αυτής",
         representativeAfm: "131398972",
+        websiteUrl: "https://www.sgk.gr",
+        isActive: true,
+        legalType: "Ι.Κ.Ε.",
         ymsFound: true
       }
     });

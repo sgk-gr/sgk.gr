@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import SectionDivider from "@/components/SectionDivider";
+import { AI_VERTICALS } from "@/data/ai-verticals";
 import LiveVideoAgentSection from "@/components/LiveVideoAgentSection";
 import SecuritySection from "@/components/SecuritySection";
 
@@ -327,6 +328,42 @@ export default function AiAgentsGreeceClient() {
 
       {/* --- NEON DIVIDER --- */}
       <SectionDivider leftColor="bg-[#4ade80]" rightColor="bg-[#3b5bdb]" />
+
+      {/* --- AI AGENTS BY INDUSTRY & SYSTEM --- */}
+      <section className="py-20 bg-slate-50 text-slate-900">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#3b5bdb] mb-3 block">
+              ΕΞΕΙΔΙΚΕΥΜΕΝΕΣ ΛΥΣΕΙΣ ΑΝΑ ΚΛΑΔΟ &amp; ΕΡΓΑΛΕΙΟ
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-heading font-medium tracking-tight text-slate-900">
+              AI Agents για Κάθε Επιχείρηση στην Ελλάδα
+            </h2>
+            <p className="text-slate-600 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+              Επιλέξτε τον κλάδο ή το σύστημα που θέλετε να αυτοματοποιήσετε για να δείτε συγκεκριμένα workflows, integrations και ROI.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {AI_VERTICALS.map((v) => (
+              <Link
+                key={v.slug}
+                href={`/ai-agents/${v.slug}`}
+                className="group p-5 rounded-xl bg-white border border-slate-200 hover:border-[#3b5bdb] hover:shadow-md transition-all"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#3b5bdb] block mb-1.5">
+                  {v.badge}
+                </span>
+                <h3 className="font-heading font-bold text-slate-900 group-hover:text-[#3b5bdb] transition-colors mb-2 text-base">
+                  {v.title}
+                </h3>
+                <p className="text-xs text-slate-600 line-clamp-2">{v.heroSubtitle}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionDivider leftColor="bg-[#3b5bdb]" rightColor="bg-[#facc15]" />
 
       {/* --- SNAPPY FAQ SECTION (Clean White Accordions with High Contrast) --- */}
       <section className="py-24 bg-white text-slate-900">

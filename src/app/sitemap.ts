@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/data/blog-posts';
+import { AI_VERTICALS } from '@/data/ai-verticals';
 
 const MONTH_MAP: Record<string, string> = {
   'ιανουαρίου': '01', 'ιανουαριου': '01', 'ιαν': '01', 'jan': '01', 'january': '01',
@@ -45,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ai-agents-ecommerce`, lastModified: coreLastMod, priority: 0.95, changeFrequency: 'weekly' },
     { url: `${baseUrl}/order-ai-agent`, lastModified: coreLastMod, priority: 0.95, changeFrequency: 'weekly' },
     { url: `${baseUrl}/kataskevi-istoselidas-ike`, lastModified: coreLastMod, priority: 1.0, changeFrequency: 'weekly' },
+    { url: `${baseUrl}/elegxos-ike-gemi`, lastModified: coreLastMod, priority: 0.95, changeFrequency: 'weekly' },
     { url: `${baseUrl}/kataskevi-istoselidon`, lastModified: staticLastMod, priority: 0.9, changeFrequency: 'monthly' },
     { url: `${baseUrl}/web-development`, lastModified: staticLastMod, priority: 0.9, changeFrequency: 'monthly' },
     { url: `${baseUrl}/portfolio`, lastModified: coreLastMod, priority: 0.85, changeFrequency: 'weekly' },
@@ -69,6 +71,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  const verticalUrls: MetadataRoute.Sitemap = AI_VERTICALS.map((v) => ({
+    url: `${baseUrl}/ai-agents/${v.slug}`,
+    lastModified: coreLastMod,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
   const blogUrls: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: parsePostDate(post.date),
@@ -78,6 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...corePages,
+    ...verticalUrls,
     ...caseStudies,
     ...blogUrls,
   ];

@@ -187,6 +187,7 @@ const Footer = () => {
             <Link href="/ai-agents-ecommerce" className="text-sm text-white hover:text-primary transition-colors">AI Agents για E-Commerce & Support</Link>
             <Link href="/order-ai-agent" className="text-sm text-emerald-400 font-bold hover:text-white transition-colors">Live Video AI Agents (24/7)</Link>
             <Link href="/kataskevi-istoselidas-ike" className="text-sm text-amber-400 font-bold hover:text-white transition-colors">Κατασκευή Ιστοσελίδας για ΙΚΕ 80€ (ΓΕΜΗ)</Link>
+            <Link href="/elegxos-ike-gemi" className="text-sm text-emerald-300 font-semibold hover:text-white transition-colors">Δωρεάν Έλεγχος ΙΚΕ &amp; ΓΕΜΗ (ΑΦΜ)</Link>
             <Link href="/web-development" className="text-sm text-white hover:text-primary transition-colors">Web Development & Custom Apps</Link>
             <Link href="/kataskevi-istoselidon" className="text-sm text-white hover:text-primary transition-colors">Κατασκευή Ιστοσελίδων</Link>
             <Link href="/portfolio" className="text-sm text-white/80 hover:text-primary transition-colors">Πελάτες & Case Studies</Link>

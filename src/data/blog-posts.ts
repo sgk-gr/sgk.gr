@@ -1,3 +1,6 @@
+import { NEW_PILLAR_POSTS } from "./blog-new-pillars";
+import { enhanceBlogPost } from "./blog-enhancements";
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -14,7 +17,7 @@ export interface BlogPost {
   itemList?: { position: number; name: string; description: string; url?: string }[];
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+const RAW_BLOG_POSTS: BlogPost[] = [
   {
     id: "etaireies-kataskevis-ai-agents-ellada-sygkrisi-voice-live-video-ai-2026",
     slug: "etaireies-kataskevis-ai-agents-ellada-sygkrisi-voice-live-video-ai-2026",
@@ -2473,3 +2476,7 @@ export const BLOG_POSTS: BlogPost[] = [
   }
 ];
 
+export const BLOG_POSTS: BlogPost[] = [
+  ...NEW_PILLAR_POSTS,
+  ...RAW_BLOG_POSTS,
+].map(enhanceBlogPost);

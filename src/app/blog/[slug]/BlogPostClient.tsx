@@ -21,98 +21,12 @@ const BlogPostClient = ({ slug, initialPost: post }: BlogPostClientProps) => {
 
     if (!post) return null;
 
-    // Parse Greek date string to ISO format
-    const greekMonths: Record<string, string> = {
-        'Ιανουαρίου': '01', 'Ιαν': '01', 'Φεβρουαρίου': '02', 'Φεβ': '02',
-        'Μαρτίου': '03', 'Μαρ': '03', 'Απριλίου': '04', 'Απρ': '04',
-        'Μαΐου': '05', 'Μαϊ': '05', 'Ιουνίου': '06', 'Ιουν': '06',
-        'Ιουλίου': '07', 'Ιουλ': '07', 'Αυγούστου': '08', 'Αυγ': '08',
-        'Σεπτεμβρίου': '09', 'Σεπ': '09', 'Οκτωβρίου': '10', 'Οκτ': '10',
-        'Νοεμβρίου': '11', 'Νοε': '11', 'Δεκεμβρίου': '12', 'Δεκ': '12',
-        'January': '01', 'February': '02', 'March': '03', 'April': '04',
-        'May': '05', 'June': '06', 'July': '07', 'August': '08',
-        'September': '09', 'October': '10', 'November': '11', 'December': '12'
-    };
-    const dateParts = post.date.match(/(\d+)\s+(\S+)\s+(\d{4})/);
-    const isoDate = dateParts
-        ? `${dateParts[3]}-${greekMonths[dateParts[2]] || '01'}-${dateParts[1].padStart(2, '0')}`
-        : '2026-01-01';
-
-    // Structured Data for SEO & AI Overview (AEO/GEO)
-    const graphItems: any[] = [
-        {
-            "@type": "BlogPosting",
-            "headline": post.title,
-            "description": post.excerpt,
-            "image": post.image,
-            "author": {
-                "@type": "Person",
-                "@id": "https://www.sgk.gr/#spyros-tsavos",
-                "name": "Σπύρος Τσάβος (Spyros Tsavos)",
-                "jobTitle": "Founder & Lead AI & Custom Software Architect",
-                "url": "https://www.sgk.gr/about",
-                "worksFor": { "@id": "https://www.sgk.gr/#organization" }
-            },
-            "datePublished": isoDate,
-            "dateModified": isoDate,
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": `https://www.sgk.gr/blog/${slug}`
-            },
-            "publisher": {
-                "@type": "Organization",
-                "@id": "https://www.sgk.gr/#organization",
-                "name": "SGK Digital (SGK Software Development)",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://www.sgk.gr/icon.png"
-                }
-            },
-            "inLanguage": "el-GR"
-        }
-    ];
-
-    if (post.itemList && post.itemList.length > 0) {
-        graphItems.push({
-            "@type": "ItemList",
-            "name": post.title,
-            "numberOfItems": post.itemList.length,
-            "itemListElement": post.itemList.map(item => ({
-                "@type": "ListItem",
-                "position": item.position,
-                "name": item.name,
-                "description": item.description,
-                ...(item.url ? { "url": item.url } : {})
-            }))
-        });
-    }
-
-    if (post.faqs && post.faqs.length > 0) {
-        graphItems.push({
-            "@type": "FAQPage",
-            "mainEntity": post.faqs.map(faq => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": faq.answer
-                }
-            }))
-        });
-    }
-
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@graph": graphItems
-    };
+    const plainText = post.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const wordCount = plainText ? plainText.split(" ").length : 0;
+    const readMinutes = Math.max(3, Math.ceil(wordCount / 180));
 
     return (
         <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 font-sans">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-
             <Navbar />
 
             <main className="pt-32 pb-20">
@@ -139,7 +53,7 @@ const BlogPostClient = ({ slug, initialPost: post }: BlogPostClientProps) => {
                                 <span className="w-1 h-1 rounded-full bg-muted-foreground/30" />
                                 <div className="flex items-center gap-1.5 text-muted-foreground">
                                     <Clock size={12} />
-                                    5 min read
+                                    {readMinutes} min read
                                 </div>
                             </div>
 
@@ -153,7 +67,7 @@ const BlogPostClient = ({ slug, initialPost: post }: BlogPostClientProps) => {
                                         SGK
                                     </div>
                                     <div>
-                                        <p className="font-bold">{post.author}</p>
+                                        <Link href="/about" className="font-bold hover:text-primary transition-colors">{post.author === "sgk.gr" || post.author === "SGK Team" ? "Σπύρος Τσάβος — SGK Digital" : post.author}</Link>
                                         <p className="text-xs text-muted-foreground">{post.date}</p>
                                     </div>
                                 </div>

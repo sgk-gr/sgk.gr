@@ -823,6 +823,42 @@ function KataskeviIkeContent() {
         </div>
       </section>
 
+      {/* Free GEMI Checker & Compliance Guides */}
+      <section className="py-14 bg-[#f4f2ea] border-t border-black/5">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border-2 border-black shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-6">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3b5bdb] block mb-1">
+                ΔΩΡΕΑΝ LIVE ΕΡΓΑΛΕΙΟ • Γ.Ε.ΜΗ. OPENDATA API
+              </span>
+              <h3 className="text-xl sm:text-2xl font-heading font-black text-black">
+                Έχει δηλωθεί η ιστοσελίδα της ΙΚΕ σας στο Γ.Ε.ΜΗ.;
+              </h3>
+              <p className="text-sm text-gray-600 mt-1">
+                Ελέγξτε δωρεάν με το Α.Φ.Μ. ή τον Αρ. Γ.Ε.ΜΗ. αν υπάρχει ενεργό website στο μητρώο και αποφύγετε τα πρόστιμα ΚΥΑ 46982/2025.
+              </p>
+            </div>
+            <Link
+              href="/elegxos-ike-gemi"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#4ade80] hover:bg-[#22c55e] text-black font-black rounded-xl border-2 border-black transition-all shrink-0 text-sm"
+            >
+              Δωρεάν Έλεγχος ΑΦΜ <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4 text-sm">
+            <Link href="/blog/pos-dilono-istoselida-ike-sto-gemi-odigos-2026" className="p-4 rounded-xl bg-white border border-black/10 hover:border-[#3b5bdb] transition-colors font-bold text-slate-900">
+              Πώς Δηλώνω Ιστοσελίδα ΙΚΕ στο ΓΕΜΗ (Βήμα-Βήμα) →
+            </Link>
+            <Link href="/blog/prostima-gemi-2026-kya-46982-2025-pinakas" className="p-4 rounded-xl bg-white border border-black/10 hover:border-[#3b5bdb] transition-colors font-bold text-slate-900">
+              Πίνακας Προστίμων ΓΕΜΗ 2026 (ΚΥΑ 46982/2025) →
+            </Link>
+            <Link href="/blog/dimosiefsi-isologismou-ike-istoselida-gemi-prothesmies" className="p-4 rounded-xl bg-white border border-black/10 hover:border-[#3b5bdb] transition-colors font-bold text-slate-900">
+              Δημοσίευση Ισολογισμού ΙΚΕ σε Ιστοσελίδα &amp; ΓΕΜΗ →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Signature SectionDivider: Yellow to Dark */}
       <SectionDivider leftColor="bg-[#facc15]" rightColor="bg-[#101010]" />
 
