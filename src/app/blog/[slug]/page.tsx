@@ -99,39 +99,86 @@ export default async function BlogPostPage({ params }: Props) {
     const isFtth = slug.includes("ftth") || slug.includes("optik");
     const isIke = slug.includes("ike");
 
-    // 1. Article Schema (always present)
-    const greekMonthsMap: Record<string, string> = {
-        "Ιανουαρίου": "01", "Φεβρουαρίου": "02", "Μαρτίου": "03", "Απριλίου": "04",
-        "Μαΐου": "05", "Ιουνίου": "06", "Ιουλίου": "07", "Αυγούστου": "08",
-        "Σεπτεμβρίου": "09", "Οκτωβρίου": "10", "Νοεμβρίου": "11", "Δεκεμβρίου": "12",
+    // 1. Article Schema (always present, connected to Founder Person & Organization Knowledge Graph)
+    const monthsMap: Record<string, string> = {
+        "ιανουαρίου": "01", "ιανουαριου": "01", "ιαν": "01", "jan": "01", "january": "01",
+        "φεβρουαρίου": "02", "φεβρουαριου": "02", "φεβ": "02", "feb": "02", "february": "02",
+        "μαρτίου": "03", "μαρτιου": "03", "μαρ": "03", "mar": "03", "march": "03",
+        "απριλίου": "04", "απριλιου": "04", "απρ": "04", "apr": "04", "april": "04",
+        "μαΐου": "05", "μαιου": "05", "μαι": "05", "may": "05",
+        "ιουνίου": "06", "ιουνιου": "06", "ιουν": "06", "jun": "06", "june": "06",
+        "ιουλίου": "07", "ιουλιου": "07", "ιουλ": "07", "jul": "07", "july": "07",
+        "αυγούστου": "08", "αυγουστου": "08", "αυγ": "08", "aug": "08", "august": "08",
+        "σεπτεμβρίου": "09", "σεπτεμβριου": "09", "σεπ": "09", "sep": "09", "september": "09",
+        "οκτωβρίου": "10", "οκτωβριου": "10", "οκτ": "10", "oct": "10", "october": "10",
+        "νοεμβρίου": "11", "νοεμβριου": "11", "νοε": "11", "nov": "11", "november": "11",
+        "δεκεμβρίου": "12", "δεκεμβριου": "12", "δεκ": "12", "dec": "12", "december": "12",
     };
-    const dateMatch = post.date.match(/(\d+)\s+(\S+)\s+(\d{4})/);
+    const dateMatch = post.date.trim().match(/(\d{1,2})\s+([^\s,]+)\s+(\d{4})/);
     const isoPublishedDate = dateMatch
-        ? `${dateMatch[3]}-${greekMonthsMap[dateMatch[2]] || "10"}-${dateMatch[1].padStart(2, "0")}`
+        ? `${dateMatch[3]}-${monthsMap[dateMatch[2].toLowerCase()] || "10"}-${dateMatch[1].padStart(2, "0")}`
         : "2026-10-01";
+
+    const plainText = post.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const wordCount = plainText ? plainText.split(" ").length : 0;
+    const isEnglishPost = !/[α-ωΑ-Ωάέήίόύώ]/.test(post.title);
 
     const articleSchema = {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": post.title,
         "description": post.excerpt,
-        "image": post.image,
+        "image": post.image.startsWith("http") ? post.image : `https://www.sgk.gr${post.image}`,
         "datePublished": isoPublishedDate,
         "dateModified": isoPublishedDate,
+        "inLanguage": isEnglishPost ? "en" : "el-GR",
+        "articleSection": post.category,
+        ...(wordCount > 0 ? { "wordCount": wordCount } : {}),
         "author": {
-            "@type": "Organization",
-            "name": "SGK Digital",
-            "url": "https://www.sgk.gr"
+            "@type": "Person",
+            "@id": "https://www.sgk.gr/#spyros-tsavos",
+            "name": "Σπύρος Τσάβος",
+            "url": "https://www.sgk.gr/about"
         },
         "publisher": {
             "@type": "Organization",
+            "@id": "https://www.sgk.gr/#organization",
             "name": "SGK Digital",
+            "url": "https://www.sgk.gr",
             "logo": {
                 "@type": "ImageObject",
                 "url": "https://www.sgk.gr/sgk-logo.png"
             }
         },
-        "mainEntityOfPage": `https://www.sgk.gr/blog/${slug}`
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://www.sgk.gr/blog/${slug}`
+        }
+    };
+
+    const breadcrumbSchema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Αρχική",
+                "item": "https://www.sgk.gr/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.sgk.gr/blog"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": post.title,
+                "item": `https://www.sgk.gr/blog/${slug}`
+            }
+        ]
     };
 
     // 2. ItemList Schema (if post defines an itemList, e.g. ranking AI companies)
@@ -272,6 +319,10 @@ export default async function BlogPostPage({ params }: Props) {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
             {itemListSchema && (
                 <script

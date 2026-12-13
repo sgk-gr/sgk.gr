@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import IndexClient from "./IndexClient";
 
 export const metadata: Metadata = {
@@ -141,23 +140,19 @@ const ikeWebsiteServiceSchema = {
 export default function Home() {
     return (
         <>
-            <Script
-                id="ai-agents-schema"
+            <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(autonomousAIAgentsSchema) }}
             />
-            <Script
-                id="live-video-agent-schema"
+            <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(liveVideoAgentSchema) }}
             />
-            <Script
-                id="ftth-software-schema"
+            <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(ftthSoftwareSchema) }}
             />
-            <Script
-                id="ike-website-service-schema"
+            <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(ikeWebsiteServiceSchema) }}
             />

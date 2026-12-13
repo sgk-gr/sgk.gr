@@ -1,4 +1,3 @@
-import Script from "next/script";
 import type { Metadata } from "next";
 import MendoraCaseStudyClient from "./MendoraCaseStudyClient";
 
@@ -82,8 +81,7 @@ const caseStudySchema = {
 export default function MendoraCaseStudyPage() {
   return (
     <>
-      <Script
-        id="mendora-case-study-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
       />

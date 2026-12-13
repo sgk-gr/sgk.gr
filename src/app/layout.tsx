@@ -15,7 +15,7 @@ import GlobalPromoBar from "@/components/GlobalPromoBar";
 import ClarityTracker from "@/components/ClarityTracker";
 
 const inter = InterFont({
-    subsets: ['latin'],
+    subsets: ['latin', 'greek'],
     variable: '--font-inter',
     display: 'swap',
     preload: true,
@@ -51,7 +51,13 @@ export const metadata: Metadata = {
     robots: {
         index: true,
         follow: true,
-        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+        },
     },
     icons: {
         icon: [
@@ -80,7 +86,8 @@ const founderPersonSchema = {
     "sameAs": [
         "https://www.linkedin.com/in/sgkgr/",
         "https://github.com/sgk-developers/",
-        "https://www.youtube.com/@SGK-gr"
+        "https://www.youtube.com/@SGK-gr",
+        "https://x.com/SGKDIGITA26"
     ],
     "knowsAbout": [
         "Autonomous AI Agents",
@@ -118,6 +125,24 @@ const localBusinessSchema = {
     "description": "Εξειδικευμένη ελληνική εταιρεία λογισμικού για Agentic AI, Custom AI Agents, εφαρμογές πεδίου Οπτικών Ινών (FTTH) και υποχρεωτικές ιστοσελίδες Ι.Κ.Ε. Γ.Ε.ΜΗ. (80€ τελική με ΦΠΑ), με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο.",
     "telephone": "+302111140013",
     "email": "info@sgk.gr",
+    "contactPoint": [
+        {
+            "@type": "ContactPoint",
+            "telephone": "+302111140013",
+            "contactType": "sales",
+            "email": "info@sgk.gr",
+            "areaServed": ["GR", "CY", "EU"],
+            "availableLanguage": ["Greek", "English"]
+        },
+        {
+            "@type": "ContactPoint",
+            "telephone": "+306999524389",
+            "contactType": "customer support",
+            "email": "info@sgk.gr",
+            "areaServed": ["GR", "CY"],
+            "availableLanguage": ["Greek", "English"]
+        }
+    ],
     "vatID": "EL131398972",
     "taxID": "131398972",
     "address": {
@@ -139,6 +164,7 @@ const localBusinessSchema = {
         "https://github.com/sgk-developers/",
         "https://www.linkedin.com/in/sgkgr/",
         "https://www.youtube.com/@SGK-gr",
+        "https://x.com/SGKDIGITA26",
         "https://www.google.com/maps/place/SGK+Software+Development/",
         "https://clutch.co/profile/sgk-software-development"
     ],
@@ -198,7 +224,9 @@ const localBusinessSchema = {
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Εφαρμογές Οπτικών Ινών (FTTH) — Αυτοψίες Κτιρίων σε 5 Λεπτά & Διαχείριση Τεχνικών Συνεργείων", "description": "Εξειδικευμένες mobile & web εφαρμογές πεδίου για εργολάβους και τεχνικές εταιρείες οπτικών ινών (FTTH): αυτόματος υπολογισμός Floor Boxes, BEP & BMO, αυτόματο τεχνικό σκαρίφημα CAD, ψηφιακή υπογραφή διαχειριστή στο κινητό, AI Vision ποιοτικός έλεγχος και άμεση αποστολή πλήρους φακέλου PDF/ZIP στον εργολάβο χωρίς back-office.", "url": "https://www.sgk.gr/blog/pos-aftomatopoiisame-aftopsies-optikon-inon-ftth-se-5-lepta" } },
             { "@type": "Offer", "price": "80.00", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Κατασκευή Υποχρεωτικής Ιστοσελίδας Ι.Κ.Ε. Γ.Ε.ΜΗ. σε 24 Ώρες (80€ τελική τιμή με ΦΠΑ)", "description": "Πλήρες πακέτο κατασκευής εταιρικής ιστοσελίδας Ι.Κ.Ε. 100% συμβατής με το Άρθρο 47 του Ν.4072/2012 και την ΚΥΑ 46982/2025 για το Γ.Ε.ΜΗ. Περιλαμβάνει άντληση στοιχείων από το API του ΓΕΜΗ, κατοχύρωση .gr domain, φιλοξενία (hosting) 1 έτους, SSL, εταιρικό email και παράδοση σε 24 ώρες με 80€ (συμπεριλαμβανομένου ΦΠΑ).", "url": "https://www.sgk.gr/kataskevi-istoselidas-ike" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Κατασκευή AI Agents & Agentic AI Επιχειρήσεων", "description": "Ανάπτυξη αυτόνομων AI agents για back-office, ERP SoftOne/Entersoft, emails, τιμολόγια και mass PDFs.", "url": "https://www.sgk.gr/ai-agents" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Voice AI Telephony (Τηλεφωνικά Κέντρα VoIP PBX)", "description": "Φωνητικοί πράκτορες με άπταιστη φυσική ελληνική ομιλία για 24/7 διαχείριση εισερχόμενων και εξερχόμενων κλήσεων.", "url": "https://www.sgk.gr/ai-agents" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Agents & SoftOne / Entersoft ERP Integration", "description": "Αμφίδρομη διασύνδεση αυτόνομων AI Agents με SoftOne, Entersoft & Galaxy ERP για παραγγελίες, αποθέματα, τιμολόγια και CRM.", "url": "https://www.sgk.gr/ai-agents-erp-softone" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Voice AI Telephony (Τηλεφωνικά Κέντρα VoIP PBX)", "description": "Φωνητικοί πράκτορες με άπταιστη φυσική ελληνική ομιλία για 24/7 διαχείριση εισερχόμενων και εξερχόμενων κλήσεων.", "url": "https://www.sgk.gr/voice-ai-telefonia" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Agents για E-Commerce & 24/7 Εξυπηρέτηση Πελατών", "description": "Αυτόνομοι AI Agents για WooCommerce, Shopify και custom e-shops με ζωντανό έλεγχο παραγγελιών, WhatsApp/Viber & upselling.", "url": "https://www.sgk.gr/ai-agents-ecommerce" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Video AI Agents & Ψηφιακοί Υπάλληλοι (24/7 WebRTC)", "description": "Ρεαλιστικό Video WebRTC, φυσικός ελληνικός διάλογος, live σύνδεση με CRM/ERP/ΓΕΜΗ και οπτική ταυτοποίηση μέσω κάμερας.", "url": "https://www.sgk.gr/order-ai-agent" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Web Applications & Enterprise Software", "url": "https://www.sgk.gr/web-development" } }
         ]

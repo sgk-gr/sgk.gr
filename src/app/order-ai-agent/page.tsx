@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import OrderAIAgentClient from "./OrderAIAgentClient";
 
 export const metadata: Metadata = {
@@ -242,8 +241,7 @@ const structuredData = {
 export default function OrderAIAgentPage() {
   return (
     <>
-      <Script
-        id="order-ai-agent-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />

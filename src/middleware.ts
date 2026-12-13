@@ -2,10 +2,18 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export async function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
   const lowerPath = pathname.toLowerCase();
+  const host = (req.headers.get("host") || "").toLowerCase().trim();
 
-  // 1. Permanent (301) Redirects for Legacy / Old URLs indexed by Google
+  // Helper: always redirect to canonical https://www.sgk.gr on production hosts (zero redirect chains)
+  const canonicalBase =
+    host === "sgk.gr" || host === "www.sgk.gr" ? "https://www.sgk.gr" : req.url;
+
+  const redirectTo = (destPath: string) =>
+    NextResponse.redirect(new URL(destPath, canonicalBase), 301);
+
+  // 1. Permanent (301) Redirects for Legacy / Old URLs indexed by Google (single hop straight to www.sgk.gr)
 
   // E-shop & E-commerce legacy URLs
   if (
@@ -24,9 +32,9 @@ export async function middleware(req: NextRequest) {
     lowerPath.startsWith("/website-offer")
   ) {
     if (lowerPath.includes("demo")) {
-      return NextResponse.redirect(new URL("/order-ai-agent", req.url), 301);
+      return redirectTo("/order-ai-agent");
     }
-    return NextResponse.redirect(new URL("/kataskevi-istoselidon", req.url), 301);
+    return redirectTo("/kataskevi-istoselidon");
   }
 
   // Specific deleted E-shop blog posts
@@ -40,7 +48,7 @@ export async function middleware(req: NextRequest) {
     "/blog/pos-na-anoixo-eshop-me-liga-lefta-ellada-2026",
   ];
   if (deletedEshopBlogSlugs.includes(lowerPath)) {
-    return NextResponse.redirect(new URL("/kataskevi-istoselidon", req.url), 301);
+    return redirectTo("/kataskevi-istoselidon");
   }
 
   // IKE legacy URLs
@@ -50,7 +58,7 @@ export async function middleware(req: NextRequest) {
     lowerPath === "/kataskevi-selidas-ike" ||
     lowerPath.startsWith("/kataskevi-selidas-ike/")
   ) {
-    return NextResponse.redirect(new URL("/kataskevi-istoselidas-ike", req.url), 301);
+    return redirectTo("/kataskevi-istoselidas-ike");
   }
 
   // AI Video Call / Live legacy URLs
@@ -60,7 +68,7 @@ export async function middleware(req: NextRequest) {
     lowerPath === "/live" ||
     lowerPath.startsWith("/live/")
   ) {
-    return NextResponse.redirect(new URL("/order-ai-agent", req.url), 301);
+    return redirectTo("/order-ai-agent");
   }
 
   // Case study root
@@ -70,7 +78,7 @@ export async function middleware(req: NextRequest) {
     lowerPath === "/case-studies" ||
     lowerPath === "/case-studies/"
   ) {
-    return NextResponse.redirect(new URL("/portfolio", req.url), 301);
+    return redirectTo("/portfolio");
   }
 
   // Legacy promo / doc / blog-seo / WordPress artifacts
@@ -80,7 +88,7 @@ export async function middleware(req: NextRequest) {
     lowerPath === "/doc" ||
     lowerPath === "/doc/"
   ) {
-    return NextResponse.redirect(new URL("/", req.url), 301);
+    return redirectTo("/");
   }
   if (
     lowerPath.startsWith("/blog-seo") ||
@@ -89,14 +97,14 @@ export async function middleware(req: NextRequest) {
     lowerPath.startsWith("/feed") ||
     lowerPath.startsWith("/author")
   ) {
-    return NextResponse.redirect(new URL("/blog", req.url), 301);
+    return redirectTo("/blog");
   }
   if (
     lowerPath.startsWith("/wp-") ||
     lowerPath.includes("wp-content") ||
     lowerPath.includes("wp-includes")
   ) {
-    return NextResponse.redirect(new URL("/", req.url), 301);
+    return redirectTo("/");
   }
 
   // Old contact / pricing aliases
@@ -106,18 +114,22 @@ export async function middleware(req: NextRequest) {
     lowerPath === "/epikoinonia" ||
     lowerPath === "/about-us"
   ) {
-    return NextResponse.redirect(new URL("/about", req.url), 301);
+    return redirectTo("/about");
   }
   if (
     lowerPath === "/pricing" ||
     lowerPath === "/times" ||
     lowerPath === "/timokatalogos"
   ) {
-    return NextResponse.redirect(new URL("/estimate", req.url), 301);
+    return redirectTo("/estimate");
+  }
+
+  // 1b. Canonical apex (sgk.gr) -> https://www.sgk.gr permanent 301 redirect
+  if (host === "sgk.gr") {
+    return NextResponse.redirect(`https://www.sgk.gr${pathname}${search}`, 301);
   }
 
   // 2. Hosting suspension check for managed client domains (skip completely for sgk.gr & internal domains)
-  const host = (req.headers.get("host") || "").toLowerCase().trim();
   const isInternalHost = 
     !host || 
     host.includes("sgk.gr") || 

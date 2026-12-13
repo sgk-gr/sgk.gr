@@ -24,20 +24,23 @@ const navItems = [
     href: "/ai-agents", 
     color: "bg-[#3b5bdb]",
     submenu: [
+      { label: "🏆 AI Agents Ελλάδα (Εταιρείες & Οδηγός)", href: "/ai-agents-greece" },
       { label: "⭐ AI Agents & SoftOne ERP Integration", href: "/ai-agents-erp-softone" },
       { label: "📞 Voice AI Τηλεφωνικά Κέντρα (PBX)", href: "/voice-ai-telefonia" },
       { label: "🛍️ AI Agents για E-Commerce & Support", href: "/ai-agents-ecommerce" },
-      { label: "✨ Live Video AI Agents (Demo)", href: "/liveavatar-demo2" },
+      { label: "🎥 Live Video AI Agents (Ψηφιακοί Υπάλληλοι)", href: "/order-ai-agent" },
       { label: "Όλοι οι AI Agents & Custom AI", href: "/ai-agents" }
     ]
   },
   { label: "Λύσεις", href: "/solutions", color: "bg-[#facc15]" },
   { label: "Πελάτες", href: "/portfolio", color: "bg-[#3b5bdb]" },
+  { label: "Blog", href: "/blog", color: "bg-[#facc15]" },
   { 
     label: "Η Εταιρεία", 
     href: "/about", 
     color: "bg-[#4ade80]",
     submenu: [
+      { label: "Ποιοι Είμαστε (SGK Digital)", href: "/about" },
       { label: "Καινοτομία στην SGK Digital", href: "/innovation" }
     ]
   },

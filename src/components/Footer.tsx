@@ -178,14 +178,19 @@ const Footer = () => {
           </div>
 
           {/* Services Navigation */}
-          <nav className="lg:col-span-3 flex flex-col gap-3" aria-label="Υπηρεσίες">
+          <nav className="lg:col-span-3 flex flex-col gap-2.5" aria-label="Υπηρεσίες">
             <h3 className="text-sm font-bold uppercase tracking-widest text-white/60 mb-2">Υπηρεσίες</h3>
             <Link href="/ai-agents-greece" className="text-sm text-blue-400 font-bold hover:text-white transition-colors">AI Agents Ελλάδα (Εταιρείες)</Link>
             <Link href="/ai-agents" className="text-sm text-cyan-400 font-bold hover:text-white transition-colors">Κατασκευή AI Agents & Custom AI</Link>
+            <Link href="/voice-ai-telefonia" className="text-sm text-white hover:text-primary transition-colors">Voice AI Τηλεφωνικά Κέντρα (PBX)</Link>
+            <Link href="/ai-agents-erp-softone" className="text-sm text-white hover:text-primary transition-colors">AI Agents & SoftOne / Entersoft ERP</Link>
+            <Link href="/ai-agents-ecommerce" className="text-sm text-white hover:text-primary transition-colors">AI Agents για E-Commerce & Support</Link>
             <Link href="/order-ai-agent" className="text-sm text-emerald-400 font-bold hover:text-white transition-colors">Live Video AI Agents (24/7)</Link>
+            <Link href="/kataskevi-istoselidas-ike" className="text-sm text-amber-400 font-bold hover:text-white transition-colors">Κατασκευή Ιστοσελίδας για ΙΚΕ 80€ (ΓΕΜΗ)</Link>
             <Link href="/web-development" className="text-sm text-white hover:text-primary transition-colors">Web Development & Custom Apps</Link>
             <Link href="/kataskevi-istoselidon" className="text-sm text-white hover:text-primary transition-colors">Κατασκευή Ιστοσελίδων</Link>
-            <Link href="/kataskevi-istoselidas-ike" className="text-sm text-amber-400 font-bold hover:text-white transition-colors">Κατασκευή Ιστοσελίδας για ΙΚΕ 80€ (ΓΕΜΗ)</Link>
+            <Link href="/portfolio" className="text-sm text-white/80 hover:text-primary transition-colors">Πελάτες & Case Studies</Link>
+            <Link href="/about" className="text-sm text-white/80 hover:text-primary transition-colors">Η Εταιρεία (SGK Digital)</Link>
             <a
               href="https://www.renigen.app/"
               target="_blank"
