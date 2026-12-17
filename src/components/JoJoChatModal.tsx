@@ -6,6 +6,7 @@ import { Bot, X, Send, User, ChevronRight, ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { sendContactEmail } from "@/lib/resend";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "@/lib/supabase";
 
 const slides = [
   {
@@ -125,14 +126,11 @@ export default function JoJoChatModal({ isOpen, onClose }: JoJoChatModalProps) {
     setIsLoading(true);
 
     try {
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || import.meta.env?.VITE_SUPABASE_URL;
-      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || import.meta.env?.VITE_SUPABASE_ANON_KEY;
-
-      const response = await fetch(`${supabaseUrl}/functions/v1/chat`, {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/chat`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${supabaseAnonKey}`
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
         },
         body: JSON.stringify({ messages: newMessages }),
       });

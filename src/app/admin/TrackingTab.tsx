@@ -6,7 +6,7 @@ import {
   Brain, BarChart2, Calendar, RefreshCcw, ArrowRight, Smartphone, Monitor,
   Trash2
 } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { supabase, SUPABASE_URL, SUPABASE_ANON_KEY } from "@/lib/supabase";
 import { toast } from "sonner";
 
 interface TrackingSession {
@@ -198,14 +198,11 @@ ${JSON.stringify(sessionSummary, null, 2)}
 
 Να είσαι σύντομος και περιεκτικός, χρησιμοποιώντας bullet points.`;
 
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-      const response = await fetch(`${supabaseUrl}/functions/v1/chat`, {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/chat`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${supabaseAnonKey}`
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
         },
         body: JSON.stringify({ messages: [{ role: "user", content: prompt }] }),
       });
