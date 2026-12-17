@@ -217,6 +217,7 @@ export default function JoJoChatModal({ isOpen, onClose }: JoJoChatModalProps) {
 
   const renderMessageContent = (content: string, role: string) => {
     if (!content) return null;
+    const cleanedContent = content.replace(/\*\*/g, "");
     
     // Match both markdown link [text](url) and raw URLs
     const combinedRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)/g;
@@ -229,10 +230,10 @@ export default function JoJoChatModal({ isOpen, onClose }: JoJoChatModalProps) {
       : "text-[#8b5cf6] underline hover:text-[#7c3aed] font-semibold break-all";
       
     combinedRegex.lastIndex = 0;
-    while ((match = combinedRegex.exec(content)) !== null) {
+    while ((match = combinedRegex.exec(cleanedContent)) !== null) {
       // Add text before the match
       if (match.index > lastIndex) {
-        elements.push(content.substring(lastIndex, match.index));
+        elements.push(cleanedContent.substring(lastIndex, match.index));
       }
       
       let anchorText = "";
@@ -300,8 +301,8 @@ export default function JoJoChatModal({ isOpen, onClose }: JoJoChatModalProps) {
     }
     
     // Add remaining text
-    if (lastIndex < content.length) {
-      elements.push(content.substring(lastIndex));
+    if (lastIndex < cleanedContent.length) {
+      elements.push(cleanedContent.substring(lastIndex));
     }
     
     return elements;

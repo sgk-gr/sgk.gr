@@ -36,15 +36,16 @@ const playNotificationSound = () => {
 
 const renderFormattedContent = (content: string) => {
   if (!content) return null;
+  const cleanedContent = content.replace(/\*\*/g, "");
 
   const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g;
   const parts: (string | JSX.Element)[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = linkRegex.exec(content)) !== null) {
+  while ((match = linkRegex.exec(cleanedContent)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(content.substring(lastIndex, match.index));
+      parts.push(cleanedContent.substring(lastIndex, match.index));
     }
     const linkText = match[1];
     let url = match[2];
@@ -68,8 +69,8 @@ const renderFormattedContent = (content: string) => {
     lastIndex = linkRegex.lastIndex;
   }
 
-  if (lastIndex < content.length) {
-    parts.push(content.substring(lastIndex));
+  if (lastIndex < cleanedContent.length) {
+    parts.push(cleanedContent.substring(lastIndex));
   }
 
   return <>{parts.map((p, i) => (typeof p === 'string' ? <span key={i}>{p}</span> : p))}</>;
