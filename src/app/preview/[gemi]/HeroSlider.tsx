@@ -9,6 +9,8 @@ interface Slide {
   sub: string;
 }
 
+const SLIDE_DURATION_MS = 5500;
+
 export default function HeroSlider({
   slides,
   accentHex,
@@ -25,7 +27,7 @@ export default function HeroSlider({
   useEffect(() => {
     const id = setInterval(() => {
       setActive((prev) => (prev + 1) % slides.length);
-    }, 5500);
+    }, SLIDE_DURATION_MS);
     return () => clearInterval(id);
   }, [slides.length]);
 
@@ -33,6 +35,13 @@ export default function HeroSlider({
 
   return (
     <section className="relative w-full h-[calc(100vh-5rem)] supports-[height:100dvh]:h-[calc(100dvh-5rem)] min-h-[480px] overflow-hidden bg-slate-950">
+      <style>{`
+        @keyframes sgk-hero-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+      `}</style>
+
       {slides.map((slide, idx) => (
         <div
           key={idx}
@@ -49,7 +58,7 @@ export default function HeroSlider({
         </div>
       ))}
 
-      <div className="relative z-10 h-full max-w-5xl mx-auto px-5 sm:px-6 pt-6 pb-16 flex flex-col items-center justify-center text-center text-white">
+      <div className="relative z-10 h-full max-w-5xl mx-auto px-5 sm:px-6 pt-6 pb-10 flex flex-col items-center justify-center text-center text-white">
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] drop-shadow-md max-w-4xl">
           {current.headline}
         </h1>
@@ -67,24 +76,22 @@ export default function HeroSlider({
             {phone ? `Επικοινωνία: ${phone}` : "Επικοινωνία"}
           </a>
         </div>
+      </div>
 
-        {/* Slide dots (Terra Build style pill dot) */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2">
-          {slides.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              aria-label={`Slide ${idx + 1}`}
-              onClick={() => setActive(idx)}
-              style={{
-                backgroundColor: idx === active ? accentHex : "rgba(255,255,255,0.55)",
-              }}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                idx === active ? "w-7" : "w-2"
-              }`}
-            />
-          ))}
-        </div>
+      {/* Subtle transparent auto-progress loader bar */}
+      <div
+        className="absolute bottom-0 left-0 right-0 z-20 h-[3px] bg-white/15 pointer-events-none"
+        aria-hidden="true"
+      >
+        <div
+          key={active}
+          style={{
+            transformOrigin: "left center",
+            animation: `sgk-hero-progress ${SLIDE_DURATION_MS}ms linear forwards`,
+            backgroundColor: "rgba(255, 255, 255, 0.55)",
+          }}
+          className="h-full w-full"
+        />
       </div>
     </section>
   );
