@@ -6,8 +6,14 @@ export function buildProfessionalEmailHtml(opts: {
   buttonLink?: string;
   unsubscribeToken: string;
   industry?: string;
+  includeFooter?: boolean;
 }): string {
   const { bodyHtml, buttonText, buttonLink, unsubscribeToken } = opts;
+  const isInternalAdmin =
+    unsubscribeToken === "admin-alert" ||
+    unsubscribeToken === "admin-notification" ||
+    unsubscribeToken === "preview-activation";
+  const showFooter = opts.includeFooter ?? !isInternalAdmin;
   const unsubLink = `https://www.sgk.gr/unsubscribe?token=${unsubscribeToken}`;
   
   // Prevent duplicate CTA button if bodyHtml already includes a link to buttonLink or the button text
@@ -58,7 +64,7 @@ export function buildProfessionalEmailHtml(opts: {
         ${ctaButton}
     </div>
 
-    <!-- Blue Footer -->
+    ${showFooter ? `<!-- Blue Footer -->
     <div style="position: relative;">
         <!-- Top strips -->
         <div style="display: flex; height: 12px; width: 100%;">
@@ -86,7 +92,11 @@ export function buildProfessionalEmailHtml(opts: {
     <div style="background-color: #f4f4f5; padding: 14px 20px; text-align: left; font-size: 11px; color: #666666; line-height: 1.4;">
         Αν δεν επιθυμείτε να λαμβάνετε μελλοντική επικοινωνία, μπορείτε να διαγραφείτε εδώ: 
         <br/><a href="${unsubLink}" target="_blank" style="color: #3b5bdb; text-decoration: underline;">Διαγραφή από τη λίστα</a>
-    </div>
+    </div>` : `<!-- Compact internal admin bottom accent -->
+    <div style="display: flex; height: 6px; width: 100%;">
+        <div style="width: 75%; background-color: #3b5bdb;"></div>
+        <div style="width: 25%; background-color: #facc15;"></div>
+    </div>`}
 </div>
 </body>
 </html>`;
