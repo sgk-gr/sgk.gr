@@ -56,16 +56,11 @@ export default async function PreviewHomePage({
               softBorder={theme.accentSoftBorder}
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="font-black text-lg sm:text-xl tracking-tight leading-none truncate">
-                  <span className="text-slate-950">{company.brandFirst}</span>
-                  {company.brandRest ? (
-                    <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
-                  ) : null}
-                </div>
-                <span className="inline-flex text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 shrink-0">
-                  DEMO
-                </span>
+              <div className="font-black text-lg sm:text-xl tracking-tight leading-none truncate">
+                <span className="text-slate-950">{company.brandFirst}</span>
+                {company.brandRest ? (
+                  <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
+                ) : null}
               </div>
               <div className="text-[10px] font-bold tracking-wider uppercase text-slate-500 mt-1 truncate">
                 {theme.subtitleTag} {company.legalBadge}

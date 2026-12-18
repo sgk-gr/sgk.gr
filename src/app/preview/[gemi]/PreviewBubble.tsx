@@ -21,10 +21,10 @@ export default function PreviewBubble({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Άνοιγμα προσφοράς ενεργοποίησης"
-        className="fixed bottom-5 right-5 z-50 group flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-[#3b5bdb] hover:bg-[#3251c4] text-white shadow-[0_12px_32px_rgba(59,91,219,0.45)] border-2 border-white/80 hover:scale-[1.03] transition-all cursor-pointer"
+        className="fixed bottom-5 right-5 z-50 group flex items-center gap-3 pl-2.5 pr-5 py-2.5 rounded-full bg-[#3b5bdb] hover:bg-[#3251c4] text-white shadow-[0_12px_32px_rgba(59,91,219,0.45)] border-2 border-white/80 hover:scale-[1.03] transition-all cursor-pointer"
       >
-        <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#111111] shrink-0 shadow-sm">
-          <span className="text-[11px] font-black tracking-tighter leading-none select-none">
+        <span className="relative flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#111111] shrink-0 shadow-sm">
+          <span className="text-[13px] font-black tracking-tighter leading-none select-none">
             sgk<span className="text-[#3b5bdb]">.</span>
           </span>
           <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
@@ -33,10 +33,10 @@ export default function PreviewBubble({
           </span>
         </span>
         <span className="text-left leading-tight">
-          <span className="block text-xs font-extrabold text-white whitespace-nowrap">
+          <span className="block text-sm sm:text-[15px] font-extrabold text-white whitespace-nowrap">
             Σας αρέσει; <span className="text-[#facc15]">65€ + ΦΠΑ</span>
           </span>
-          <span className="block text-[10px] font-semibold text-[#e0e7ff] whitespace-nowrap">
+          <span className="block text-xs font-semibold text-[#e0e7ff] whitespace-nowrap mt-0.5">
             Πατήστε για ενεργοποίηση →
           </span>
         </span>

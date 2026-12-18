@@ -75,9 +75,6 @@ export default async function PreviewGemiPage({
                     <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
                   ) : null}
                 </span>
-                <span className="inline-flex text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 shrink-0">
-                  DEMO
-                </span>
                 <span
                   style={{
                     backgroundColor: theme.accentSoftBg,
