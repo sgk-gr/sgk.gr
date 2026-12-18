@@ -247,7 +247,7 @@ export default function PreviewBubble({
             </button>
 
             <div className="pt-2 border-t border-slate-100">
-              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-center">
+              <p className="mb-1.5 text-[11px] font-semibold text-slate-500 text-center">
                 Ή καλέστε μας απευθείας
               </p>
               <div className="grid grid-cols-2 gap-2">
