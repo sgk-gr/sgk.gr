@@ -553,7 +553,7 @@ async function _deprecatedRunDailyAutoCampaigns(options?: {
   // Dynamically adapt targets to real available provider limits for today
   try {
     const brevoRemaining = await getBrevoRemainingCredits();
-    const totalAvailable = 100 + Math.max(0, brevoRemaining - 5); // 100 Resend + remaining Brevo (5 buffer)
+    const totalAvailable = 50 + Math.max(0, brevoRemaining - 5); // 50 Resend (50 reserved for replies/forms) + remaining Brevo (5 buffer)
     const initialTotal = newTarget + legacyTarget + ftthTarget + nonIkeTarget;
     if (initialTotal > totalAvailable && totalAvailable > 50) {
       console.log(`[dailyAutoCampaigns] Scaling daily targets from ${initialTotal} to ${totalAvailable} to match provider credits (Brevo credits left: ${brevoRemaining})`);
@@ -636,10 +636,10 @@ async function _deprecatedRunDailyAutoCampaigns(options?: {
       }
     }
 
-    // Strictly cap Resend at 98 emails for leads across all runs:
-    // First 98 emails of the day -> Resend; remaining emails -> Brevo.
-    // 2 Resend slots are strictly reserved for immediate, zero-latency Admin Reports to info@sgk.gr!
-    const resendBudgetRemaining = Math.max(0, 98 - alreadySentTodayCount);
+    // Strictly cap Resend at 50 emails for leads across all runs:
+    // First 50 emails of the day -> Resend; remaining emails -> Brevo.
+    // 50 Resend slots are strictly reserved for preview activation requests, replies & Admin Reports!
+    const resendBudgetRemaining = Math.max(0, 50 - alreadySentTodayCount);
     let resendAttemptedInRun = 0;
 
     console.log(`[dailyAutoCampaigns] Database verification complete: ${existingEmailSet.size} existing emails, ${alreadySentTodayCount} sent today (Resend budget left: ${resendBudgetRemaining}). Category counts:`, categoryCounts);
@@ -652,7 +652,7 @@ async function _deprecatedRunDailyAutoCampaigns(options?: {
     ) => {
       let i = 0;
       while (i < leads.length) {
-        const useBrevo = resendAttemptedInRun >= resendBudgetRemaining || report.providers.resend >= 100 || isResendQuotaReached();
+        const useBrevo = resendAttemptedInRun >= resendBudgetRemaining || report.providers.resend >= 50 || isResendQuotaReached();
         const chunkSize = useBrevo ? 10 : 2;
         const chunk = leads.slice(i, i + chunkSize);
         i += chunkSize;
@@ -688,8 +688,8 @@ async function _deprecatedRunDailyAutoCampaigns(options?: {
               industry: lead.company,
             });
 
-            // Hard stop on Resend at 100/day: strictly first 100 go to Resend, remaining 300 go directly to Brevo!
-            const canUseResend = resendAttemptedInRun < resendBudgetRemaining && report.providers.resend < 100 && !isResendQuotaReached();
+            // Hard stop on Resend at 50/day for cold outreach: remaining 50 slots stay reserved for replies & activation forms!
+            const canUseResend = resendAttemptedInRun < resendBudgetRemaining && report.providers.resend < 50 && !isResendQuotaReached();
             if (canUseResend) {
               resendAttemptedInRun++;
             }
