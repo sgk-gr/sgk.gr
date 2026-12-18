@@ -13,7 +13,7 @@ export default function NotFound() {
     const popularServices = [
         {
             title: "Υποχρεωτική Ιστοσελίδα ΙΚΕ",
-            badge: "80€ Τελική με ΦΠΑ",
+            badge: "65€ + ΦΠΑ",
             badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
             desc: "Πλήρης νομική συμμόρφωση ΓΕΜΗ (Ν.4072/2012) σε 24 ώρες με .gr domain & hosting 1 έτους.",
             href: "/kataskevi-istoselidas-ike",

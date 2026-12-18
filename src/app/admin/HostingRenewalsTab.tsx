@@ -342,7 +342,7 @@ export function HostingRenewalsTab() {
       });
       const data = await res.json();
       if (data.success) {
-        toast.success(`Το δοκιμαστικό email (${testStage}) για "${data.clientUsed || "πελάτη"}" με ποσό ${data.priceUsed || "80€"} στάλθηκε επιτυχώς στο ${testEmail}!`);
+        toast.success(`Το δοκιμαστικό email (${testStage}) για "${data.clientUsed || "πελάτη"}" με ποσό ${data.priceUsed || "65€ + ΦΠΑ"} στάλθηκε επιτυχώς στο ${testEmail}!`);
       } else {
         toast.error("Σφάλμα αποστολής δοκιμαστικού: " + (data.error || "Άγνωστο"));
       }
@@ -1183,7 +1183,7 @@ export function HostingRenewalsTab() {
                   type="text"
                   value={editPrice}
                   onChange={(e) => setEditPrice(e.target.value)}
-                  placeholder="80,00 € (με ΦΠΑ)"
+                  placeholder="65,00 € + ΦΠΑ"
                   className="w-full px-3 py-2 border border-gray-200 rounded-xl outline-none font-medium text-slate-800"
                 />
               </div>

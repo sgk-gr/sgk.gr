@@ -422,7 +422,7 @@ export async function POST(req: NextRequest) {
               ? `⚡ Σύνδεση με OpenData API Γ.Ε.ΜΗ. [Νέες Επιχειρήσεις ΕΚΤΟΣ Ι.Κ.Ε. (${nonIkeLabel}) | 📅 ${monthLabel}]...`
               : isLegacyIke
               ? `⚡ Σύνδεση με OpenData API Γ.Ε.ΜΗ. [Παλαιές Ι.Κ.Ε. ${targetYear} | 📅 ${monthLabel}]...`
-              : `⚡ Σύνδεση με OpenData API Γ.Ε.ΜΗ. [Νέες Ι.Κ.Ε. (Συμμόρφωση 80€) | 📅 ${monthLabel}]...`,
+              : `⚡ Σύνδεση με OpenData API Γ.Ε.ΜΗ. [Νέες Ι.Κ.Ε. (Συμμόρφωση 65€ + ΦΠΑ) | 📅 ${monthLabel}]...`,
             minDate,
             maxDate,
             maxResults,
@@ -807,7 +807,7 @@ export async function POST(req: NextRequest) {
                   : isNonIkeMode
                   ? `🏢 ΝΕΑ ΕΠΙΧΕΙΡΗΣΗ [${legalForm}] (Εκτός Ι.Κ.Ε.)! Προστέθηκε για καμπάνια Online Παρουσίας & AI (200€)!`
                   : isLegacyIke
-                  ? `🏛️ ΠΑΛΑΙΑ Ι.Κ.Ε. (${incDate || targetYear}) ΧΩΡΙΣ SITE! Προστέθηκε για τακτοποίηση ΓΕΜΗ (80€)!`
+                  ? `🏛️ ΠΑΛΑΙΑ Ι.Κ.Ε. (${incDate || targetYear}) ΧΩΡΙΣ SITE! Προστέθηκε για τακτοποίηση ΓΕΜΗ (65€ + ΦΠΑ)!`
                   : `🏢 ΝΕΑ Ι.Κ.Ε. ΧΩΡΙΣ SITE! Προστέθηκε στα υποψήφια leads!`,
                 stats: { totalExamined, added: insertedCount, totalDuplicates, totalHasWebsite, totalNoEmail, totalOldDate, totalCustomDomain }
               });

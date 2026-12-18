@@ -9,7 +9,7 @@ export interface HostingClientData {
   domainName: string;
   registrationDate: string; // YYYY-MM-DD
   renewalDate: string;      // YYYY-MM-DD
-  renewalPrice?: string;    // e.g. "80€"
+  renewalPrice?: string;    // e.g. "65€ + ΦΠΑ"
   daysRemaining: number;
 }
 
@@ -29,19 +29,18 @@ export const MANDATORY_RED_WARNING_HTML = `
 `;
 
 /**
- * Cleans the display price to avoid clutter like '(συμπ. ΦΠΑ)' and verbose decimals.
+ * Cleans the display price to avoid clutter like '(συμπ. ΦΠΑ)' and verbose decimals, while preserving '+ ΦΠΑ'.
  */
 export function cleanDisplayPrice(rawPrice?: string): string {
-  if (!rawPrice) return "80€";
+  if (!rawPrice) return "65€ + ΦΠΑ";
   const cleaned = rawPrice
-    .replace(/\s*\+\s*φπα/gi, "")
-    .replace(/\s*\+\s*vat/gi, "")
     .replace(/\s*\((?:συμπ\.?|συμπεριλαμβανομένου)\s*φπα\)/gi, "")
     .replace(/\s*(?:συμπ\.?|συμπεριλαμβανομένου)\s*φπα/gi, "")
     .replace(/,00\b/g, "")
     .replace(/\s*€/g, "€")
+    .replace(/\s*\+\s*(φπα|vat)/gi, " + ΦΠΑ")
     .trim();
-  return cleaned || "80€";
+  return cleaned || "65€ + ΦΠΑ";
 }
 
 /**

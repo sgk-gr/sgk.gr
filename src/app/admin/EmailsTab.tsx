@@ -354,7 +354,7 @@ const templates = [
     ✓ Τιμολόγιο για τα έξοδα της επιχείρησής σας &nbsp;|&nbsp; ✓ Καμία κρυφή χρέωση
   </div>
   <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #bfdbfe; font-size: 12px; color: #475569; line-height: 1.45;">
-    🔄 <strong>Ετήσια Ανανέωση:</strong> Από τον 2ο χρόνο, η συνδρομή για φιλοξενία (hosting) και domain παραμένει στα 80€/έτος με ΦΠΑ — <strong>χωρίς καμία δέσμευση</strong>, διακοπή όποτε θέλετε.
+    🔄 <strong>Ετήσια Ανανέωση:</strong> Από τον 2ο χρόνο, η συνδρομή για φιλοξενία (hosting) και domain παραμένει στα 65€/έτος + ΦΠΑ — <strong>χωρίς καμία δέσμευση</strong>, διακοπή όποτε θέλετε.
   </div>
 </div>
 
@@ -368,8 +368,8 @@ const templates = [
     defaultButtonLink: ""
   },
   {
-    name: "Istoselida ike 80 ευρω",
-    subject: "Σχετικά με τη δήλωση εταιρικής ιστοσελίδας στο Γ.Ε.ΜΗ. (80€ με ΦΠΑ)",
+    name: "Istoselida ike 65€ + ΦΠΑ",
+    subject: "Σχετικά με τη δήλωση εταιρικής ιστοσελίδας στο Γ.Ε.ΜΗ. (65€ + ΦΠΑ)",
     body: `<h2 style="color: #0f172a; font-size: 19px; font-weight: 800; line-height: 1.35; margin: 0 0 16px 0;">Η νέα σας Ι.Κ.Ε. χρειάζεται εταιρική ιστοσελίδα στο Γ.Ε.ΜΗ.</h2>
 
 <p style="margin: 0 0 14px 0; color: #334155; font-size: 15px; line-height: 1.6;">
@@ -385,7 +385,7 @@ const templates = [
 </p>
 
 <div style="background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 20px 0;">
-  <p style="margin: 0 0 6px 0; font-size: 14px; color: #0f172a; font-weight: 700;">Πλήρης λύση για 80€ (τελική τιμή με ΦΠΑ):</p>
+  <p style="margin: 0 0 6px 0; font-size: 14px; color: #0f172a; font-weight: 700;">Πλήρης λύση για 65€ + ΦΠΑ:</p>
   <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155; line-height: 1.6;">
     <li><strong>Έτοιμη ιστοσελίδα σε 24 ώρες</strong>, απολύτως συμβατή με τον νόμο.</li>
     <li><strong>Πιστοποιημένη διασύνδεση με το Γ.Ε.ΜΗ. (API)</strong> μέσω επίσημης πρόσβασης gov.gr.</li>
@@ -393,7 +393,7 @@ const templates = [
     <li><strong>Νόμιμο τιμολόγιο</strong> για τα έξοδα της εταιρείας σας.</li>
   </ul>
   <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 13px; color: #475569; line-height: 1.5;">
-    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>80€ / έτος (τελική με ΦΠΑ)</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
+    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>65€ / έτος + ΦΠΑ</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
   </div>
 </div>
 
@@ -403,7 +403,7 @@ const templates = [
 
 <div style="text-align: center; margin: 20px 0 10px;">
   <a href="https://www.sgk.gr/ike-offer" target="_blank" style="display:inline-block;background:#4ade80;color:#111;font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;padding:12px 28px;border-radius:20px;text-decoration:none;">
-    Έναρξη Ιστοσελίδας ΙΚΕ (80€)
+    Έναρξη Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)
   </a>
 </div>
 
@@ -418,8 +418,8 @@ const templates = [
     defaultButtonLink: ""
   },
   {
-    name: "🏛️ Παλαιές Ι.Κ.Ε. (2018–2025): Χωρίς Ιστοσελίδα ΓΕΜΗ (80€)",
-    subject: "Ενημέρωση Γ.Ε.ΜΗ.: Έλεγχος & τακτοποίηση εταιρικής ιστοσελίδας (80€ με ΦΠΑ)",
+    name: "🏛️ Παλαιές Ι.Κ.Ε. (2018–2025): Χωρίς Ιστοσελίδα ΓΕΜΗ (65€ + ΦΠΑ)",
+    subject: "Ενημέρωση Γ.Ε.ΜΗ.: Έλεγχος & τακτοποίηση εταιρικής ιστοσελίδας (65€ + ΦΠΑ)",
     body: `<h2 style="color: #0f172a; font-size: 19px; font-weight: 800; line-height: 1.35; margin: 0 0 16px 0;">
   Η Ι.Κ.Ε. σας δεν έχει δηλωμένη ιστοσελίδα στο Γ.Ε.ΜΗ.
 </h2>
@@ -441,7 +441,7 @@ const templates = [
 
 <div style="background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 14px 16px; margin: 20px 0; border-radius: 0 8px 8px 0;">
   <p style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a; font-weight: 700;">
-    Πλήρης τακτοποίηση για 80€ (τελική τιμή με ΦΠΑ):
+    Πλήρης τακτοποίηση για 65€ + ΦΠΑ:
   </p>
   <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155; line-height: 1.65;">
     <li><strong>Έτοιμη ιστοσελίδα σε 24 ώρες</strong>, συμβατή με τον Ν.4072/2012.</li>
@@ -450,7 +450,7 @@ const templates = [
     <li><strong>Νόμιμο τιμολόγιο</strong> για τα έξοδα της εταιρείας.</li>
   </ul>
   <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 13px; color: #475569; line-height: 1.5;">
-    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>80€ / έτος (τελική με ΦΠΑ)</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
+    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>65€ / έτος + ΦΠΑ</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
   </div>
 </div>
 
@@ -460,7 +460,7 @@ const templates = [
 
 <div style="text-align: center; margin: 22px 0 12px;">
   <a href="https://www.sgk.gr/ike-offer" target="_blank" style="display:inline-block;background:#4ade80;color:#111;font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;padding:12px 28px;border-radius:20px;text-decoration:none;">
-    Τακτοποίηση Ιστοσελίδας ΙΚΕ (80€)
+    Τακτοποίηση Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)
   </a>
 </div>
 
@@ -1067,7 +1067,7 @@ function safeEncodeBase64(data: any): string {
     const docUrl = `https://www.sgk.gr/doc/contract?id=${docId}&data=${b64}&download=1`;
 
     const companyLabel = contract.tradeName || contract.companyName || singleLeadTarget?.company || "";
-    const amountLabel = contract.totalAmountNum ? `${contract.totalAmountNum.toFixed(2).replace('.', ',')} €` : (contract.totalAmountText || "80,00 €");
+    const amountLabel = contract.totalAmountNum ? `${contract.totalAmountNum.toFixed(2).replace('.', ',')} €` : (contract.totalAmountText || "65,00 € + ΦΠΑ");
 
     // Cloud document sync
     try {
@@ -1333,7 +1333,7 @@ function safeEncodeBase64(data: any): string {
               }
             }
           } catch (e) {}
-          if (!prices[c.id]) prices[c.id] = "80,00 € (συμπ. ΦΠΑ)";
+          if (!prices[c.id]) prices[c.id] = "65,00 € + ΦΠΑ";
         });
         setClientHostingPrices(prices);
       } catch (e) {}
@@ -2578,7 +2578,7 @@ function safeEncodeBase64(data: any): string {
         if (data?.first_email_subject) subject = data.first_email_subject;
       }
 
-      let buttonText = "Έναρξη Ιστοσελίδας ΙΚΕ (80€)";
+      let buttonText = "Έναρξη Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)";
       let buttonLink = "https://www.sgk.gr/ike-offer";
 
       if (lead.type === "ftth_telecom") {
@@ -3369,7 +3369,7 @@ function safeEncodeBase64(data: any): string {
                 >
                   <option value="all">Όλες οι Κατηγορίες</option>
                   <option value="ftth_telecom">🔌 FTTH / Οπτικές Ίνες</option>
-                  <option value="new_ike">🏢 Νέες ΙΚΕ (80€)</option>
+                  <option value="new_ike">🏢 Νέες ΙΚΕ (65€ + ΦΠΑ)</option>
                   <option value="legacy_ike">🏛️ Παλαιές ΙΚΕ (2018–2024)</option>
                   <option value="non_ike">🚀 Επιχειρήσεις &amp; Ατομικές (100€)</option>
                 </select>
@@ -3453,7 +3453,7 @@ function safeEncodeBase64(data: any): string {
                                 </span>
                               ) : (
                                 <span className="px-2.5 py-1 rounded-lg text-[10.5px] font-black bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-xs">
-                                  🏢 Νέα ΙΚΕ (80€)
+                                  🏢 Νέα ΙΚΕ (65€ + ΦΠΑ)
                                 </span>
                               )}
                             </td>
@@ -3840,8 +3840,8 @@ function safeEncodeBase64(data: any): string {
                                 <span className="text-[10px] font-bold text-slate-500 uppercase">Host:</span>
                                 <input
                                   type="text"
-                                  defaultValue={clientHostingPrices[lead.id] || "80€"}
-                                  key={clientHostingPrices[lead.id] || "80€"}
+                                  defaultValue={clientHostingPrices[lead.id] || "65€ + ΦΠΑ"}
+                                  key={clientHostingPrices[lead.id] || "65€ + ΦΠΑ"}
                                   onBlur={(e) => handleUpdateLeadHostingPrice(lead.id, e.target.value)}
                                   onKeyDown={(e) => {
                                     if (e.key === "Enter") (e.target as HTMLInputElement).blur();
@@ -4460,7 +4460,7 @@ function safeEncodeBase64(data: any): string {
                       ? " • Χωρίς Website στο ΓΕΜΗ • Με Εταιρικό & Προσωπικό Email"
                       : scanCategory === "non_ike"
                       ? ` • ${scanNonIkeLegalType === "companies_only" ? "Μόνο Εταιρείες (Ο.Ε., Ε.Ε., Α.Ε.)" : scanNonIkeLegalType === "sole_only" ? "Μόνο Ατομικές Επιχειρήσεις" : "Όλες εκτός Ι.Κ.Ε. (Ο.Ε., Ε.Ε., Α.Ε., Ατομικές)"} • Καμπάνια Online Παρουσίας (200€)`
-                      : " • Μόνο Ι.Κ.Ε. • Συμμόρφωση 80€"}
+                      : " • Μόνο Ι.Κ.Ε. • Συμμόρφωση 65€ + ΦΠΑ"}
                   </p>
                 </div>
               </div>
@@ -4824,7 +4824,7 @@ function safeEncodeBase64(data: any): string {
               <div className="space-y-2 border border-slate-200 rounded-xl p-3.5 bg-slate-50/50">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold flex items-center gap-1.5">
-                    <span>🏢</span> Νέες Ι.Κ.Ε. (Συμμόρφωση 80€)
+                    <span>🏢</span> Νέες Ι.Κ.Ε. (Συμμόρφωση 65€ + ΦΠΑ)
                   </span>
                   <span className="font-mono font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md">
                     {dailyCampaignReport.newIke?.sent || 0} / {dailyCampaignReport.newIke?.target || 150}
@@ -4832,7 +4832,7 @@ function safeEncodeBase64(data: any): string {
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold flex items-center gap-1.5">
-                    <span>🏛️</span> Παλαιές Ι.Κ.Ε. (Χωρίς Site 80€)
+                    <span>🏛️</span> Παλαιές Ι.Κ.Ε. (Χωρίς Site 65€ + ΦΠΑ)
                   </span>
                   <span className="font-mono font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md">
                     {dailyCampaignReport.legacyIke?.sent || 0} / {dailyCampaignReport.legacyIke?.target || 100}

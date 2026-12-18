@@ -63,11 +63,11 @@ export const APPROVED_PLAIN_TEXT_IKE_EMAIL = {
 
 Επειδή στο ξεκίνημα τρέχουν ήδη πάρα πολλά πράγματα, αναλαμβάνουμε εμείς να κλείσουμε άμεσα την τυπική εκκρεμότητα της ιστοσελίδας για το Γ.Ε.ΜΗ. μέσα σε 24 ώρες, ώστε να είστε πλήρως καλυμμένοι χωρίς να χάνετε καθόλου χρόνο.
 
-Η λύση μας κοστίζει 80 ευρώ τελική τιμή με ΦΠΑ και περιλαμβάνει τα πάντα. Σας παραδίδουμε έτοιμη ιστοσελίδα σε 24 ώρες σύμφωνα με τις προδιαγραφές του νόμου, επίσημο .gr domain, ταχύτατο hosting για 1 χρόνο, εταιρικό email της μορφής info@h-etaireia-sas.gr, σχεδιασμό βασικού λογοτύπου και νόμιμο τιμολόγιο για τα έξοδα της εταιρείας σας.
+Η λύση μας κοστίζει 65 ευρώ + ΦΠΑ και περιλαμβάνει τα πάντα. Σας παραδίδουμε έτοιμη ιστοσελίδα σε 24 ώρες σύμφωνα με τις προδιαγραφές του νόμου, επίσημο .gr domain, ταχύτατο hosting για 1 χρόνο, εταιρικό email της μορφής info@h-etaireia-sas.gr, σχεδιασμό βασικού λογοτύπου και νόμιμο τιμολόγιο για τα έξοδα της εταιρείας σας.
 
 Επίσης, η ιστοσελίδα διαθέτει αυτόματη 24/7 διασύνδεση με το Γ.Ε.ΜΗ. Αυτό σημαίνει ότι οποιαδήποτε μελλοντική αλλαγή γίνει στο καταστατικό, στους διαχειριστές ή στις δημοσιεύσεις σας, η ιστοσελίδα ενημερώνεται αυτόματα ώστε να φαίνεται άμεσα στο σύστημα του Γ.Ε.ΜΗ. και να μην υπάρχει ποτέ κίνδυνος προστίμου.
 
-Από τον επόμενο χρόνο, η ετήσια συνδρομή για τη διατήρηση του domain και της φιλοξενίας παραμένει σταθερά στα 80 ευρώ τελική με ΦΠΑ, χωρίς καμία απολύτως δέσμευση.
+Από τον επόμενο χρόνο, η ετήσια συνδρομή για τη διατήρηση του domain και της φιλοξενίας παραμένει σταθερά στα 65 ευρώ + ΦΠΑ, χωρίς καμία απολύτως δέσμευση.
 
 Μπορείτε να δείτε δύο πρόσφατες ιστοσελίδες πελατών μας γράφοντας στον browser meltech-ike.gr και sellascountryhouses.gr
 
@@ -83,7 +83,7 @@ SGK Digital
 
 export const CAMPAIGN_TEMPLATES = {
   new_ike: {
-    subject: "Σχετικά με τη δήλωση εταιρικής ιστοσελίδας στο Γ.Ε.ΜΗ. (80€ με ΦΠΑ)",
+    subject: "Σχετικά με τη δήλωση εταιρικής ιστοσελίδας στο Γ.Ε.ΜΗ. (65€ + ΦΠΑ)",
     body: `<h2 style="color: #0f172a; font-size: 19px; font-weight: 800; line-height: 1.35; margin: 0 0 16px 0;">Η νέα σας Ι.Κ.Ε. χρειάζεται εταιρική ιστοσελίδα στο Γ.Ε.ΜΗ.</h2>
 
 <p style="margin: 0 0 14px 0; color: #334155; font-size: 15px; line-height: 1.6;">
@@ -99,7 +99,7 @@ export const CAMPAIGN_TEMPLATES = {
 </p>
 
 <div style="background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 20px 0;">
-  <p style="margin: 0 0 6px 0; font-size: 14px; color: #0f172a; font-weight: 700;">Πλήρης λύση για 80€ (τελική τιμή με ΦΠΑ):</p>
+  <p style="margin: 0 0 6px 0; font-size: 14px; color: #0f172a; font-weight: 700;">Πλήρης λύση για 65€ + ΦΠΑ:</p>
   <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155; line-height: 1.6;">
     <li><strong>Έτοιμη ιστοσελίδα σε 24 ώρες</strong>, απολύτως συμβατή με τον νόμο.</li>
     <li><strong>Πιστοποιημένη διασύνδεση με το Γ.Ε.ΜΗ. (API)</strong> μέσω επίσημης πρόσβασης gov.gr.</li>
@@ -107,18 +107,18 @@ export const CAMPAIGN_TEMPLATES = {
     <li><strong>Νόμιμο τιμολόγιο</strong> για τα έξοδα της εταιρείας σας.</li>
   </ul>
   <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 13px; color: #475569; line-height: 1.5;">
-    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>80€ / έτος (τελική με ΦΠΑ)</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
+    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>65€ / έτος + ΦΠΑ</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
   </div>
 </div>
 
 <p style="margin: 0 0 14px 0; color: #475569; font-size: 14px; line-height: 1.5;">
   Δείγματα πελατών μας: meltech-ike.gr, sellascountryhouses.gr<br/><br/><em>(Αν το έχετε ήδη τακτοποιήσει, αγνοήστε το μήνυμα και καλή συνέχεια!)</em>
 </p>`,
-    buttonText: "Έναρξη Ιστοσελίδας ΙΚΕ (80€)",
+    buttonText: "Έναρξη Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)",
     buttonLink: "https://www.sgk.gr/kataskevi-istoselidas-ike",
   },
   legacy_ike: {
-    subject: "Ενημέρωση Γ.Ε.ΜΗ.: Έλεγχος & τακτοποίηση εταιρικής ιστοσελίδας (80€ με ΦΠΑ)",
+    subject: "Ενημέρωση Γ.Ε.ΜΗ.: Έλεγχος & τακτοποίηση εταιρικής ιστοσελίδας (65€ + ΦΠΑ)",
     body: `<h2 style="color: #0f172a; font-size: 19px; font-weight: 800; line-height: 1.35; margin: 0 0 16px 0;">Η Ι.Κ.Ε. σας δεν έχει δηλωμένη ιστοσελίδα στο Γ.Ε.ΜΗ.</h2>
 
 <p style="margin: 0 0 14px 0; color: #334155; font-size: 15px; line-height: 1.6;">
@@ -137,7 +137,7 @@ export const CAMPAIGN_TEMPLATES = {
 
 <div style="background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 14px 16px; margin: 20px 0; border-radius: 0 8px 8px 0;">
   <p style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a; font-weight: 700;">
-    Πλήρης τακτοποίηση για 80€ (τελική τιμή με ΦΠΑ):
+    Πλήρης τακτοποίηση για 65€ + ΦΠΑ:
   </p>
   <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155; line-height: 1.65;">
     <li><strong>Έτοιμη ιστοσελίδα σε 24 ώρες</strong>, συμβατή με τον Ν.4072/2012.</li>
@@ -146,14 +146,14 @@ export const CAMPAIGN_TEMPLATES = {
     <li><strong>Νόμιμο τιμολόγιο</strong> για τα έξοδα της εταιρείας.</li>
   </ul>
   <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 13px; color: #475569; line-height: 1.5;">
-    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>80€ / έτος (τελική με ΦΠΑ)</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
+    🔄 <strong>Ετήσια Συνδρομή Φιλοξενίας:</strong> Από τον επόμενο χρόνο, η συνδρομή για τη διατήρηση του Hosting &amp; Domain παραμένει στα <strong>65€ / έτος + ΦΠΑ</strong> — <strong>χωρίς καμία δέσμευση</strong>, με δυνατότητα διακοπής όποτε θέλετε.
   </div>
 </div>
 
 <p style="margin: 0 0 12px 0; color: #475569; font-size: 14px; line-height: 1.55;">
   Δείγματα πελατών μας: meltech-ike.gr, sellascountryhouses.gr<br/><br/><em>(Αν το έχετε ήδη τακτοποιήσει, αγνοήστε το μήνυμα.)</em>
 </p>`,
-    buttonText: "Έναρξη Ιστοσελίδας ΙΚΕ (80€)",
+    buttonText: "Έναρξη Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)",
     buttonLink: "https://www.sgk.gr/kataskevi-istoselidas-ike",
   },
   ftth: {
@@ -262,7 +262,7 @@ export const CAMPAIGN_TEMPLATES = {
     ✓ Τιμολόγιο για τα έξοδα της επιχείρησής σας &nbsp;|&nbsp; ✓ Καμία κρυφή χρέωση
   </div>
   <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #bfdbfe; font-size: 12px; color: #475569; line-height: 1.45;">
-    🔄 <strong>Ετήσια Ανανέωση:</strong> Από τον 2ο χρόνο, η συνδρομή για φιλοξενία (hosting) και domain παραμένει στα 80€/έτος με ΦΠΑ — <strong>χωρίς καμία δέσμευση</strong>, διακοπή όποτε θέλετε.
+    🔄 <strong>Ετήσια Ανανέωση:</strong> Από τον 2ο χρόνο, η συνδρομή για φιλοξενία (hosting) και domain παραμένει στα 65€/έτος + ΦΠΑ — <strong>χωρίς καμία δέσμευση</strong>, διακοπή όποτε θέλετε.
   </div>
 </div>
 
@@ -836,7 +836,7 @@ async function _deprecatedRunDailyAutoCampaigns(options?: {
         
         <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <strong>🏢 Νέες Ι.Κ.Ε. (Συμμόρφωση 80€):</strong>
+            <strong>🏢 Νέες Ι.Κ.Ε. (Συμμόρφωση 65€ + ΦΠΑ):</strong>
             <div style="font-size: 12px; color: #64748b;">Στοχευμένες νέες συστάσεις τρέχοντος μήνα από ΓΕΜΗ</div>
           </div>
           <div style="font-weight: 800; color: #0f172a; font-size: 15px;">
@@ -846,7 +846,7 @@ async function _deprecatedRunDailyAutoCampaigns(options?: {
 
         <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <strong>🏛️ Παλαιές Ι.Κ.Ε. (2018–2024 χωρίς Site 80€):</strong>
+            <strong>🏛️ Παλαιές Ι.Κ.Ε. (2018–2024 χωρίς Site 65€ + ΦΠΑ):</strong>
             <div style="font-size: 12px; color: #64748b;">Ι.Κ.Ε. συστάσεων 2018 έως 2024 χωρίς δήλωση ιστοσελίδας</div>
           </div>
           <div style="font-weight: 800; color: #0f172a; font-size: 15px;">

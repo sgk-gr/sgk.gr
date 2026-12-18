@@ -63,7 +63,7 @@ const IKE_GEMI_EXPANSION = `
       <div class="bg-emerald-950/30 border-l-4 border-[#4ade80] p-5 rounded-r-xl my-8 text-slate-200">
         <p class="font-bold text-white mb-2">Πρακτική Σύνοψη Συμμόρφωσης Ι.Κ.Ε. &amp; Γ.Ε.ΜΗ. [2026]</p>
         <p class="text-sm leading-relaxed m-0">
-          Βάσει του Άρθρου 47 §2 του Ν.4072/2012 και των ΚΥΑ 46982/2025 &amp; 104666/2025, κάθε Ι.Κ.Ε. οφείλει να διαθέτει ενεργή εταιρική ιστοσελίδα δηλωμένη στο <a href="https://www.businessportal.gr/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">Γ.Ε.ΜΗ. (businessportal.gr)</a> εντός 30 ημερών από τη σύσταση. Η SGK Digital προσφέρει πλήρη συμμόρφωση με <strong>80€ τελική τιμή με ΦΠΑ</strong> σε 24 ώρες.
+          Βάσει του Άρθρου 47 §2 του Ν.4072/2012 και των ΚΥΑ 46982/2025 &amp; 104666/2025, κάθε Ι.Κ.Ε. οφείλει να διαθέτει ενεργή εταιρική ιστοσελίδα δηλωμένη στο <a href="https://www.businessportal.gr/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">Γ.Ε.ΜΗ. (businessportal.gr)</a> εντός 30 ημερών από τη σύσταση. Η SGK Digital προσφέρει πλήρη συμμόρφωση με <strong>65€ + ΦΠΑ</strong> σε 24 ώρες.
         </p>
       </div>
 
@@ -72,7 +72,7 @@ const IKE_GEMI_EXPANSION = `
         <li><strong><a href="/elegxos-ike-gemi" class="text-[#4ade80] underline font-bold">Δωρεάν Live Έλεγχος ΙΚΕ &amp; ΓΕΜΗ (ΑΦΜ / Αρ. ΓΕΜΗ):</a></strong> Ελέγξτε αμέσως τι βλέπει το <a href="https://opendata-api.businessportal.gr/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">επίσημο OpenData API του Γ.Ε.ΜΗ.</a> για την εταιρεία σας.</li>
         <li><strong><a href="/blog/pos-dilono-istoselida-ike-sto-gemi-odigos-2026" class="text-blue-400 underline">Πώς Δηλώνω Ιστοσελίδα ΙΚΕ στο Γ.Ε.ΜΗ. Βήμα-Βήμα:</a></strong> Αναλυτικές οδηγίες Taxisnet για το businessportal.gr.</li>
         <li><strong><a href="/blog/prostima-gemi-2026-kya-46982-2025-pinakas" class="text-blue-400 underline">Πίνακας Προστίμων Γ.Ε.ΜΗ. 2026:</a></strong> Αναλυτικά τα ποσά από 500€ έως 100.000€ ανά παράβαση.</li>
-        <li><strong><a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">Παραγγελία Ιστοσελίδας ΙΚΕ 80€ (Τελική με ΦΠΑ):</a></strong> .gr domain, 1 έτος hosting, SSL, εταιρικό email και αυτόματος συγχρονισμός Γ.Ε.ΜΗ. σε 24 ώρες.</li>
+        <li><strong><a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">Παραγγελία Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ):</a></strong> .gr domain, 1 έτος hosting, SSL, εταιρικό email και αυτόματος συγχρονισμός Γ.Ε.ΜΗ. σε 24 ώρες.</li>
       </ul>
 `;
 
@@ -218,9 +218,9 @@ export function enhanceBlogPost(post: BlogPost): BlogPost {
     if (!fallbackFaqs || fallbackFaqs.length === 0) {
       fallbackFaqs = [
         {
-          question: "Τι περιλαμβάνει η ιστοσελίδα ΙΚΕ των 80€ από την SGK Digital;",
+          question: "Τι περιλαμβάνει η ιστοσελίδα ΙΚΕ των 65€ + ΦΠΑ από την SGK Digital;",
           answer:
-            "Κοστίζει 80€ τελική τιμή με ΦΠΑ (όχι +ΦΠΑ) και περιλαμβάνει κατασκευή συμβατή με Ν.4072/2012 & ΚΥΑ 46982/2025, .gr domain, 1 έτος hosting, SSL, εταιρικό email και ζωντανή σύνδεση με το OpenData API του Γ.Ε.ΜΗ.",
+            "Κοστίζει 65€ + ΦΠΑ και περιλαμβάνει κατασκευή συμβατή με Ν.4072/2012 & ΚΥΑ 46982/2025, .gr domain, 1 έτος hosting, SSL, εταιρικό email και ζωντανή σύνδεση με το OpenData API του Γ.Ε.ΜΗ.",
         },
       ];
     }

@@ -89,7 +89,7 @@ export async function GET(req: NextRequest) {
         daysRemaining,
         isPaid,
         statusCategory,
-        renewalPrice: hosting.renewalPrice || "80,00 € (συμπ. ΦΠΑ)",
+        renewalPrice: hosting.renewalPrice || "65,00 € + ΦΠΑ",
         notes: hosting.notes || "",
         lastStageSent: hosting.lastStageSent || null,
         lastStageSentAt: hosting.lastStageSentAt || null,
@@ -138,7 +138,7 @@ export async function POST(req: NextRequest) {
 
       let companyName = body.companyName || "MELTECH Ι.Κ.Ε.";
       let domainName = body.domainName || "meltech-ike.gr";
-      let renewalPrice = body.renewalPrice || "80,00 € (συμπ. ΦΠΑ)";
+      let renewalPrice = body.renewalPrice || "65,00 € + ΦΠΑ";
       let registrationDate = "2025-02-06";
       let renewalDate = new Date(Date.now() + (stage === "20_days" ? 20 : stage === "15_days" ? 15 : stage === "5_days" ? 5 : stage === "3_days" ? 3 : 0) * 86400000).toISOString().split("T")[0];
       let daysRemaining = stage === "20_days" ? 20 : stage === "15_days" ? 15 : stage === "5_days" ? 5 : stage === "3_days" ? 3 : 0;
@@ -523,7 +523,7 @@ export async function POST(req: NextRequest) {
         domainName,
         registrationDate: client.created_at.split("T")[0],
         renewalDate,
-        renewalPrice: hosting.renewalPrice || "80,00 € (συμπ. ΦΠΑ)",
+        renewalPrice: hosting.renewalPrice || "65,00 € + ΦΠΑ",
         daysRemaining,
       };
 

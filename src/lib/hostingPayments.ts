@@ -6,7 +6,7 @@ export type HostingPaymentMethod = "stripe_live" | "stripe_sandbox" | "demo" | "
 export interface HostingPayment {
   id: string;
   paidAt: string; // ISO
-  amount: string; // e.g. "80.00"
+  amount: string; // e.g. "80.60"
   method: HostingPaymentMethod;
   sessionId?: string;
   prevExpiry: string | null; // YYYY-MM-DD
@@ -27,13 +27,16 @@ export function computeNewExpiry(currentExpiry: string | null | undefined, creat
   return base.toISOString().split("T")[0];
 }
 
-/** Extracts a numeric amount from a price string such as "80,00 € (συμπ. ΦΠΑ)" -> "80.00" */
+/** Extracts a gross numeric amount from a price string such as "65,00 € + ΦΠΑ" -> "80.60" or "80,00 € (συμπ. ΦΠΑ)" -> "80.00" */
 export function parseAmount(priceStr?: string): string {
-  if (!priceStr) return "80.00";
-  const m = priceStr.replace(/\s+/g, "").match(/(\d+[.,]?\d*)/);
-  if (!m) return "80.00";
+  if (!priceStr) return "80.60";
+  const clean = priceStr.toLowerCase().replace(/\s+/g, "");
+  const m = clean.match(/(\d+[.,]?\d*)/);
+  if (!m) return "80.60";
   const n = parseFloat(m[1].replace(",", "."));
-  return isNaN(n) ? "80.00" : n.toFixed(2);
+  if (isNaN(n)) return "80.60";
+  const addsVat = clean.includes("+φπα") || clean.includes("+vat") || clean.includes("+φ.π.α");
+  return (addsVat ? n * 1.24 : n).toFixed(2);
 }
 
 export function getPayments(hosting: any): HostingPayment[] {

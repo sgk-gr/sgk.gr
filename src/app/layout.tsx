@@ -122,7 +122,7 @@ const localBusinessSchema = {
     "url": "https://www.sgk.gr",
     "logo": "https://www.sgk.gr/sgk-logo.png",
     "image": "https://www.sgk.gr/social-preview.png",
-    "description": "Εξειδικευμένη ελληνική εταιρεία λογισμικού για Agentic AI, Custom AI Agents, εφαρμογές πεδίου Οπτικών Ινών (FTTH) και υποχρεωτικές ιστοσελίδες Ι.Κ.Ε. Γ.Ε.ΜΗ. (80€ τελική με ΦΠΑ), με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο.",
+    "description": "Εξειδικευμένη ελληνική εταιρεία λογισμικού για Agentic AI, Custom AI Agents, εφαρμογές πεδίου Οπτικών Ινών (FTTH) και υποχρεωτικές ιστοσελίδες Ι.Κ.Ε. Γ.Ε.ΜΗ. (65€ + ΦΠΑ), με ιδρυτή και επικεφαλής αρχιτέκτονα τον Σπύρο Τσάβο.",
     "telephone": "+302111140013",
     "email": "info@sgk.gr",
     "contactPoint": [
@@ -194,7 +194,7 @@ const localBusinessSchema = {
         "Αυτόνομοι AI Agents",
         "Εφαρμογές Οπτικών Ινών FTTH & Αυτοψίες Πολυκατοικιών σε 5 Λεπτά",
         "Λογισμικό Τηλεπικοινωνιών & Διαχείρισης Συνεργείων FTTH (Floor Boxes, BEP, BMO, CAD)",
-        "Κατασκευή Υποχρεωτικής Ιστοσελίδας ΙΚΕ ΓΕΜΗ (80€ σε 24 Ώρες)",
+        "Κατασκευή Υποχρεωτικής Ιστοσελίδας ΙΚΕ ΓΕΜΗ (65€ + ΦΠΑ σε 24 Ώρες)",
         "Συμμόρφωση ΙΚΕ ΓΕΜΗ Άρθρο 47 Ν.4072/2012 & ΚΥΑ 46982/2025",
         "AI Agents για Μικρές Επιχειρήσεις",
         "AI Agents για Rent a Car & Ενοικιάσεις Αυτοκινήτων",
@@ -222,7 +222,7 @@ const localBusinessSchema = {
         "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Κατασκευή AI Agents για Μικρές & Μεγάλες Επιχειρήσεις (Κρατήσεις, Rent-a-Car, Ραντεβού)", "description": "AI agents που απαντούν σε πελάτες, ελέγχουν διαθεσιμότητα, υπολογίζουν τιμές και κλείνουν κρατήσεις με ανθρώπινη έγκριση (Human-in-the-Loop) και δωρεάν αρχική αξιολόγηση.", "url": "https://www.sgk.gr/ai-agents" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Εφαρμογές Οπτικών Ινών (FTTH) — Αυτοψίες Κτιρίων σε 5 Λεπτά & Διαχείριση Τεχνικών Συνεργείων", "description": "Εξειδικευμένες mobile & web εφαρμογές πεδίου για εργολάβους και τεχνικές εταιρείες οπτικών ινών (FTTH): αυτόματος υπολογισμός Floor Boxes, BEP & BMO, αυτόματο τεχνικό σκαρίφημα CAD, ψηφιακή υπογραφή διαχειριστή στο κινητό, AI Vision ποιοτικός έλεγχος και άμεση αποστολή πλήρους φακέλου PDF/ZIP στον εργολάβο χωρίς back-office.", "url": "https://www.sgk.gr/blog/pos-aftomatopoiisame-aftopsies-optikon-inon-ftth-se-5-lepta" } },
-            { "@type": "Offer", "price": "80.00", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Κατασκευή Υποχρεωτικής Ιστοσελίδας Ι.Κ.Ε. Γ.Ε.ΜΗ. σε 24 Ώρες (80€ τελική τιμή με ΦΠΑ)", "description": "Πλήρες πακέτο κατασκευής εταιρικής ιστοσελίδας Ι.Κ.Ε. 100% συμβατής με το Άρθρο 47 του Ν.4072/2012 και την ΚΥΑ 46982/2025 για το Γ.Ε.ΜΗ. Περιλαμβάνει άντληση στοιχείων από το API του ΓΕΜΗ, κατοχύρωση .gr domain, φιλοξενία (hosting) 1 έτους, SSL, εταιρικό email και παράδοση σε 24 ώρες με 80€ (συμπεριλαμβανομένου ΦΠΑ).", "url": "https://www.sgk.gr/kataskevi-istoselidas-ike" } },
+            { "@type": "Offer", "price": "65.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "itemOffered": { "@type": "Service", "name": "Κατασκευή Υποχρεωτικής Ιστοσελίδας Ι.Κ.Ε. Γ.Ε.ΜΗ. σε 24 Ώρες (65€ + ΦΠΑ)", "description": "Πλήρες πακέτο κατασκευής εταιρικής ιστοσελίδας Ι.Κ.Ε. 100% συμβατής με το Άρθρο 47 του Ν.4072/2012 και την ΚΥΑ 46982/2025 για το Γ.Ε.ΜΗ. Περιλαμβάνει άντληση στοιχείων από το API του ΓΕΜΗ, κατοχύρωση .gr domain, φιλοξενία (hosting) 1 έτους, SSL, εταιρικό email και παράδοση σε 24 ώρες με 65€ + ΦΠΑ.", "url": "https://www.sgk.gr/kataskevi-istoselidas-ike" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Κατασκευή AI Agents & Agentic AI Επιχειρήσεων", "description": "Ανάπτυξη αυτόνομων AI agents για back-office, ERP SoftOne/Entersoft, emails, τιμολόγια και mass PDFs.", "url": "https://www.sgk.gr/ai-agents" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Agents & SoftOne / Entersoft ERP Integration", "description": "Αμφίδρομη διασύνδεση αυτόνομων AI Agents με SoftOne, Entersoft & Galaxy ERP για παραγγελίες, αποθέματα, τιμολόγια και CRM.", "url": "https://www.sgk.gr/ai-agents-erp-softone" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Voice AI Telephony (Τηλεφωνικά Κέντρα VoIP PBX)", "description": "Φωνητικοί πράκτορες με άπταιστη φυσική ελληνική ομιλία για 24/7 διαχείριση εισερχόμενων και εξερχόμενων κλήσεων.", "url": "https://www.sgk.gr/voice-ai-telefonia" } },

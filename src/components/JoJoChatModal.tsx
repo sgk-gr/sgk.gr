@@ -15,9 +15,9 @@ const slides = [
         Κατασκευή <br /> Ιστοσελίδας Ι.Κ.Ε. <br /> ΓΕΜΗ σε 24 Ώρες.
       </>
     ),
-    description: "Πλήρης εταιρική ιστοσελίδα Ι.Κ.Ε. για το ΓΕΜΗ σε 24 ώρες με domain .gr, hosting, email και SSL μόνο με 80€.",
+    description: "Πλήρης εταιρική ιστοσελίδα Ι.Κ.Ε. για το ΓΕΜΗ σε 24 ώρες με domain .gr, hosting, email και SSL μόνο με 65€ + ΦΠΑ.",
     image: "/hero_slide_4.webp",
-    linkText: "Δες την προσφορά (80€)",
+    linkText: "Δες την προσφορά (65€ + ΦΠΑ)",
     linkUrl: "/kataskevi-istoselidas-ike"
   },
   {

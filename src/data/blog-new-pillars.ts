@@ -116,7 +116,7 @@ export const NEW_PILLAR_POSTS: BlogPost[] = [
     image: "https://www.sgk.gr/ike-banner.jpg",
     metaTitle: "Δήλωση Ιστοσελίδας ΙΚΕ στο ΓΕΜΗ (businessportal.gr) Βήμα-Βήμα 2026 | SGK Digital",
     metaDescription:
-      "Πώς δηλώνω ιστοσελίδα ΙΚΕ στο ΓΕΜΗ βήμα-βήμα μέσω businessportal.gr και Taxisnet. Προθεσμία 30 ημερών, συχνά λάθη απόρριψης, έλεγχος ΑΦΜ και κατασκευή σε 24 ώρες με 80€ με ΦΠΑ.",
+      "Πώς δηλώνω ιστοσελίδα ΙΚΕ στο ΓΕΜΗ βήμα-βήμα μέσω businessportal.gr και Taxisnet. Προθεσμία 30 ημερών, συχνά λάθη απόρριψης, έλεγχος ΑΦΜ και κατασκευή σε 24 ώρες με 65€ + ΦΠΑ.",
     faqs: [
       {
         question: "Πού μπαίνω για να δηλώσω την ιστοσελίδα της ΙΚΕ στο ΓΕΜΗ;",
@@ -159,9 +159,9 @@ export const NEW_PILLAR_POSTS: BlogPost[] = [
         <li>Ασυμφωνία στοιχείων μεταξύ ιστοσελίδας και καταχωρίσεων Γ.Ε.ΜΗ. (η SGK Digital το λύνει οριστικά με ζωντανή σύνδεση στο <a href="https://opendata-api.businessportal.gr/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">OpenData API του Γ.Ε.ΜΗ.</a>).</li>
       </ul>
 
-      <h2>Δεν έχετε ακόμα ιστοσελίδα ΙΚΕ; Παραλαμβάνετε σε 24 Ώρες (80€ Τελική με ΦΠΑ)</h2>
+      <h2>Δεν έχετε ακόμα ιστοσελίδα ΙΚΕ; Παραλαμβάνετε σε 24 Ώρες (65€ + ΦΠΑ)</h2>
       <p>
-        Στη σελίδα <a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">Κατασκευή Ιστοσελίδας Ι.Κ.Ε. (SGK Digital)</a> αναλαμβάνουμε τα πάντα με <strong>80€ τελική τιμή συμπεριλαμβανομένου ΦΠΑ</strong> (όχι +ΦΠΑ): κατοχύρωση <code>.gr</code> domain, 1 έτος hosting, πιστοποιητικό SSL, εταιρικό email και αυτόματη σύνδεση με το API του Γ.Ε.ΜΗ. ώστε να είστε 100% καλυμμένοι πριν λήξει η προθεσμία των 30 ημερών.
+        Στη σελίδα <a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">Κατασκευή Ιστοσελίδας Ι.Κ.Ε. (SGK Digital)</a> αναλαμβάνουμε τα πάντα με <strong>65€ + ΦΠΑ</strong>: κατοχύρωση <code>.gr</code> domain, 1 έτος hosting, πιστοποιητικό SSL, εταιρικό email και αυτόματη σύνδεση με το API του Γ.Ε.ΜΗ. ώστε να είστε 100% καλυμμένοι πριν λήξει η προθεσμία των 30 ημερών.
       </p>
     `,
   },
@@ -177,7 +177,7 @@ export const NEW_PILLAR_POSTS: BlogPost[] = [
     image: "https://www.sgk.gr/ike-banner.jpg",
     metaTitle: "Πρόστιμα ΓΕΜΗ 2026 (ΚΥΑ 46982/2025): Πίνακας Ποινών για ΙΚΕ | SGK Digital",
     metaDescription:
-      "Όλα τα πρόστιμα ΓΕΜΗ 2026 (ΚΥΑ 46982/2025 & 104666/2025) για ΙΚΕ και εταιρείες: 500€–100.000€ για ιστοσελίδα, ανενεργό link & ισολογισμούς. Δωρεάν έλεγχος ΑΦΜ & συμμόρφωση με 80€.",
+      "Όλα τα πρόστιμα ΓΕΜΗ 2026 (ΚΥΑ 46982/2025 & 104666/2025) για ΙΚΕ και εταιρείες: 500€–100.000€ για ιστοσελίδα, ανενεργό link & ισολογισμούς. Δωρεάν έλεγχος ΑΦΜ & συμμόρφωση με 65€ + ΦΠΑ.",
     faqs: [
       {
         question: "Ποιο είναι το πρόστιμο αν μια ΙΚΕ δεν δηλώσει ιστοσελίδα στο ΓΕΜΗ;",
@@ -241,7 +241,7 @@ export const NEW_PILLAR_POSTS: BlogPost[] = [
       <h2>Πώς Αποφεύγετε Οριστικά τα Πρόστιμα σε 24 Ώρες</h2>
       <ol>
         <li><strong>Ελέγξτε την τρέχουσα εικόνα στο Γ.Ε.ΜΗ.:</strong> Χρησιμοποιήστε το εργαλείο <a href="/elegxos-ike-gemi" class="text-blue-400 underline">έλεγχος ΑΦΜ / ΓΕΜΗ</a> για να δείτε αν εμφανίζεται δηλωμένος ιστότοπος.</li>
-        <li><strong>Αποκτήστε συμβατό website συνδεδεμένο με το ΓΕΜΗ API:</strong> Στην <a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">SGK Digital (80€ τελική τιμή με ΦΠΑ)</a> η ιστοσελίδα αντλεί αυτόματα τα στοιχεία, τους ΚΑΔ και τα PDF ισολογισμών από το <a href="https://opendata-api.businessportal.gr/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">επίσημο OpenData API</a> — άρα δεν μένει ποτέ ανενημέρωτη.</li>
+        <li><strong>Αποκτήστε συμβατό website συνδεδεμένο με το ΓΕΜΗ API:</strong> Στην <a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">SGK Digital (65€ + ΦΠΑ)</a> η ιστοσελίδα αντλεί αυτόματα τα στοιχεία, τους ΚΑΔ και τα PDF ισολογισμών από το <a href="https://opendata-api.businessportal.gr/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">επίσημο OpenData API</a> — άρα δεν μένει ποτέ ανενημέρωτη.</li>
         <li><strong>Καταχωρίστε το URL στο businessportal.gr:</strong> Ακολουθήστε τον αναλυτικό οδηγό μας <a href="/blog/pos-dilono-istoselida-ike-sto-gemi-odigos-2026" class="text-blue-400 underline">πώς δηλώνω ιστοσελίδα ΙΚΕ στο ΓΕΜΗ</a>.</li>
       </ol>
     `,
@@ -288,7 +288,7 @@ export const NEW_PILLAR_POSTS: BlogPost[] = [
 
       <h2>Πώς Λύνει το Πρόβλημα Οριστικά το OpenData API της SGK Digital</h2>
       <p>
-        Στις περισσότερες Ι.Κ.Ε., το website φτιάχνεται μία φορά και μένει «νεκρό» για χρόνια: ο λογιστής ανεβάζει τον ισολογισμό στο Γ.Ε.ΜΗ., αλλά κανείς δεν θυμάται να ενημερώσει το site. Στις ιστοσελίδες που κατασκευάζει η <a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">SGK Digital (80€ τελική τιμή με ΦΠΑ)</a>, το site <strong>συνδέεται ζωντανά με το επίσημο OpenData API του Γ.Ε.ΜΗ.</strong>:
+        Στις περισσότερες Ι.Κ.Ε., το website φτιάχνεται μία φορά και μένει «νεκρό» για χρόνια: ο λογιστής ανεβάζει τον ισολογισμό στο Γ.Ε.ΜΗ., αλλά κανείς δεν θυμάται να ενημερώσει το site. Στις ιστοσελίδες που κατασκευάζει η <a href="/kataskevi-istoselidas-ike" class="text-blue-400 font-bold underline">SGK Digital (65€ + ΦΠΑ)</a>, το site <strong>συνδέεται ζωντανά με το επίσημο OpenData API του Γ.Ε.ΜΗ.</strong>:
       </p>
       <ul>
         <li>Κάθε νέο καταστατικό, τροποποίηση διαχειριστή ή ετήσιος ισολογισμός που δημοσιεύεται στο Γ.Ε.ΜΗ. <strong>αντλείται αυτόματα</strong>.</li>

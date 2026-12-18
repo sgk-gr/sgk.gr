@@ -22,11 +22,11 @@ export default function IkeBannerSection() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Κατασκευή Ιστοσελίδας για ΙΚΕ σε <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">24 Ώρες (80€)</span>
+              Κατασκευή Ιστοσελίδας για ΙΚΕ σε <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">24 Ώρες (65€ + ΦΠΑ)</span>
             </h2>
 
             <p className="text-slate-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-              Αποκτήστε την <strong>υποχρεωτική εταιρική ιστοσελίδα για την Ι.Κ.Ε. σας</strong> και δηλώστε την άμεσα στο Γ.Ε.ΜΗ. (businessportal.gr). Μόνο <strong>80€ τελική τιμή με ΦΠΑ</strong> (περιλαμβάνει .gr Domain, 1 έτος Cloud Hosting, SSL &amp; Εταιρικό Email) — χωρίς κρυφές χρεώσεις και με αυτόματη άντληση στοιχείων μέσω ΑΦΜ.
+              Αποκτήστε την <strong>υποχρεωτική εταιρική ιστοσελίδα για την Ι.Κ.Ε. σας</strong> και δηλώστε την άμεσα στο Γ.Ε.ΜΗ. (businessportal.gr). Μόνο <strong>65€ + ΦΠΑ</strong> (περιλαμβάνει .gr Domain, 1 έτος Cloud Hosting, SSL &amp; Εταιρικό Email) — χωρίς κρυφές χρεώσεις και με αυτόματη άντληση στοιχείων μέσω ΑΦΜ.
             </p>
 
             {/* Checklist */}
@@ -37,7 +37,7 @@ export default function IkeBannerSection() {
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                <span className="text-sm font-medium text-slate-200">80€ Τελική Τιμή με ΦΠΑ (όχι +ΦΠΑ)</span>
+                <span className="text-sm font-medium text-slate-200">65€ + ΦΠΑ (με τιμολόγιο εξόδων)</span>
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
@@ -55,7 +55,7 @@ export default function IkeBannerSection() {
                 href="/kataskevi-istoselidas-ike"
                 className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-8 rounded-lg shadow-lg shadow-blue-600/30 transition-all text-sm md:text-base group"
               >
-                <span>Παραγγελία Ιστοσελίδας ΙΚΕ (80€)</span>
+                <span>Παραγγελία Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -81,7 +81,7 @@ export default function IkeBannerSection() {
                   Ολοκληρωμένο Πακέτο ΙΚΕ ΓΕΜΗ
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-black text-white">80€</span>
+                  <span className="text-5xl font-black text-white">65€<span className="text-xl font-bold text-slate-300 ml-1">+ΦΠΑ</span></span>
                   <span className="text-emerald-400 text-sm font-bold">τελική τιμή με ΦΠΑ 24%</span>
                 </div>
                 <div className="text-xs text-slate-400 mt-1">

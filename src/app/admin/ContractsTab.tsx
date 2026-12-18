@@ -98,14 +98,14 @@ export const DEFAULT_CONTRACT: ContractData = {
   serviceTitle: "Κατασκευή Ιστοσελίδας Εταιρικής Διαφάνειας (Στοιχεία ΓΕΜΗ) & Σχεδιασμός Λογότυπου",
   serviceDescription: "Σχεδιασμός εταιρικού λογοτύπου (Logo Design), σχεδίαση, ανάπτυξη και παράδοση ιστοσελίδας εταιρικής διαφάνειας με τα βασικά στοιχεία της επιχείρησης έναντι του Γ.Ε.ΜΗ. (βάσει Ν.4072/2012), καταχώριση domain name (.gr), δημιουργία 1 επαγγελματικού εταιρικού email (info@...gr) και φιλοξενία (hosting) 1ου έτους.",
 
-  totalAmountNum: 80.00,
-  totalAmountText: "ογδόντα ευρώ (80,00 €)",
+  totalAmountNum: 80.60,
+  totalAmountText: "εξήντα πέντε ευρώ + Φ.Π.Α. 24% (65,00 € + Φ.Π.Α., τελική 80,60 €)",
   advanceAmountNum: 0.00,
   advanceAmountText: "μηδέν ευρώ (0,00 €)",
   remainingAmountNum: 0.00,
   remainingAmountText: "μηδέν ευρώ (0,00 €)",
-  renewalAmountNum: 80.00,
-  renewalAmountText: "ογδόντα ευρώ (80,00 €)",
+  renewalAmountNum: 80.60,
+  renewalAmountText: "εξήντα πέντε ευρώ + Φ.Π.Α. 24% (65,00 € + Φ.Π.Α., τελική 80,60 €)",
   deliveryDaysNum: 5,
   deliveryDaysText: "πέντε (5)",
   ibanDetails: "GR4602601970000830201330337 (Eurobank), δικαιούχος Σπυρίδων Τσάβος",
@@ -219,7 +219,7 @@ export function ContractsTab({
 
   // Invoice Calculations based on contract state
   const getInvoiceCalculations = (c: ContractData) => {
-    const gross = c.totalAmountNum || 80;
+    const gross = c.totalAmountNum || 80.60;
     const net = Number((gross / 1.24).toFixed(2));
     const vat = Number((gross - net).toFixed(2));
     const withholding = gross >= 300 ? Number((net * 0.20).toFixed(2)) : 0;
@@ -286,18 +286,18 @@ export function ContractsTab({
         serviceType: "ike_gemi",
         serviceTitle: "Κατασκευή Ιστοσελίδας Εταιρικής Διαφάνειας (Στοιχεία ΓΕΜΗ) & Σχεδιασμός Λογότυπου",
         serviceDescription: "Σχεδιασμός εταιρικού λογοτύπου (Logo Design), σχεδίαση, ανάπτυξη και παράδοση ιστοσελίδας εταιρικής διαφάνειας με τα βασικά στοιχεία της επιχείρησης έναντι του Γ.Ε.ΜΗ. (βάσει Ν.4072/2012), καταχώριση domain name (.gr), δημιουργία 1 επαγγελματικού εταιρικού email (info@...gr) και φιλοξενία (hosting) 1ου έτους.",
-        totalAmountNum: 80,
-        totalAmountText: "ογδόντα ευρώ (80,00 €)",
+        totalAmountNum: 80.60,
+        totalAmountText: "εξήντα πέντε ευρώ + Φ.Π.Α. 24% (65,00 € + Φ.Π.Α., τελική 80,60 €)",
         advanceAmountNum: 0,
         advanceAmountText: "μηδέν ευρώ (0,00 €)",
         remainingAmountNum: 0,
         remainingAmountText: "μηδέν ευρώ (0,00 €)",
-        renewalAmountNum: 80,
-        renewalAmountText: "ογδόντα ευρώ (80,00 €)",
+        renewalAmountNum: 80.60,
+        renewalAmountText: "εξήντα πέντε ευρώ + Φ.Π.Α. 24% (65,00 € + Φ.Π.Α., τελική 80,60 €)",
         deliveryDaysNum: 5,
         deliveryDaysText: "πέντε (5)",
       }));
-      toast.info("Επιλέχθηκε το πακέτο: Ι.Κ.Ε. ΓΕΜΗ (80€)");
+      toast.info("Επιλέχθηκε το πακέτο: Ι.Κ.Ε. ΓΕΜΗ (65€ + ΦΠΑ = 80,60€ τελική)");
     } else if (presetId === "ai_agent") {
       setCurrentContract(prev => ({
         ...prev,
@@ -469,7 +469,7 @@ export function ContractsTab({
       <div style="margin-bottom: 10px;">
         <div style="font-weight: bold; margin-bottom: 3px; font-size: 13px;">Άρθρο 2 – Domain και φιλοξενία (hosting)</div>
         <p style="margin-bottom: 6px;">Το domain name και η φιλοξενία (hosting) της ιστοσελίδας περιλαμβάνονται στην αμοιβή του Άρθρου 4 για τον πρώτο χρόνο λειτουργίας.</p>
-        <p style="margin-bottom: 6px;">Μετά την παρέλευση του πρώτου έτους, η ανανέωση του domain και του hosting θα χρεώνεται στον Εργοδότη με το ποσό των <strong>${c.renewalAmountText}</strong> ετησίως, συμπεριλαμβανομένου Φ.Π.Α.</p>
+        <p style="margin-bottom: 6px;">Μετά την παρέλευση του πρώτου έτους, η ανανέωση του domain και του hosting θα χρεώνεται στον Εργοδότη με το ποσό των <strong>${c.renewalAmountText}</strong> ετησίως${c.renewalAmountText.includes("Φ.Π.Α.") ? "" : ", συμπεριλαμβανομένου Φ.Π.Α."}.</p>
       </div>
 
       <div style="margin-bottom: 10px;">
@@ -479,7 +479,7 @@ export function ContractsTab({
 
       <div style="margin-bottom: 10px;">
         <div style="font-weight: bold; margin-bottom: 3px; font-size: 13px;">Άρθρο 4 – Αμοιβή και τρόπος πληρωμής</div>
-        <p style="margin-bottom: 4px;"><strong>4.1</strong> Η συνολική συμφωνηθείσα αμοιβή για τον σχεδιασμό του λογοτύπου και την κατασκευή της ιστοσελίδας, συμπεριλαμβανομένων του domain name, του εταιρικού email και του hosting για τον πρώτο χρόνο, ανέρχεται στο ποσό των <strong>${c.totalAmountText}</strong>, συμπεριλαμβανομένου Φ.Π.Α.</p>
+        <p style="margin-bottom: 4px;"><strong>4.1</strong> Η συνολική συμφωνηθείσα αμοιβή για τον σχεδιασμό του λογοτύπου και την κατασκευή της ιστοσελίδας, συμπεριλαμβανομένων του domain name, του εταιρικού email και του hosting για τον πρώτο χρόνο, ανέρχεται στο ποσό των <strong>${c.totalAmountText}</strong>${c.totalAmountText.includes("Φ.Π.Α.") ? "" : ", συμπεριλαμβανομένου Φ.Π.Α."}.</p>
         ${c.advanceAmountNum === 0 
           ? `<p style="margin-bottom: 4px;"><strong>4.2</strong> Η εξόφληση της αμοιβής πραγματοποιείται <strong>εφάπαξ</strong> με την ανάθεση και πριν από την έναρξη των εργασιών. Ο Ανάδοχος δεν υπέχει καμία υποχρέωση έναρξης εργασιών πριν από την είσπραξη της αμοιβής.</p>` 
           : `<p style="margin-bottom: 4px;"><strong>4.2</strong> Ως προκαταβολή συμφωνείται το ποσό των <strong>${c.advanceAmountText}</strong>, το οποίο καταβάλλεται από τον Εργοδότη στον Ανάδοχο πριν από την έναρξη των εργασιών.</p>
@@ -794,13 +794,13 @@ export function ContractsTab({
     setCurrentContract(prev => ({
       ...prev,
       totalAmountNum: total,
-      totalAmountText: `${total === 80 ? "ογδόντα" : total === 150 ? "εκατόν πενήντα" : total === 124 ? "εκατόν είκοσι τεσσάρων" : total} ευρώ (${total.toFixed(2).replace(".", ",")} €)`,
+      totalAmountText: `${total === 80.6 ? "εξήντα πέντε + ΦΠΑ, τελικό ογδόντα κόμμα εξήντα" : total === 80 ? "ογδόντα" : total === 150 ? "εκατόν πενήντα" : total === 124 ? "εκατόν είκοσι τεσσάρων" : total} ευρώ (${total.toFixed(2).replace(".", ",")} €)`,
       advanceAmountNum: advance,
       advanceAmountText: advance === 0 ? "μηδέν ευρώ (0,00 €)" : `${advance === 50 ? "πενήντα" : advance} ευρώ (${advance.toFixed(2).replace(".", ",")} €)`,
       remainingAmountNum: remaining,
       remainingAmountText: remaining === 0 ? "μηδέν ευρώ (0,00 €)" : `${remaining === 74 ? "εβδομήντα τεσσάρων" : remaining} ευρώ (${remaining.toFixed(2).replace(".", ",")} €)`,
       renewalAmountNum: total,
-      renewalAmountText: `${total === 80 ? "ογδόντα" : total === 150 ? "εκατόν πενήντα" : total === 124 ? "εκατόν είκοσι τεσσάρων" : total} ευρώ (${total.toFixed(2).replace(".", ",")} €)`
+      renewalAmountText: `${total === 80.6 ? "εξήντα πέντε + ΦΠΑ, τελικό ογδόντα κόμμα εξήντα" : total === 80 ? "ογδόντα" : total === 150 ? "εκατόν πενήντα" : total === 124 ? "εκατόν είκοσι τεσσάρων" : total} ευρώ (${total.toFixed(2).replace(".", ",")} €)`
     }));
   };
 
@@ -827,13 +827,13 @@ export function ContractsTab({
 
 Άρθρο 2 – Domain και φιλοξενία (hosting)
 Το domain name και η φιλοξενία (hosting) της ιστοσελίδας περιλαμβάνονται στην αμοιβή του Άρθρου 4 για τον πρώτο χρόνο λειτουργίας.
-Μετά την παρέλευση του πρώτου έτους, η ανανέωση του domain και του hosting θα χρεώνεται στον Εργοδότη με το ποσό των ${currentContract.renewalAmountText} ετησίως, συμπεριλαμβανομένου Φ.Π.Α.
+Μετά την παρέλευση του πρώτου έτους, η ανανέωση του domain και του hosting θα χρεώνεται στον Εργοδότη με το ποσό των ${currentContract.renewalAmountText} ετησίως${currentContract.renewalAmountText.includes("Φ.Π.Α.") ? "" : ", συμπεριλαμβανομένου Φ.Π.Α."}.
 
 Άρθρο 3 – Χρόνος παράδοσης
 Ο Ανάδοχος υποχρεούται να παραδώσει την ολοκληρωμένη ιστοσελίδα εντός ${currentContract.deliveryDaysText} εργάσιμων ημερών από την ${currentContract.advanceAmountNum > 0 ? "καταβολή της προκαταβολής του Άρθρου 4" : "εξόφληση της αμοιβής του Άρθρου 4"}. Ο Εργοδότης υποχρεούται να παρέχει εγκαίρως στον Ανάδοχο τα απαραίτητα στοιχεία της επιχείρησης για την κατασκευή της ιστοσελίδας.
 
 Άρθρο 4 – Αμοιβή και τρόπος πληρωμής
-4.1 Η συνολική συμφωνηθείσα αμοιβή για την κατασκευή της ιστοσελίδας, συμπεριλαμβανομένων του domain name και του hosting για τον πρώτο χρόνο, ανέρχεται στο ποσό των ${currentContract.totalAmountText}, συμπεριλαμβανομένου Φ.Π.Α.
+4.1 Η συνολική συμφωνηθείσα αμοιβή για την κατασκευή της ιστοσελίδας, συμπεριλαμβανομένων του domain name και του hosting για τον πρώτο χρόνο, ανέρχεται στο ποσό των ${currentContract.totalAmountText}${currentContract.totalAmountText.includes("Φ.Π.Α.") ? "" : ", συμπεριλαμβανομένου Φ.Π.Α."}.
 ${currentContract.advanceAmountNum === 0 
   ? "4.2 Η εξόφληση της αμοιβής πραγματοποιείται εφάπαξ με την ανάθεση και πριν από την έναρξη των εργασιών. Ο Ανάδοχος δεν υπέχει καμία υποχρέωση έναρξης εργασιών πριν από την είσπραξη της αμοιβής."
   : `4.2 Ως προκαταβολή συμφωνείται το ποσό των ${currentContract.advanceAmountText}, το οποίο καταβάλλεται από τον Εργοδότη στον Ανάδοχο πριν από την έναρξη των εργασιών.\n4.3 Το υπόλοιπο ποσό των ${currentContract.remainingAmountText} εξοφλείται από τον Εργοδότη με την παράδοση της ιστοσελίδας.`
@@ -866,7 +866,7 @@ ${currentContract.advanceAmountNum === 0 ? "4.4" : "4.5"} Οι πληρωμές 
     const docUrl = `https://www.sgk.gr/doc/contract?id=${docId}&data=${encodeURIComponent(b64)}&download=1`;
 
     const companyLabel = toSave.tradeName || toSave.companyName || "";
-    const amountLabel = `${(toSave.totalAmountNum || 80).toFixed(2).replace(".", ",")} €`;
+    const amountLabel = `${(toSave.totalAmountNum || 80.60).toFixed(2).replace(".", ",")} €`;
 
     const draft = {
       subject: `Ιδιωτικό Συμφωνητικό Κατασκευής Ιστοσελίδας — ${companyLabel || "SGK Digital"}`,
@@ -1340,7 +1340,7 @@ ${currentContract.advanceAmountNum === 0 ? "4.4" : "4.5"} Οι πληρωμές 
                     }`}
                   >
                     <span className="block text-xs font-black">🏢 Ι.Κ.Ε. ΓΕΜΗ</span>
-                    <span className="text-[10px] font-bold text-blue-600">80,00 € (Εφάπαξ)</span>
+                    <span className="text-[10px] font-bold text-blue-600">65,00 € + ΦΠΑ (Εφάπαξ)</span>
                   </button>
 
                   <button
@@ -1675,7 +1675,7 @@ ${currentContract.advanceAmountNum === 0 ? "4.4" : "4.5"} Οι πληρωμές 
                       Το domain name και η φιλοξενία (hosting) της ιστοσελίδας περιλαμβάνονται στην αμοιβή του Άρθρου 4 για τον πρώτο χρόνο λειτουργίας.
                     </p>
                     <p>
-                      Μετά την παρέλευση του πρώτου έτους, η ανανέωση του domain και του hosting θα χρεώνεται στον Εργοδότη με το ποσό των <strong>{currentContract.renewalAmountText}</strong> ετησίως, συμπεριλαμβανομένου Φ.Π.Α.
+                      Μετά την παρέλευση του πρώτου έτους, η ανανέωση του domain και του hosting θα χρεώνεται στον Εργοδότη με το ποσό των <strong>{currentContract.renewalAmountText}</strong> ετησίως{currentContract.renewalAmountText.includes("Φ.Π.Α.") ? "" : ", συμπεριλαμβανομένου Φ.Π.Α."}.
                     </p>
                   </div>
 
@@ -1693,7 +1693,7 @@ ${currentContract.advanceAmountNum === 0 ? "4.4" : "4.5"} Οι πληρωμές 
                       Άρθρο 4 – Αμοιβή και τρόπος πληρωμής
                     </h3>
                     <p className="mb-1.5">
-                      <strong>4.1</strong> Η συνολική συμφωνηθείσα αμοιβή για τον σχεδιασμό του λογοτύπου και την κατασκευή της ιστοσελίδας, συμπεριλαμβανομένων του domain name, του εταιρικού email και του hosting για τον πρώτο χρόνο, ανέρχεται στο ποσό των <strong>{currentContract.totalAmountText}</strong>, συμπεριλαμβανομένου Φ.Π.Α.
+                      <strong>4.1</strong> Η συνολική συμφωνηθείσα αμοιβή για τον σχεδιασμό του λογοτύπου και την κατασκευή της ιστοσελίδας, συμπεριλαμβανομένων του domain name, του εταιρικού email και του hosting για τον πρώτο χρόνο, ανέρχεται στο ποσό των <strong>{currentContract.totalAmountText}</strong>{currentContract.totalAmountText.includes("Φ.Π.Α.") ? "" : ", συμπεριλαμβανομένου Φ.Π.Α."}.
                     </p>
 
                     {currentContract.advanceAmountNum === 0 ? (

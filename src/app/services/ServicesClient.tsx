@@ -120,7 +120,7 @@ export default function ServicesClient() {
               
               <h2 className="text-white text-3xl md:text-5xl font-light mb-6 leading-tight">
                 Κατασκευή Ιστοσελίδας για ΙΚΕ <br /> 
-                <span className="font-bold text-[#4ade80]">80€ Τελική Τιμή σε 24h</span>
+                <span className="font-bold text-[#4ade80]">65€ + ΦΠΑ σε 24h</span>
               </h2>
               
               <ul className="space-y-5 mb-10">
@@ -130,7 +130,7 @@ export default function ServicesClient() {
                 </li>
                 <li className="flex items-start text-slate-200 text-[15px] md:text-base">
                   <span className="w-3 h-3 bg-[#4ade80] mr-3.5 shrink-0 mt-1.5"></span>
-                  <span><strong>80€ Τελική Τιμή με ΦΠΑ 24%:</strong> Χωρίς κρυφές χρεώσεις (περιλαμβάνει τιμολόγιο εξόδου).</span>
+                  <span><strong>65€ + ΦΠΑ:</strong> Χωρίς κρυφές χρεώσεις (περιλαμβάνει τιμολόγιο εξόδου).</span>
                 </li>
                 <li className="flex items-start text-slate-200 text-[15px] md:text-base">
                   <span className="w-3 h-3 bg-[#4ade80] mr-3.5 shrink-0 mt-1.5"></span>
@@ -146,7 +146,7 @@ export default function ServicesClient() {
                 href="/kataskevi-istoselidas-ike"
                 className="inline-block bg-[#4ade80] text-black hover:bg-[#22c55e] transition-colors duration-300 font-bold py-4 px-10 rounded-sm shadow-lg w-full sm:w-auto text-lg text-center"
               >
-                Παραγγελία Ιστοσελίδας ΙΚΕ (80€)
+                Παραγγελία Ιστοσελίδας ΙΚΕ (65€ + ΦΠΑ)
               </Link>
             </motion.div>
 

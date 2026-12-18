@@ -286,7 +286,7 @@ export default function GemiCheckerClient() {
                         )}`}
                         className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 hover:underline"
                       >
-                        Θέλετε αυτόματη σύνδεση ΓΕΜΗ API (80€ τελική με ΦΠΑ); Δείτε εδώ →
+                        Θέλετε αυτόματη σύνδεση ΓΕΜΗ API (65€ + ΦΠΑ); Δείτε εδώ →
                       </Link>
                     </>
                   ) : (
@@ -297,7 +297,7 @@ export default function GemiCheckerClient() {
                       <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
                         Η μη καταχώριση εταιρικής ιστοσελίδας εντός 30 ημερών από τη σύσταση
                         επιφέρει διοικητικά πρόστιμα και κίνδυνο αναστολής καταχωρίσεων. Η SGK
-                        Digital την παραδίδει σε <strong>24 ώρες με 80€ τελική τιμή με ΦΠΑ</strong>{" "}
+                        Digital την παραδίδει σε <strong>24 ώρες με 65€ + ΦΠΑ</strong>{" "}
                         (.gr domain, 1 έτος hosting, SSL, email &amp; live ΓΕΜΗ API).
                       </p>
                       <Link
@@ -306,7 +306,7 @@ export default function GemiCheckerClient() {
                         )}#offer-form-box`}
                         className="inline-flex items-center gap-2 px-5 py-3 bg-[#4ade80] hover:bg-[#22c55e] text-black font-bold rounded-xl text-sm transition-all"
                       >
-                        Κατασκευή Σελίδας ΙΚΕ σε 24h (80€ με ΦΠΑ)
+                        Κατασκευή Σελίδας ΙΚΕ σε 24h (65€ + ΦΠΑ)
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </>
@@ -360,7 +360,7 @@ export default function GemiCheckerClient() {
               className="p-5 rounded-2xl bg-[#3b5bdb]/15 border border-[#3b5bdb]/40 hover:border-[#3b5bdb] transition-colors"
             >
               <div className="text-xs font-bold text-[#4ade80] uppercase mb-1">
-                80€ Τελική με ΦΠΑ
+                65€ + ΦΠΑ
               </div>
               <div className="font-heading font-bold text-white mb-1">
                 Κατασκευή Ιστοσελίδας ΙΚΕ

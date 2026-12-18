@@ -68,7 +68,7 @@ const structuredData = {
           name: "Τι κάνω αν δεν βρεθεί δηλωμένη ιστοσελίδα;",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Μπορείτε να παραγγείλετε άμεσα συμβατή ιστοσελίδα ΙΚΕ από την SGK Digital στο sgk.gr/kataskevi-istoselidas-ike με 80€ τελική τιμή με ΦΠΑ (παράδοση σε 24 ώρες, .gr domain, 1 έτος hosting, SSL, email & αυτόματη σύνδεση ΓΕΜΗ API) και να τη δηλώσετε στο businessportal.gr.",
+            text: "Μπορείτε να παραγγείλετε άμεσα συμβατή ιστοσελίδα ΙΚΕ από την SGK Digital στο sgk.gr/kataskevi-istoselidas-ike με 65€ + ΦΠΑ (παράδοση σε 24 ώρες, .gr domain, 1 έτος hosting, SSL, email & αυτόματη σύνδεση ΓΕΜΗ API) και να τη δηλώσετε στο businessportal.gr.",
           },
         },
       ],

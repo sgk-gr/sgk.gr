@@ -91,7 +91,7 @@ function KataskeviIkeContent() {
     try {
       await sendContactEmail({
         type: "ike_offer",
-        offerPrice: "80",
+        offerPrice: "65 + ΦΠΑ",
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
@@ -137,7 +137,7 @@ function KataskeviIkeContent() {
     },
     {
       q: "Πόσο κοστίζει η ιστοσελίδα ΙΚΕ στην SGK Digital;",
-      a: "Το πλήρες πακέτο κοστίζει 80€ ΤΕΛΙΚΗ ΤΙΜΗ ΜΕ ΦΠΑ (δεν είναι 80€ + ΦΠΑ, αλλά 80€ τελική τιμή συμπεριλαμβανομένου ΦΠΑ!). Περιλαμβάνει την κατασκευή της ιστοσελίδας, κατοχύρωση .gr domain name για 1 έτος, ταχύτατο hosting σε ιδιωτικούς servers, πιστοποιητικό SSL και εταιρικό email. Από τον 2ο χρόνο, η ετήσια ανανέωση hosting παραμένει σταθερά 80€/έτος με ΦΠΑ, χωρίς καμία απολύτως δέσμευση."
+      a: "Το πλήρες πακέτο κοστίζει 65€ + ΦΠΑ. Περιλαμβάνει την κατασκευή της ιστοσελίδας, κατοχύρωση .gr domain name για 1 έτος, ταχύτατο hosting σε ιδιωτικούς servers, πιστοποιητικό SSL και εταιρικό email. Από τον 2ο χρόνο, η ετήσια ανανέωση hosting παραμένει σταθερά 65€/έτος + ΦΠΑ, χωρίς καμία απολύτως δέσμευση."
     },
     {
       q: "Ποια είναι τα 10 υποχρεωτικά στοιχεία που πρέπει να περιέχει;",
@@ -248,7 +248,7 @@ function KataskeviIkeContent() {
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-black tracking-tight leading-[1.08] text-black mb-6">
                 Κατασκευή Ιστοσελίδας <br className="hidden sm:inline" />
                 για ΙΚΕ &amp; ΓΕΜΗ <br />
-                <span className="text-[#3b5bdb]">Μόνο 80€ Τελική Τιμή με ΦΠΑ</span>
+                <span className="text-[#3b5bdb]">Μόνο 65€ + ΦΠΑ</span>
               </h1>
 
               {/* Clear Subtitle */}
@@ -260,7 +260,7 @@ function KataskeviIkeContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-xl mb-8">
                 <div className="flex items-center text-sm font-bold text-gray-900 bg-[#f4f2ea] border border-black/5 px-4 py-3 rounded-lg shadow-sm">
                   <span className="w-3 h-3 bg-[#4ade80] mr-3 shrink-0"></span>
-                  <span>80€ Τελική με ΦΠΑ (όχι +ΦΠΑ)</span>
+                  <span>65€ + ΦΠΑ</span>
                 </div>
                 <div className="flex items-center text-sm font-bold text-gray-900 bg-[#f4f2ea] border border-black/5 px-4 py-3 rounded-lg shadow-sm">
                   <span className="w-3 h-3 bg-[#4ade80] mr-3 shrink-0"></span>
@@ -272,7 +272,7 @@ function KataskeviIkeContent() {
                 </div>
                 <div className="flex items-center text-sm font-bold text-gray-900 bg-[#f4f2ea] border border-black/5 px-4 py-3 rounded-lg shadow-sm">
                   <span className="w-3 h-3 bg-[#4ade80] mr-3 shrink-0"></span>
-                  <span>Ανανέωση 80€/έτος (Χωρίς Δέσμευση)</span>
+                  <span>Ανανέωση 65€/έτος + ΦΠΑ (Χωρίς Δέσμευση)</span>
                 </div>
               </div>
 
@@ -309,7 +309,7 @@ function KataskeviIkeContent() {
               {/* Neo-brutalist Top Ribbon */}
               <div className="bg-[#facc15] text-black font-black text-xs uppercase tracking-wider py-2.5 px-4 rounded-t-xl text-center border-t-2 border-x-2 border-black/10 shadow-md flex items-center justify-center gap-1.5">
                 <Sparkles size={14} className="text-black" />
-                <span>ΚΑΤΑΣΚΕΥΗ ΣΕ 24h • 80€ ΤΕΛΙΚΗ ΜΕ ΦΠΑ</span>
+                <span>ΚΑΤΑΣΚΕΥΗ ΣΕ 24h • 65€ + ΦΠΑ</span>
               </div>
 
               {/* Form Container */}
@@ -487,7 +487,7 @@ function KataskeviIkeContent() {
                   <div className="text-[10px] uppercase font-bold text-white/60 tracking-wider">Παράδοση</div>
                 </div>
                 <div className="bg-white/5 border border-white/10 p-3 rounded-lg min-w-[85px]">
-                  <div className="text-xl md:text-2xl font-black text-[#facc15]">80€</div>
+                  <div className="text-xl md:text-2xl font-black text-[#facc15]">65€ + ΦΠΑ</div>
                   <div className="text-[10px] uppercase font-bold text-white/60 tracking-wider">Τελική με ΦΠΑ</div>
                 </div>
                 <div className="bg-white/5 border border-white/10 p-3 rounded-lg min-w-[85px]">
@@ -516,7 +516,7 @@ function KataskeviIkeContent() {
               Επιλογές &amp; Κόστος Κατασκευής Σελίδας ΙΚΕ
             </h2>
             <p className="text-gray-600 text-base leading-relaxed">
-              Γιατί η πρόταση της SGK Digital των <strong>80€ τελική τιμή με ΦΠΑ</strong> αποτελεί την πιο συμφέρουσα, διαφανή και ασφαλή λύση για κάθε ελληνική επιχείρηση.
+              Γιατί η πρόταση της SGK Digital των <strong>65€ + ΦΠΑ</strong> αποτελεί την πιο συμφέρουσα, διαφανή και ασφαλή λύση για κάθε ελληνική επιχείρηση.
             </p>
           </div>
 
@@ -562,7 +562,7 @@ function KataskeviIkeContent() {
                 <h3 className="text-2xl font-heading font-black text-white mt-2 mb-1">Ολοκληρωμένο Πακέτο ΓΕΜΗ</h3>
                 
                 <div className="text-4xl sm:text-5xl font-heading font-black text-[#4ade80] my-4">
-                  80€ <span className="text-sm font-bold text-white/80 block sm:inline">ΤΕΛΙΚΗ ΜΕ ΦΠΑ</span>
+                  65€ <span className="text-sm font-bold text-white/80 block sm:inline">+ ΦΠΑ</span>
                 </div>
                 
                 <p className="text-xs text-white/70 mb-6 leading-relaxed">
@@ -572,7 +572,7 @@ function KataskeviIkeContent() {
                 <ul className="space-y-3 text-sm text-white/95">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="text-[#4ade80] shrink-0" size={18} />
-                    <span><strong>80€ Τελική Τιμή με ΦΠΑ</strong> (περιλαμβάνεται)</span>
+                    <span><strong>65€ + ΦΠΑ</strong> (με νόμιμο τιμολόγιο)</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="text-[#4ade80] shrink-0" size={18} />
@@ -596,7 +596,7 @@ function KataskeviIkeContent() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="text-[#4ade80] shrink-0" size={18} />
-                    <span>Ανανέωση 80€/έτος με ΦΠΑ από το 2ο έτος (χωρίς δέσμευση)</span>
+                    <span>Ανανέωση 65€/έτος + ΦΠΑ από το 2ο έτος (χωρίς δέσμευση)</span>
                   </li>
                 </ul>
               </div>
@@ -605,7 +605,7 @@ function KataskeviIkeContent() {
                 onClick={handleCtaClick}
                 className="mt-8 w-full bg-[#4ade80] hover:bg-[#22c55e] text-black font-black py-4 rounded-lg transition-all text-sm uppercase tracking-wider shadow-lg active:scale-[0.98]"
               >
-                ΕΠΙΛΟΓΗ ΜΕ 80€ ➔
+                ΕΠΙΛΟΓΗ ΜΕ 65€ + ΦΠΑ ➔
               </button>
             </div>
 
@@ -872,13 +872,13 @@ function KataskeviIkeContent() {
             Χρειάζεστε Ιστοσελίδα ΙΚΕ Εντός 24 Ωρών;
           </h2>
           <p className="text-blue-100 text-base max-w-xl mx-auto mb-8 font-normal">
-            Μόνο 80€ τελική τιμή με ΦΠΑ. Συμπληρώστε το ΑΦΜ σας και αναλαμβάνουμε άμεσα την κατασκευή και ανάρτηση όλων των νόμιμων στοιχείων.
+            Μόνο 65€ + ΦΠΑ. Συμπληρώστε το ΑΦΜ σας και αναλαμβάνουμε άμεσα την κατασκευή και ανάρτηση όλων των νόμιμων στοιχείων.
           </p>
           <button 
             onClick={handleCtaClick}
             className="bg-[#4ade80] hover:bg-[#22c55e] text-black font-black px-10 py-4 rounded-lg transition-all text-sm uppercase tracking-wider shadow-2xl active:scale-[0.98]"
           >
-            ΠΑΡΑΓΓΕΛΙΑ ΣΕ 24h ΜΕ 80€ ➔
+            ΠΑΡΑΓΓΕΛΙΑ ΣΕ 24h ΜΕ 65€ + ΦΠΑ ➔
           </button>
         </div>
       </section>
