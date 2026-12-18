@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Phone, Sparkles, X } from "lucide-react";
 
 export default function PreviewBubble({
@@ -18,6 +18,16 @@ export default function PreviewBubble({
   const [website, setWebsite] = useState(""); // honeypot anti-spam
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    const handler = () => {
+      setErrorMsg("");
+      setStep("form");
+      setOpen(true);
+    };
+    window.addEventListener("sgk-open-preview-activate", handler);
+    return () => window.removeEventListener("sgk-open-preview-activate", handler);
+  }, []);
 
   const resetAndClose = () => {
     setOpen(false);
