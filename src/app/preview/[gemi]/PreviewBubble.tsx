@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Phone, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Phone, X } from "lucide-react";
 
 export default function PreviewBubble({
   companyName,
@@ -129,15 +129,9 @@ export default function PreviewBubble({
                 Πίσω
               </button>
             ) : (
-              <>
-                <span className="text-lg font-black tracking-tighter text-[#111111] leading-none shrink-0">
-                  sgk<span className="text-[#3b5bdb]">.</span>
-                </span>
-                <span className="inline-flex items-center gap-1 bg-[#3b5bdb]/10 text-[#3b5bdb] font-black text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">
-                  <Sparkles className="w-3 h-3" />
-                  Live Preview
-                </span>
-              </>
+              <span className="text-lg font-black tracking-tighter text-[#111111] leading-none shrink-0">
+                sgk<span className="text-[#3b5bdb]">.</span>
+              </span>
             )}
           </div>
           <button
