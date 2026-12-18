@@ -160,6 +160,12 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  if (lowerPath.startsWith("/preview")) {
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return res;
+  }
+
   return NextResponse.next();
 }
 

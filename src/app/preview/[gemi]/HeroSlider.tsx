@@ -59,7 +59,7 @@ export default function HeroSlider({
 
         <div className="mt-8">
           <a
-            href={phone ? `tel:${phone}` : "#contact"}
+            href="#contact"
             style={{ backgroundColor: accentHex }}
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white font-extrabold text-sm sm:text-base shadow-xl hover:brightness-110 transition"
           >

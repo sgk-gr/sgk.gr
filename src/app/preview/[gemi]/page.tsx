@@ -38,9 +38,9 @@ export default async function PreviewHomePage({
 
   const theme = INDUSTRY_THEMES[company.industry];
   const activateMail = `mailto:info@sgk.gr?subject=${encodeURIComponent(
-    `Ενεργοποίηση Ιστοσελίδας Γ.Ε.ΜΗ. — ${company.companyName} (${company.gemiNo})`
+    `Ενεργοποίηση Ιστοσελίδας Γ.Ε.ΜΗ. — ${company.companyName}`
   )}&body=${encodeURIComponent(
-    `Καλησπέρα σας,\n\nΕίδα το προσχέδιο για την ${company.companyName} (Αρ. Γ.Ε.ΜΗ.: ${company.gemiNo}) και θέλω να προχωρήσουμε στην ενεργοποίηση (65€ + ΦΠΑ).\n`
+    `Καλησπέρα σας,\n\nΕίδα το προσχέδιο για την ${company.companyName} και θέλω να προχωρήσουμε στην ενεργοποίηση (65€ + ΦΠΑ).\n`
   )}`;
 
   return (
@@ -48,7 +48,7 @@ export default async function PreviewHomePage({
       {/* Exact Terra Build Clean White Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-          <Link href={`/preview/${company.gemiNo}`} className="flex items-center gap-3 min-w-0">
+          <Link href={`/preview/${company.routeGemi}`} className="flex items-center gap-3 min-w-0">
             <div
               style={{ borderColor: theme.accentSoftBorder, color: theme.accentHex }}
               className="w-11 h-11 rounded-lg bg-white border-2 shadow-xs flex flex-col items-center justify-center shrink-0"
@@ -72,7 +72,7 @@ export default async function PreviewHomePage({
 
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
-              href={`/preview/${company.gemiNo}/gemi`}
+              href={`/preview/${company.routeGemi}/gemi`}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 transition shadow-xs"
             >
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: theme.accentHex }} />
@@ -82,7 +82,7 @@ export default async function PreviewHomePage({
 
             {company.phone ? (
               <a
-                href={`tel:${company.phone}`}
+                href="#contact"
                 style={{ backgroundColor: theme.accentHex }}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white font-extrabold text-xs sm:text-sm shadow-sm hover:brightness-110 transition"
               >
@@ -155,13 +155,13 @@ export default async function PreviewHomePage({
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href={`/preview/${company.gemiNo}`} className="text-slate-600 hover:text-slate-950 transition">
+                <Link href={`/preview/${company.routeGemi}`} className="text-slate-600 hover:text-slate-950 transition">
                   Αρχική Σελίδα
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/preview/${company.gemiNo}/gemi`}
+                  href={`/preview/${company.routeGemi}/gemi`}
                   className="inline-flex items-center gap-1.5 font-semibold hover:brightness-90 transition"
                   style={{ color: theme.accentHex }}
                 >
@@ -169,13 +169,11 @@ export default async function PreviewHomePage({
                   Εταιρική Δημοσιότητα Γ.Ε.ΜΗ.
                 </Link>
               </li>
-              {company.phone && (
-                <li>
-                  <a href={`tel:${company.phone}`} className="text-slate-600 hover:text-slate-950 transition">
-                    Τηλεφωνική Επικοινωνία
-                  </a>
-                </li>
-              )}
+              <li>
+                <a href="#contact" className="text-slate-600 hover:text-slate-950 transition">
+                  Τηλεφωνική Επικοινωνία
+                </a>
+              </li>
               <li>
                 <a href={activateMail} className="text-slate-600 hover:text-slate-950 transition">
                   Αποστολή Email
@@ -203,7 +201,8 @@ export default async function PreviewHomePage({
               </div>
               <div>
                 <strong className="text-slate-900">Αρ. Γ.Ε.ΜΗ.:</strong>{" "}
-                <span className="font-mono text-slate-900 font-semibold">{company.gemiNo}</span>
+                <span className="font-mono text-slate-900 font-semibold">{company.gemiNo}</span>{" "}
+                <span className="text-[10px] text-slate-500">(Demo)</span>
               </div>
               <div>
                 <strong className="text-slate-900">EUID:</strong>{" "}
@@ -211,17 +210,18 @@ export default async function PreviewHomePage({
               </div>
               <div>
                 <strong className="text-slate-900">Α.Φ.Μ.:</strong>{" "}
-                <span className="font-mono text-slate-900 font-semibold">{company.afm || "—"}</span>
+                <span className="font-mono text-slate-900 font-semibold">{company.afm}</span>{" "}
+                <span className="text-[10px] text-slate-500">(Demo)</span>
               </div>
             </div>
             <div className="mt-3">
               <Link
-                href={`/preview/${company.gemiNo}/gemi`}
+                href={`/preview/${company.routeGemi}/gemi`}
                 className="inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 hover:brightness-90 transition"
                 style={{ color: theme.accentHex }}
               >
                 <FileText className="w-3.5 h-3.5" />
-                Σελίδα Δημοσιότητας Γ.Ε.ΜΗ. →
+                Σελίδα Δημοσιότητας Γ.Ε.ΜΗ. (Demo) →
               </Link>
             </div>
           </div>
@@ -236,14 +236,10 @@ export default async function PreviewHomePage({
                 <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: theme.accentHex }} />
                 <span>{company.shortAddress}</span>
               </li>
-              {company.phone && (
-                <li className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accentHex }} />
-                  <a href={`tel:${company.phone}`} className="text-slate-900 font-bold hover:underline">
-                    {company.phone}
-                  </a>
-                </li>
-              )}
+              <li className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accentHex }} />
+                <span className="text-slate-900 font-bold">{company.phone}</span>
+              </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accentHex }} />
                 <span className="break-all">{company.demoEmail}</span>
@@ -255,7 +251,10 @@ export default async function PreviewHomePage({
         <div className="border-t border-slate-200 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <div>
-              © 2026 {company.tradeName} ({company.companyName}) — All Rights Reserved.
+              Ιδιωτικό προσχέδιο προεπισκόπησης (Demo) — Δεν αποτελεί επίσημη σελίδα. Αίτημα αφαίρεσης:{" "}
+              <a href="mailto:info@sgk.gr" className="text-[#3b5bdb] font-semibold hover:underline">
+                info@sgk.gr
+              </a>
             </div>
             <div>
               Δημιουργήθηκε από{" "}
@@ -274,7 +273,7 @@ export default async function PreviewHomePage({
 
       <PreviewBubble
         companyName={company.tradeName}
-        gemiNo={company.gemiNo}
+        gemiNo="DEMO"
         activateMail={activateMail}
         accentHex={theme.accentHex}
       />

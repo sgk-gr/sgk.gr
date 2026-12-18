@@ -43,6 +43,7 @@ export interface GemiActivity {
 }
 
 export interface FullCompanyPreview {
+  routeGemi: string;
   companyName: string;
   companyNameEn: string;
   tradeName: string;
@@ -1016,31 +1017,49 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
         : shortAddress;
 
       const gemiNo = String(co.arGemi || digits);
-      const cap = Array.isArray(co.capital) && co.capital[0] ? co.capital[0] : null;
-      const stk = Array.isArray(co.stocks) && co.stocks[0] ? co.stocks[0] : null;
 
-      const persons: GemiPerson[] = (Array.isArray(co.persons) ? co.persons : [])
-        .map((p: any) => ({
-          name: String(p.personName || p.businessName || "").replace(/\s+/g, " ").trim(),
-          role: String(p.role || "Εταίρος").trim(),
-          percentage: String(p.percentage || "").trim(),
-          category: String(p.category || "").trim(),
-        }))
-        .filter((p: GemiPerson) => p.name);
-
+      // Keep only non-personal industry categories (no personal dates)
       const activities: GemiActivity[] = (Array.isArray(co.activities) ? co.activities : [])
         .map((a: any) => ({
           code: String(a?.activity?.id || a?.id || "").trim(),
           descr: String(a?.activity?.descr || a?.descr || "").replace(/\s+/g, " ").trim(),
           isMain: String(a?.type || "").includes("Κύρια"),
-          dtFrom: String(a?.dtFrom || "").trim(),
+          dtFrom: "",
         }))
         .filter((a: GemiActivity) => a.code || a.descr);
 
       activities.sort((a, b) => (a.isMain === b.isMain ? 0 : a.isMain ? -1 : 1));
 
-      const rawPhone = String(co.phone || "").replace(/\s+/g, "").trim();
       const demoDomain = slugifyDomain(tradeNameEn || tradeName || companyName);
+
+      // GDPR-safe Demo placeholders for all personal & official registry fields
+      const demoPersons: GemiPerson[] = isSingleMember
+        ? [
+            {
+              name: "Όνομα Εταίρου & Διαχειριστή (Demo)",
+              role: "Μοναδικός Εταίρος & Διαχειριστής",
+              percentage: "100%",
+              category: "Φυσικό Πρόσωπο (ενδεικτικό)",
+            },
+          ]
+        : [
+            {
+              name: "Όνομα Εταίρου Α (Demo)",
+              role: "Εταίρος & Διαχειριστής",
+              percentage: "50%",
+              category: "Φυσικό Πρόσωπο (ενδεικτικό)",
+            },
+            {
+              name: "Όνομα Εταίρου Β (Demo)",
+              role: "Εταίρος",
+              percentage: "50%",
+              category: "Φυσικό Πρόσωπο (ενδεικτικό)",
+            },
+          ];
+
+      const demoCity = city || "Ελλάδα";
+      const demoShortAddress = `Οδός Δείγματος 12, Τ.Κ. 12345, ${demoCity}`;
+      const demoFullAddress = `${demoShortAddress} (Ενδεικτική Διεύθυνση Demo)`;
 
       const objectiveSummary =
         activities.length > 0
@@ -1053,6 +1072,7 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
       const statusDescr = String(co.status?.descr || "Ενεργή").trim();
 
       return {
+        routeGemi: gemiNo,
         companyName,
         companyNameEn,
         tradeName,
@@ -1060,32 +1080,32 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
         brandFirst: first,
         brandRest: rest,
         initials,
-        gemiNo,
-        euid: `ELGEMI.${gemiNo}`,
-        afm: String(co.afm || "").trim(),
-        gemiOffice: String(co.gemiOffice?.descr || "Υπηρεσία Γ.Ε.ΜΗ.").trim(),
+        gemiNo: "000000000000",
+        euid: "ELGEMI.000000000000",
+        afm: "000000000",
+        gemiOffice: "Αρμόδιο Επιμελητήριο (Demo)",
         legalType,
         legalBadge,
         statusDescr,
         isActive: statusDescr.toLowerCase().includes("ενεργ"),
-        incorporationDate: String(co.incorporationDate || "").trim(),
-        lastStatusChange: String(co.lastStatusChange || "").trim(),
-        city,
-        municipality,
-        prefecture,
-        fullAddress,
-        shortAddress,
-        phone: rawPhone,
+        incorporationDate: "",
+        lastStatusChange: "",
+        city: demoCity,
+        municipality: "",
+        prefecture: "",
+        fullAddress: demoFullAddress,
+        shortAddress: demoShortAddress,
+        phone: "210 000 0000",
         demoEmail: `info@${demoDomain}`,
         demoDomain,
-        capitalTotal: Number(cap?.capitalStock || 0),
-        capitalCurrency: String(cap?.currency || "Euro"),
-        capitalEcsokefalaiikes: Number(cap?.ecsokefalaiikes || 0),
-        capitalEggiitikes: Number(cap?.eggiitikes || 0),
-        stockAmount: Number(stk?.amount || 0),
-        stockNominal: Number(stk?.nominalPrice || 0),
-        stockType: String(stk?.stockType || "Κεφαλαιικές"),
-        persons,
+        capitalTotal: 1000,
+        capitalCurrency: "Euro",
+        capitalEcsokefalaiikes: 0,
+        capitalEggiitikes: 0,
+        stockAmount: 100,
+        stockNominal: 10,
+        stockType: "Κεφαλαιακές (Demo)",
+        persons: demoPersons,
         activities,
         objectiveSummary,
         industry: detectIndustry(co),

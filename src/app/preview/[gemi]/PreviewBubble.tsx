@@ -86,7 +86,7 @@ export default function PreviewBubble({
         <div className="mt-3.5 px-3 py-2 rounded-xl bg-[#f0f4ff] border border-[#3b5bdb]/15 flex items-baseline gap-1.5">
           <span className="text-2xl font-black text-slate-950 leading-none">65€</span>
           <span className="text-xs font-extrabold text-[#3b5bdb]">+ ΦΠΑ</span>
-          <span className="text-[10px] text-slate-500 ml-auto font-mono">#{gemiNo}</span>
+          <span className="text-[10px] text-slate-500 ml-auto font-mono font-bold">DEMO</span>
         </div>
 
         <div className="mt-3 flex items-center gap-2">
