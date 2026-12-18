@@ -14,7 +14,7 @@ export default function PreviewBubble({
   activateMail: string;
   accentHex: string;
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   if (!open) {
     return (
@@ -22,15 +22,23 @@ export default function PreviewBubble({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Άνοιγμα προσφοράς ενεργοποίησης"
-        style={{ backgroundColor: "#0f172a" }}
-        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-3 rounded-full text-white shadow-2xl border border-white/15 hover:scale-105 transition cursor-pointer"
+        className="fixed bottom-5 right-5 z-50 group flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-[#0f172a]/95 backdrop-blur-md text-white shadow-2xl border border-white/15 hover:border-[#4ade80]/60 hover:scale-[1.03] transition-all cursor-pointer"
       >
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ade80] opacity-75" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4ade80]" />
+        <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#4ade80] text-slate-950 shrink-0 shadow-inner">
+          <MessageCircle className="w-4 h-4 fill-slate-950/15" />
+          <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300 ring-2 ring-[#0f172a]" />
+          </span>
         </span>
-        <MessageCircle className="w-4 h-4 text-[#4ade80]" />
-        <span className="text-xs font-extrabold">65€ + ΦΠΑ</span>
+        <span className="text-left leading-tight">
+          <span className="block text-xs font-extrabold text-white whitespace-nowrap">
+            Σας αρέσει; <span className="text-[#4ade80]">65€ + ΦΠΑ</span>
+          </span>
+          <span className="block text-[10px] font-medium text-slate-300 whitespace-nowrap">
+            Πατήστε για ενεργοποίηση
+          </span>
+        </span>
       </button>
     );
   }
