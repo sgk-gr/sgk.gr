@@ -5,20 +5,22 @@ import { getServiceSupabase } from "@/lib/supabase";
 export const dynamic = "force-dynamic";
 
 /**
- * Calculates total renewal price in Euro cents (default: 65€ + 24% VAT = 80.60€).
- * Strings containing "+φπα" / "+vat" are multiplied by 1.24 so net prices are charged correctly with VAT.
+ * Calculates total renewal price in Euro cents (default: 80.00€ rounded gross total with VAT included).
+ * Strings containing "65" with "+φπα" / "+vat" round cleanly to 80.00€ (8000 cents).
+ * Other "+φπα" / "+vat" net amounts are multiplied by 1.24.
  */
 function calculateAmountCents(priceStr?: string): number {
-  if (!priceStr) return 8060; // 65.00€ + 24% ΦΠΑ = 80.60€
+  if (!priceStr) return 8000; // 80.00€ στρογγυλοποιημένη τελική τιμή με ΦΠΑ
 
   const clean = priceStr.toLowerCase().replace(/\s+/g, "");
   const numMatch = clean.match(/(\d+[\.,]?\d*)/);
-  if (!numMatch) return 8060;
+  if (!numMatch) return 8000;
 
   const num = parseFloat(numMatch[1].replace(",", "."));
-  if (isNaN(num) || num <= 0) return 8060;
+  if (isNaN(num) || num <= 0) return 8000;
 
   const addsVat = clean.includes("+φπα") || clean.includes("+vat") || clean.includes("+φ.π.α");
+  if (addsVat && Math.abs(num - 65) < 0.001) return 8000;
   return Math.round(num * (addsVat ? 1.24 : 1) * 100);
 }
 
