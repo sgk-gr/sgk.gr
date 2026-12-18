@@ -44,7 +44,7 @@ export default async function PreviewHomePage({
   )}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#040814] font-sans text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white font-sans text-slate-900">
       {/* Exact Terra Build Clean White Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
@@ -113,31 +113,35 @@ export default async function PreviewHomePage({
         />
       </main>
 
-      {/* Exact Terra Build 4-Column Deep Navy Footer */}
-      <footer id="contact" className="bg-[#040814] text-slate-300 border-t border-white/10">
+      {/* Clean Light 4-Column Corporate Footer */}
+      <footer
+        id="contact"
+        style={{ borderTopColor: theme.accentHex }}
+        className="bg-slate-50 text-slate-600 border-t-4"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Col 1: Brand */}
           <div className="lg:col-span-3 space-y-4">
             <div className="flex items-center gap-3">
               <div
-                style={{ color: theme.accentHex }}
-                className="w-10 h-10 rounded-lg bg-white flex items-center justify-center font-black text-sm shrink-0"
+                style={{ color: theme.accentHex, borderColor: theme.accentSoftBorder }}
+                className="w-10 h-10 rounded-lg bg-white border-2 shadow-xs flex items-center justify-center font-black text-sm shrink-0"
               >
                 {company.initials}
               </div>
               <div className="min-w-0">
                 <div className="font-black text-base leading-none truncate">
-                  <span className="text-white">{company.brandFirst}</span>
+                  <span className="text-slate-950">{company.brandFirst}</span>
                   {company.brandRest ? (
                     <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
                   ) : null}
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1 truncate">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-1 truncate">
                   {company.legalBadge}
                 </div>
               </div>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               {company.objectiveSummary
                 ? `${company.objectiveSummary.charAt(0).toUpperCase()}${company.objectiveSummary.slice(1)}.`
                 : `${company.companyName} — ${theme.subtitleTag.toLowerCase()}.`}
@@ -146,19 +150,19 @@ export default async function PreviewHomePage({
 
           {/* Col 2: Navigation */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-4">
               Πλοήγηση
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href={`/preview/${company.gemiNo}`} className="text-slate-400 hover:text-white transition">
+                <Link href={`/preview/${company.gemiNo}`} className="text-slate-600 hover:text-slate-950 transition">
                   Αρχική Σελίδα
                 </Link>
               </li>
               <li>
                 <Link
                   href={`/preview/${company.gemiNo}/gemi`}
-                  className="inline-flex items-center gap-1.5 font-semibold hover:brightness-125 transition"
+                  className="inline-flex items-center gap-1.5 font-semibold hover:brightness-90 transition"
                   style={{ color: theme.accentHex }}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -167,13 +171,13 @@ export default async function PreviewHomePage({
               </li>
               {company.phone && (
                 <li>
-                  <a href={`tel:${company.phone}`} className="text-slate-400 hover:text-white transition">
+                  <a href={`tel:${company.phone}`} className="text-slate-600 hover:text-slate-950 transition">
                     Τηλεφωνική Επικοινωνία
                   </a>
                 </li>
               )}
               <li>
-                <a href={activateMail} className="text-slate-400 hover:text-white transition">
+                <a href={activateMail} className="text-slate-600 hover:text-slate-950 transition">
                   Αποστολή Email
                 </a>
               </li>
@@ -182,38 +186,38 @@ export default async function PreviewHomePage({
 
           {/* Col 3: Corporate Details */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-4">
               Εταιρικά Στοιχεία
             </h3>
-            <div className="space-y-1.5 text-xs text-slate-400 leading-relaxed">
+            <div className="space-y-1.5 text-xs text-slate-600 leading-relaxed">
               <div>
-                <strong className="text-slate-200">Επωνυμία:</strong> {company.companyName}
+                <strong className="text-slate-900">Επωνυμία:</strong> {company.companyName}
               </div>
               {company.companyNameEn && (
                 <div>
-                  <strong className="text-slate-200">Λατινικά:</strong> {company.companyNameEn}
+                  <strong className="text-slate-900">Λατινικά:</strong> {company.companyNameEn}
                 </div>
               )}
               <div>
-                <strong className="text-slate-200">Διακριτικός Τίτλος:</strong> {company.tradeName}
+                <strong className="text-slate-900">Διακριτικός Τίτλος:</strong> {company.tradeName}
               </div>
               <div>
-                <strong className="text-slate-200">Αρ. Γ.Ε.ΜΗ.:</strong>{" "}
-                <span className="font-mono text-slate-200">{company.gemiNo}</span>
+                <strong className="text-slate-900">Αρ. Γ.Ε.ΜΗ.:</strong>{" "}
+                <span className="font-mono text-slate-900 font-semibold">{company.gemiNo}</span>
               </div>
               <div>
-                <strong className="text-slate-200">EUID:</strong>{" "}
-                <span className="font-mono text-slate-200">{company.euid}</span>
+                <strong className="text-slate-900">EUID:</strong>{" "}
+                <span className="font-mono text-slate-900 font-semibold">{company.euid}</span>
               </div>
               <div>
-                <strong className="text-slate-200">Α.Φ.Μ.:</strong>{" "}
-                <span className="font-mono text-slate-200">{company.afm || "—"}</span>
+                <strong className="text-slate-900">Α.Φ.Μ.:</strong>{" "}
+                <span className="font-mono text-slate-900 font-semibold">{company.afm || "—"}</span>
               </div>
             </div>
             <div className="mt-3">
               <Link
                 href={`/preview/${company.gemiNo}/gemi`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 hover:brightness-125 transition"
+                className="inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 hover:brightness-90 transition"
                 style={{ color: theme.accentHex }}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -224,10 +228,10 @@ export default async function PreviewHomePage({
 
           {/* Col 4: Contact */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-4">
               Επικοινωνία
             </h3>
-            <ul className="space-y-3 text-xs text-slate-400">
+            <ul className="space-y-3 text-xs text-slate-600">
               <li className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: theme.accentHex }} />
                 <span>{company.shortAddress}</span>
@@ -235,7 +239,7 @@ export default async function PreviewHomePage({
               {company.phone && (
                 <li className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accentHex }} />
-                  <a href={`tel:${company.phone}`} className="text-white font-semibold hover:underline">
+                  <a href={`tel:${company.phone}`} className="text-slate-900 font-bold hover:underline">
                     {company.phone}
                   </a>
                 </li>
@@ -248,7 +252,7 @@ export default async function PreviewHomePage({
           </div>
         </div>
 
-        <div className="border-t border-white/10">
+        <div className="border-t border-slate-200 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <div>
               © 2026 {company.tradeName} ({company.companyName}) — All Rights Reserved.
@@ -259,7 +263,7 @@ export default async function PreviewHomePage({
                 href="https://www.sgk.gr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white font-bold underline underline-offset-2 hover:text-[#4ade80] transition"
+                className="text-[#3b5bdb] font-bold underline underline-offset-2 hover:text-[#2f4ac2] transition"
               >
                 sgk.gr
               </a>

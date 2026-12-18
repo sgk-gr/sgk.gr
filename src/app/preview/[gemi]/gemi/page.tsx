@@ -130,68 +130,68 @@ export default async function PreviewGemiPage({
         </div>
       </header>
 
-      {/* Dark Navy-to-Accent Gradient Hero + 4 Glass Metric Cards */}
+      {/* Clean Light Corporate Gradient Hero + 4 Crisp White Metric Cards */}
       <section
         style={{
-          background: `linear-gradient(125deg, #040814 0%, #070d1f 58%, ${theme.heroGradHex} 100%)`,
+          background: `linear-gradient(135deg, #f8fafc 0%, ${theme.accentSoftBg} 55%, #ffffff 100%)`,
         }}
-        className="text-white"
+        className="text-slate-900 border-b border-slate-200"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
           <div
             style={{
-              backgroundColor: "rgba(255,255,255,0.06)",
-              borderColor: theme.accentHex + "66",
-              color: "#fde68a",
+              backgroundColor: "#ffffff",
+              borderColor: theme.accentSoftBorder,
+              color: theme.accentSoftText,
             }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[11px] font-extrabold uppercase tracking-wider mb-6"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[11px] font-extrabold uppercase tracking-wider mb-6 shadow-xs"
           >
             <ShieldCheck className="w-3.5 h-3.5" style={{ color: theme.accentHex }} />
             Νομική Δημοσιότητα &amp; Εταιρική Διαφάνεια (Ν. 4072/2012 &amp; Ν. 4919/2022)
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-slate-950">
             Εταιρικά Στοιχεία &amp; Δημοσιότητα Γ.Ε.ΜΗ.
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
             Επίσημος ιστότοπος εταιρικής διαφάνειας της {company.legalType.toLowerCase()} με
-            διακριτικό τίτλο <strong className="text-white">{company.tradeName}</strong>.
+            διακριτικό τίτλο <strong className="text-slate-950">{company.tradeName}</strong>.
           </p>
 
           {/* 4 Metric Cards */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white/[0.06] border border-white/15 rounded-xl p-4 backdrop-blur">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                 Αριθμός Γ.Ε.ΜΗ.
               </div>
-              <div className="mt-1.5 text-lg font-black font-mono text-white">
+              <div className="mt-1.5 text-lg font-black font-mono text-slate-950">
                 {company.gemiNo}
               </div>
             </div>
 
-            <div className="bg-white/[0.06] border border-white/15 rounded-xl p-4 backdrop-blur">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                 Α.Φ.Μ.
               </div>
-              <div className="mt-1.5 text-lg font-black font-mono text-white">
+              <div className="mt-1.5 text-lg font-black font-mono text-slate-950">
                 {company.afm || "—"}
               </div>
             </div>
 
-            <div className="bg-white/[0.06] border border-white/15 rounded-xl p-4 backdrop-blur">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                 Εταιρικό Κεφάλαιο
               </div>
-              <div className="mt-1.5 text-lg font-black" style={{ color: "#fbbf24" }}>
+              <div className="mt-1.5 text-lg font-black" style={{ color: theme.accentHex }}>
                 {formatEur(company.capitalTotal)}
               </div>
             </div>
 
-            <div className="bg-white/[0.06] border border-white/15 rounded-xl p-4 backdrop-blur">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                 Κατάσταση
               </div>
-              <div className="mt-1.5 text-lg font-black text-emerald-400 inline-flex items-center gap-1.5">
+              <div className="mt-1.5 text-lg font-black text-emerald-600 inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 {company.statusDescr}
               </div>
@@ -439,8 +439,8 @@ export default async function PreviewGemiPage({
         </section>
       </main>
 
-      {/* Dark Footer */}
-      <footer className="bg-[#040814] text-slate-500 border-t border-white/10">
+      {/* Clean Light Footer */}
+      <footer className="bg-white text-slate-500 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
           <div>
             © 2026 {company.tradeName} ({company.companyName}) — All Rights Reserved.
@@ -451,7 +451,7 @@ export default async function PreviewGemiPage({
               href="https://www.sgk.gr"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white font-bold underline underline-offset-2 hover:text-[#4ade80] transition"
+              className="text-[#3b5bdb] font-bold underline underline-offset-2 hover:text-[#2f4ac2] transition"
             >
               sgk.gr
             </a>
