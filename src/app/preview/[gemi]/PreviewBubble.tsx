@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Copy, Mail, Phone, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Phone, Sparkles, X } from "lucide-react";
 
 export default function PreviewBubble({
   companyName,
@@ -12,16 +12,52 @@ export default function PreviewBubble({
   accentHex?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [showSteps, setShowSteps] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [step, setStep] = useState<"intro" | "form" | "sent">("intro");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot anti-spam
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleCopyEmail = async () => {
+  const resetAndClose = () => {
+    setOpen(false);
+    setStep("intro");
+    setErrorMsg("");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg("");
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setErrorMsg("Συμπληρώστε ένα έγκυρο email.");
+      return;
+    }
+
+    setSubmitting(true);
     try {
-      await navigator.clipboard.writeText("info@sgk.gr");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      const res = await fetch("/api/preview-activate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: cleanEmail,
+          phone: phone.trim(),
+          previewUrl: typeof window !== "undefined" ? window.location.href : "",
+          website,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data?.error || "Δεν ήταν δυνατή η αποστολή. Καλέστε μας στο 211 114 0013.");
+      } else {
+        setStep("sent");
+        setEmail("");
+        setPhone("");
+      }
     } catch {
-      setCopied(false);
+      setErrorMsg("Σφάλμα σύνδεσης. Καλέστε μας στο 211 114 0013.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -30,7 +66,8 @@ export default function PreviewBubble({
       <button
         type="button"
         onClick={() => {
-          setShowSteps(false);
+          setStep("intro");
+          setErrorMsg("");
           setOpen(true);
         }}
         aria-label="Άνοιγμα προσφοράς ενεργοποίησης"
@@ -69,10 +106,13 @@ export default function PreviewBubble({
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            {showSteps ? (
+            {step === "form" ? (
               <button
                 type="button"
-                onClick={() => setShowSteps(false)}
+                onClick={() => {
+                  setStep("intro");
+                  setErrorMsg("");
+                }}
                 className="inline-flex items-center gap-1 text-xs font-bold text-[#3b5bdb] hover:text-[#2f4ac2] transition cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -92,10 +132,7 @@ export default function PreviewBubble({
           </div>
           <button
             type="button"
-            onClick={() => {
-              setOpen(false);
-              setShowSteps(false);
-            }}
+            onClick={resetAndClose}
             aria-label="Ελαχιστοποίηση"
             className="text-slate-400 hover:text-slate-900 transition p-0.5 cursor-pointer"
           >
@@ -103,7 +140,7 @@ export default function PreviewBubble({
           </button>
         </div>
 
-        {!showSteps ? (
+        {step === "intro" && (
           <>
             <p className="mt-3 text-sm font-extrabold text-slate-900 leading-snug">
               Έτοιμο προσχέδιο για{" "}
@@ -128,7 +165,7 @@ export default function PreviewBubble({
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setShowSteps(true)}
+                onClick={() => setStep("form")}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#4ade80] hover:bg-[#22c55e] text-[#111111] font-extrabold text-xs transition shadow-sm cursor-pointer"
               >
                 Ενεργοποίηση τώρα
@@ -144,65 +181,121 @@ export default function PreviewBubble({
               </a>
             </div>
           </>
-        ) : (
-          <>
-            <div className="mt-3 flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0" />
+        )}
+
+        {step === "form" && (
+          <form onSubmit={handleSubmit} className="mt-3 space-y-2.5" noValidate>
+            <div>
               <p className="text-sm font-black text-slate-900 leading-tight">
-                Ενεργοποίηση σε 1 λεπτό!
+                Ενεργοποίηση σε 1 λεπτό
+              </p>
+              <p className="text-xs text-slate-600 mt-0.5 leading-snug">
+                Αφήστε το email σας και θα επικοινωνήσουμε άμεσα.
               </p>
             </div>
 
-            <div className="mt-2.5 p-3 rounded-xl bg-[#f0f4ff] border border-[#3b5bdb]/15 text-xs text-slate-700 leading-relaxed">
-              <div className="flex items-start gap-2">
-                <Mail className="w-4 h-4 text-[#3b5bdb] shrink-0 mt-0.5" />
-                <span>
-                  Απαντήστε απλά στο <strong className="text-slate-950">email που σας στείλαμε</strong>{" "}
-                  με ένα <strong className="text-[#3b5bdb]">«Ναι, θέλω να προχωρήσω»</strong> και
-                  τα αναλαμβάνουμε όλα εμείς!
-                </span>
+            {/* Honeypot field for bots */}
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
+
+            <input
+              type="email"
+              required
+              autoFocus
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Το email σας *"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3b5bdb]/30 focus:border-[#3b5bdb]"
+            />
+
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="Τηλέφωνο (προαιρετικό)"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3b5bdb]/30 focus:border-[#3b5bdb]"
+            />
+
+            {errorMsg && (
+              <p className="text-xs font-semibold text-red-600 leading-tight">{errorMsg}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#4ade80] hover:bg-[#22c55e] disabled:opacity-70 text-[#111111] font-extrabold text-xs transition shadow-sm cursor-pointer"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Αποστολή...
+                </>
+              ) : (
+                <>
+                  Θέλω ενεργοποίηση
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </>
+              )}
+            </button>
+
+            <div className="pt-2 border-t border-slate-100">
+              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-center">
+                Ή καλέστε μας απευθείας
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href="tel:2111140013"
+                  className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-full bg-[#3b5bdb] hover:bg-[#3251c4] text-white font-extrabold text-[11px] transition"
+                >
+                  <Phone className="w-3 h-3 shrink-0" />
+                  211 114 0013
+                </a>
+                <a
+                  href="tel:6999524389"
+                  className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold text-[11px] transition"
+                >
+                  <Phone className="w-3 h-3 shrink-0 text-[#3b5bdb]" />
+                  6999 524 389
+                </a>
               </div>
             </div>
+          </form>
+        )}
 
-            <p className="mt-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-center">
-              Ή καλέστε μας απευθείας
+        {step === "sent" && (
+          <div className="mt-3 text-center space-y-2.5">
+            <div className="w-11 h-11 rounded-full bg-[#4ade80]/20 text-[#16a34a] flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
+            <p className="text-sm font-black text-slate-900">Λάβαμε το αίτημά σας!</p>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Θα επικοινωνήσουμε άμεσα μαζί σας για να ανεβάσουμε το site σας σε 24 ώρες.
             </p>
-
-            <div className="grid grid-cols-2 gap-2">
+            <div className="pt-2 grid grid-cols-2 gap-2">
               <a
                 href="tel:2111140013"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-[#3b5bdb] hover:bg-[#3251c4] text-white font-extrabold text-xs transition shadow-sm"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-full bg-[#3b5bdb] hover:bg-[#3251c4] text-white font-extrabold text-[11px] transition"
               >
-                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <Phone className="w-3 h-3 shrink-0" />
                 211 114 0013
               </a>
               <a
                 href="tel:6999524389"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-[#4ade80] hover:bg-[#22c55e] text-[#111111] font-extrabold text-xs transition shadow-sm"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-full bg-[#4ade80] hover:bg-[#22c55e] text-[#111111] font-extrabold text-[11px] transition"
               >
-                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <Phone className="w-3 h-3 shrink-0" />
                 6999 524 389
               </a>
             </div>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-[11px] font-semibold text-slate-500 hover:text-[#3b5bdb] transition cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-[#16a34a]" />
-                  <span className="text-[#16a34a] font-bold">Αντιγράφηκε: info@sgk.gr</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3" />
-                  <span>Αντιγραφή email: info@sgk.gr</span>
-                </>
-              )}
-            </button>
-          </>
+          </div>
         )}
       </div>
     </div>
