@@ -14,10 +14,10 @@ import {
   Phone,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { fetchFullPreviewCompany, formatEur, formatGreekDate, INDUSTRY_THEMES } from "../lib";
+import PreviewBubble from "../PreviewBubble";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -51,33 +51,11 @@ export default async function PreviewGemiPage({
   const activateMail = `mailto:info@sgk.gr?subject=${encodeURIComponent(
     `Ενεργοποίηση Ιστοσελίδας Γ.Ε.ΜΗ. — ${company.companyName} (${company.gemiNo})`
   )}&body=${encodeURIComponent(
-    `Καλησπέρα σας,\n\nΕίδα τη σελίδα Δημοσιότητας Γ.Ε.ΜΗ. για την ${company.companyName} (${company.gemiNo}) και θέλω να προχωρήσουμε στην ενεργοποίηση (80€ τελική με ΦΠΑ).\n`
+    `Καλησπέρα σας,\n\nΕίδα τη σελίδα Δημοσιότητας Γ.Ε.ΜΗ. για την ${company.companyName} (${company.gemiNo}) και θέλω να προχωρήσουμε στην ενεργοποίηση (65€ + ΦΠΑ).\n`
   )}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-slate-900">
-      {/* Slim SGK Preview Ribbon */}
-      <div className="bg-[#0f172a] text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex items-center gap-1 bg-[#4ade80] text-slate-950 font-black text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">
-              <Sparkles className="w-3 h-3" />
-              Live Preview
-            </span>
-            <span className="text-slate-200 truncate">
-              Αυτόματη σελίδα Γ.Ε.ΜΗ. για <strong className="text-white">{company.companyName}</strong>
-            </span>
-          </div>
-          <a
-            href={activateMail}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-extrabold transition shrink-0"
-          >
-            Ενεργοποίηση (80€ με ΦΠΑ)
-            <ArrowRight className="w-3 h-3" />
-          </a>
-        </div>
-      </div>
-
       {/* Exact Terra Build /gemi White Header */}
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
@@ -448,14 +426,14 @@ export default async function PreviewGemiPage({
             </h3>
             <p className="text-xs sm:text-sm text-blue-100 mt-1">
               Περιλαμβάνει την αρχική σελίδα, αυτή τη ζωντανή σελίδα Γ.Ε.ΜΗ., .gr domain, hosting 1
-              έτους, εταιρικό email &amp; λογότυπο — 80€ τελική τιμή με ΦΠΑ.
+              έτους, εταιρικό email &amp; λογότυπο — 65€ + ΦΠΑ.
             </p>
           </div>
           <a
             href={activateMail}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-black text-sm shrink-0 transition"
           >
-            Ενεργοποίηση (80€)
+            Ενεργοποίηση (65€ + ΦΠΑ)
             <ArrowRight className="w-4 h-4" />
           </a>
         </section>
@@ -480,6 +458,13 @@ export default async function PreviewGemiPage({
           </div>
         </div>
       </footer>
+
+      <PreviewBubble
+        companyName={company.tradeName}
+        gemiNo={company.gemiNo}
+        activateMail={activateMail}
+        accentHex={theme.accentHex}
+      />
     </div>
   );
 }
