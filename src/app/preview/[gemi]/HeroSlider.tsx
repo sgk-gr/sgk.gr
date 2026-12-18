@@ -32,7 +32,7 @@ export default function HeroSlider({
   const current = slides[active] || slides[0];
 
   return (
-    <section className="relative w-full h-[76vh] min-h-[520px] max-h-[820px] overflow-hidden bg-slate-950">
+    <section className="relative w-full h-[calc(100vh-5rem)] supports-[height:100dvh]:h-[calc(100dvh-5rem)] min-h-[480px] overflow-hidden bg-slate-950">
       {slides.map((slide, idx) => (
         <div
           key={idx}
@@ -49,19 +49,19 @@ export default function HeroSlider({
         </div>
       ))}
 
-      <div className="relative z-10 h-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center text-white">
-        <h1 className="text-3xl sm:text-5xl md:text-[54px] font-black tracking-tight leading-[1.12] drop-shadow-md max-w-4xl">
+      <div className="relative z-10 h-full max-w-5xl mx-auto px-5 sm:px-6 pt-6 pb-16 flex flex-col items-center justify-center text-center text-white">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] drop-shadow-md max-w-4xl">
           {current.headline}
         </h1>
-        <p className="mt-5 text-sm sm:text-base md:text-lg text-slate-100/95 leading-relaxed max-w-2xl drop-shadow">
+        <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-slate-100/95 leading-relaxed max-w-2xl drop-shadow">
           {current.sub}
         </p>
 
-        <div className="mt-8">
+        <div className="mt-7 sm:mt-8">
           <a
             href="#contact"
             style={{ backgroundColor: accentHex }}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white font-extrabold text-sm sm:text-base shadow-xl hover:brightness-110 transition"
+            className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white font-extrabold text-sm sm:text-base shadow-xl hover:brightness-110 transition"
           >
             <Phone className="w-4 h-4" />
             {phone ? `Επικοινωνία: ${phone}` : "Επικοινωνία"}
@@ -69,7 +69,7 @@ export default function HeroSlider({
         </div>
 
         {/* Slide dots (Terra Build style pill dot) */}
-        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2">
           {slides.map((_, idx) => (
             <button
               key={idx}

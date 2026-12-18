@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { fetchFullPreviewCompany, formatEur, formatGreekDate, INDUSTRY_THEMES } from "../lib";
 import PreviewBubble from "../PreviewBubble";
+import PreviewLogoMark from "../PreviewLogoMark";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -60,12 +61,12 @@ export default async function PreviewGemiPage({
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
           <Link href={`/preview/${company.routeGemi}`} className="flex items-center gap-3 min-w-0">
-            <div
-              style={{ borderColor: theme.accentSoftBorder, color: theme.accentHex }}
-              className="w-10 h-10 rounded-lg bg-white border-2 flex items-center justify-center font-black text-sm shrink-0"
-            >
-              {company.initials}
-            </div>
+            <PreviewLogoMark
+              accentHex={theme.accentHex}
+              softBg={theme.accentSoftBg}
+              softBorder={theme.accentSoftBorder}
+              size="sm"
+            />
             <div className="min-w-0">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-black text-base sm:text-lg tracking-tight leading-none truncate">
@@ -73,6 +74,9 @@ export default async function PreviewGemiPage({
                   {company.brandRest ? (
                     <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
                   ) : null}
+                </span>
+                <span className="inline-flex text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 shrink-0">
+                  DEMO
                 </span>
                 <span
                   style={{
@@ -152,8 +156,7 @@ export default async function PreviewGemiPage({
             Εταιρικά Στοιχεία &amp; Δημοσιότητα Γ.Ε.ΜΗ.
           </h1>
           <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-            Προσχέδιο σελίδας εταιρικής διαφάνειας (Demo) για την {company.legalType.toLowerCase()} με
-            διακριτικό τίτλο <strong className="text-slate-950">{company.tradeName}</strong>.
+            Προσχέδιο σελίδας εταιρικής διαφάνειας (Demo) προσαρμοσμένο στον κλάδο σας για την {company.legalType.toLowerCase()}.
           </p>
 
           {/* 4 Metric Cards */}
@@ -207,7 +210,7 @@ export default async function PreviewGemiPage({
             Προσχέδιο (Demo):
           </span>
           <span>
-            Για λόγους προστασίας προσωπικών δεδομένων (GDPR), τα στοιχεία (Α.Φ.Μ., Αρ. Γ.Ε.ΜΗ., διεύθυνση, τηλέφωνο, κεφάλαιο &amp; εταίροι) είναι ενδεικτικά. Με την ενεργοποίηση αντλούνται αυτόματα τα πραγματικά στοιχεία σας από το Γ.Ε.ΜΗ.
+            Για λόγους προστασίας προσωπικών δεδομένων (GDPR), η επωνυμία και όλα τα στοιχεία (Α.Φ.Μ., Αρ. Γ.Ε.ΜΗ., τηλέφωνο, κεφάλαιο &amp; εταίροι) είναι ενδεικτικά/demo (χωρίς διευθύνσεις). Με την ενεργοποίηση αντλούνται αυτόματα τα πραγματικά στοιχεία σας από το Γ.Ε.ΜΗ.
           </span>
         </div>
 
@@ -269,12 +272,6 @@ export default async function PreviewGemiPage({
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-slate-400" />
                 <strong className="text-slate-950">{formattedIncDate}</strong> — Αορίστου Χρόνου
-              </span>
-            </Row>
-            <Row label="Διεύθυνση Έδρας">
-              <span className="inline-flex items-start gap-1.5 font-semibold" style={{ color: theme.accentHex }}>
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
-                {company.fullAddress}
               </span>
             </Row>
             <Row label="Στοιχεία Επικοινωνίας">

@@ -5,6 +5,7 @@ import { FileText, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { fetchFullPreviewCompany, INDUSTRY_THEMES } from "./lib";
 import HeroSlider from "./HeroSlider";
 import PreviewBubble from "./PreviewBubble";
+import PreviewLogoMark from "./PreviewLogoMark";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,20 +50,22 @@ export default async function PreviewHomePage({
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
           <Link href={`/preview/${company.routeGemi}`} className="flex items-center gap-3 min-w-0">
-            <div
-              style={{ borderColor: theme.accentSoftBorder, color: theme.accentHex }}
-              className="w-11 h-11 rounded-lg bg-white border-2 shadow-xs flex flex-col items-center justify-center shrink-0"
-            >
-              <span className="font-black text-base leading-none tracking-tighter">
-                {company.initials}
-              </span>
-            </div>
+            <PreviewLogoMark
+              accentHex={theme.accentHex}
+              softBg={theme.accentSoftBg}
+              softBorder={theme.accentSoftBorder}
+            />
             <div className="min-w-0">
-              <div className="font-black text-lg sm:text-xl tracking-tight leading-none truncate">
-                <span className="text-slate-950">{company.brandFirst}</span>
-                {company.brandRest ? (
-                  <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
-                ) : null}
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="font-black text-lg sm:text-xl tracking-tight leading-none truncate">
+                  <span className="text-slate-950">{company.brandFirst}</span>
+                  {company.brandRest ? (
+                    <span style={{ color: theme.accentHex }}> {company.brandRest}</span>
+                  ) : null}
+                </div>
+                <span className="inline-flex text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 shrink-0">
+                  DEMO
+                </span>
               </div>
               <div className="text-[10px] font-bold tracking-wider uppercase text-slate-500 mt-1 truncate">
                 {theme.subtitleTag} {company.legalBadge}
@@ -123,12 +126,12 @@ export default async function PreviewHomePage({
           {/* Col 1: Brand */}
           <div className="lg:col-span-3 space-y-4">
             <div className="flex items-center gap-3">
-              <div
-                style={{ color: theme.accentHex, borderColor: theme.accentSoftBorder }}
-                className="w-10 h-10 rounded-lg bg-white border-2 shadow-xs flex items-center justify-center font-black text-sm shrink-0"
-              >
-                {company.initials}
-              </div>
+              <PreviewLogoMark
+                accentHex={theme.accentHex}
+                softBg={theme.accentSoftBg}
+                softBorder={theme.accentSoftBorder}
+                size="sm"
+              />
               <div className="min-w-0">
                 <div className="font-black text-base leading-none truncate">
                   <span className="text-slate-950">{company.brandFirst}</span>
@@ -232,10 +235,6 @@ export default async function PreviewHomePage({
               Επικοινωνία
             </h3>
             <ul className="space-y-3 text-xs text-slate-600">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: theme.accentHex }} />
-                <span>{company.shortAddress}</span>
-              </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accentHex }} />
                 <span className="text-slate-900 font-bold">{company.phone}</span>

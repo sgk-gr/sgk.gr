@@ -76,7 +76,7 @@ export default function PreviewBubble({
 
         <p className="mt-3 text-sm font-extrabold text-slate-900 leading-snug">
           Έτοιμο προσχέδιο για{" "}
-          <span className="text-[#3b5bdb]">{companyName}</span>
+          <span className="text-[#3b5bdb]">{companyName === "Η ΕΤΑΙΡΕΙΑ ΣΑΣ" ? "την εταιρεία σας" : companyName}</span>
         </p>
         <p className="mt-1 text-xs text-slate-600 leading-relaxed">
           Σας αρέσει; Το ενεργοποιούμε στο δικό σας <strong className="text-slate-900">.gr domain</strong> σε

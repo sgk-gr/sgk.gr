@@ -989,11 +989,6 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
         .replace(/\s+/g, " ")
         .trim();
       const companyNameEn = String(co.coNamesEn?.[0] || "").replace(/\s+/g, " ").trim();
-      const tradeName = String(co.coTitlesEl?.[0] || co.coTitlesEn?.[0] || companyName)
-        .replace(/\s+/g, " ")
-        .trim();
-      const tradeNameEn = String(co.coTitlesEn?.[0] || "").replace(/\s+/g, " ").trim();
-      const { first, rest, initials } = splitBrand(tradeName || companyName);
 
       const isSingleMember =
         /ΜΟΝΟΠΡΟΣΩΠΗ|SINGLE\s+MEMBER|Μ\.?Ι\.?Κ\.?Ε/i.test(companyName + " " + companyNameEn);
@@ -1001,6 +996,15 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
       const legalType = isSingleMember
         ? "Μονοπρόσωπη Ιδιωτική Κεφαλαιουχική Εταιρεία (Μονοπρόσωπη Ι.Κ.Ε.)"
         : "Ιδιωτική Κεφαλαιουχική Εταιρεία (Ι.Κ.Ε.)";
+
+      const demoCompanyName = isSingleMember
+        ? "ΕΠΩΝΥΜΙΑ ΕΤΑΙΡΕΙΑΣ ΜΟΝΟΠΡΟΣΩΠΗ Ι.Κ.Ε."
+        : "ΕΠΩΝΥΜΙΑ ΕΤΑΙΡΕΙΑΣ Ι.Κ.Ε.";
+      const demoCompanyNameEn = isSingleMember
+        ? "YOUR COMPANY SINGLE MEMBER P.C."
+        : "YOUR COMPANY P.C.";
+      const demoTradeName = "Η ΕΤΑΙΡΕΙΑ ΣΑΣ";
+      const demoTradeNameEn = "YOUR COMPANY";
 
       const street = String(co.street || "").trim();
       const streetNo = String(co.streetNumber || "").trim();
@@ -1030,7 +1034,7 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
 
       activities.sort((a, b) => (a.isMain === b.isMain ? 0 : a.isMain ? -1 : 1));
 
-      const demoDomain = slugifyDomain(tradeNameEn || tradeName || companyName);
+      const demoDomain = "to-domain-sas.gr";
 
       // GDPR-safe Demo placeholders for all personal & official registry fields
       const demoPersons: GemiPerson[] = isSingleMember
@@ -1057,9 +1061,9 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
             },
           ];
 
-      const demoCity = city || "Ελλάδα";
-      const demoShortAddress = `Οδός Δείγματος 12, Τ.Κ. 12345, ${demoCity}`;
-      const demoFullAddress = `${demoShortAddress} (Ενδεικτική Διεύθυνση Demo)`;
+      const demoCity = "";
+      const demoShortAddress = "";
+      const demoFullAddress = "";
 
       const objectiveSummary =
         activities.length > 0
@@ -1073,13 +1077,13 @@ export async function fetchFullPreviewCompany(identifier: string): Promise<FullC
 
       return {
         routeGemi: gemiNo,
-        companyName,
-        companyNameEn,
-        tradeName,
-        tradeNameEn,
-        brandFirst: first,
-        brandRest: rest,
-        initials,
+        companyName: demoCompanyName,
+        companyNameEn: demoCompanyNameEn,
+        tradeName: demoTradeName,
+        tradeNameEn: demoTradeNameEn,
+        brandFirst: "Η ΕΤΑΙΡΕΙΑ",
+        brandRest: "ΣΑΣ",
+        initials: "DM",
         gemiNo: "000000000000",
         euid: "ELGEMI.000000000000",
         afm: "000000000",
