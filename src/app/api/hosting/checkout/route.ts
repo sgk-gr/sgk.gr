@@ -85,8 +85,10 @@ export async function GET(req: NextRequest) {
     // Get appropriate Stripe client (Sandbox vs Live)
     const stripe = getStripe(isTestMode ? "test" : "live");
 
-    // Create Stripe Checkout Session (Dynamic Payment Methods enabled)
+    // Create Stripe Checkout Session (Card + Apple Pay + Google Pay only, Greek UI)
     const session = await stripe.checkout.sessions.create({
+      locale: "el",
+      payment_method_types: ["card"],
       line_items: [
         {
           price_data: {

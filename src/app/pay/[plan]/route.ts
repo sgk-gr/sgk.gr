@@ -23,7 +23,7 @@ const PLANS: Record<string, PlanConfig> = {
     planLabel: "Ιστοσελίδα Ι.Κ.Ε. Γ.Ε.ΜΗ. — Δικό σας Domain (55€ + ΦΠΑ → 68,00€ τελική)",
     name: "Κατασκευή Ιστοσελίδας Ι.Κ.Ε. Γ.Ε.ΜΗ. (Δικό σας Domain)",
     description:
-      "55€ + ΦΠΑ (68,00€ τελική με ΦΠΑ 24%) — Περιλαμβάνει ιστοσελίδα, hosting 1 έτους, SSL, εταιρικό email, βασικό λογότυπο, διασύνδεση Γ.Ε.ΜΗ., οδηγίες DNS & νόμιμο τιμολόγιο. (Ανανέωση hosting: 65€ + ΦΠΑ / 80,00€ τελική.)",
+      "55€ + ΦΠΑ (68,00€ τελική με ΦΠΑ 24%) — Περιλαμβάνει ιστοσελίδα, hosting 1 έτους, SSL, βασικό λογότυπο, διασύνδεση Γ.Ε.ΜΗ., οδηγίες DNS & νόμιμο τιμολόγιο. (Ανανέωση hosting: 65€ + ΦΠΑ / 80,00€ τελική.)",
   },
 };
 
@@ -51,6 +51,8 @@ export async function GET(
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       currency: "eur",
+      locale: "el",
+      payment_method_types: ["card"],
       customer_email: prefillEmail,
       phone_number_collection: { enabled: true },
       billing_address_collection: "required",
