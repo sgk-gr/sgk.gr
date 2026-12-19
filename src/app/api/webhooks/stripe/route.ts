@@ -19,7 +19,6 @@ export async function POST(req: NextRequest) {
   }
 
   const liveStripe = getStripe("live");
-  const testStripe = getStripe("test");
   const liveSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
   const testSecret = process.env.STRIPE_TEST_WEBHOOK_SECRET || "";
   if (!liveSecret) {
@@ -35,11 +34,17 @@ export async function POST(req: NextRequest) {
     event = liveStripe.webhooks.constructEvent(rawBody, signature, liveSecret);
     isSandbox = !event.livemode;
   } catch (liveErr: any) {
-    try {
-      event = testStripe.webhooks.constructEvent(rawBody, signature, testSecret);
-      isSandbox = true;
-    } catch (testErr: any) {
-      console.error("Stripe Webhook Signature Verification Failed:", liveErr.message, testErr.message);
+    if (testSecret && process.env.STRIPE_TEST_SECRET_KEY) {
+      try {
+        const testStripe = getStripe("test");
+        event = testStripe.webhooks.constructEvent(rawBody, signature, testSecret);
+        isSandbox = true;
+      } catch (testErr: any) {
+        console.error("Stripe Webhook Signature Verification Failed:", liveErr.message, testErr.message);
+        return NextResponse.json({ error: `Webhook signature verification failed: ${liveErr.message}` }, { status: 400 });
+      }
+    } else {
+      console.error("Stripe Webhook Signature Verification Failed:", liveErr.message);
       return NextResponse.json({ error: `Webhook signature verification failed: ${liveErr.message}` }, { status: 400 });
     }
   }
@@ -47,6 +52,104 @@ export async function POST(req: NextRequest) {
   // Handle Event
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
+    const orderType = session.metadata?.type || "";
+
+    // Branch A: New IKE / GEMI website payment via permanent /pay/ike or /pay/ike-own-domain link
+    if (orderType === "new_ike_order") {
+      const amountPaid = session.amount_total ? (session.amount_total / 100).toFixed(2) : "80.00";
+      const planLabel = session.metadata?.planLabel || "Ιστοσελίδα Ι.Κ.Ε. Γ.Ε.ΜΗ.";
+      const customerEmail = session.customer_details?.email || session.customer_email || "";
+      const customerName = session.customer_details?.name || "";
+      const customerPhone = session.customer_details?.phone || "Δεν δόθηκε";
+      const taxIds = (session.customer_details?.tax_ids || [])
+        .map((t: any) => `${t.type}: ${t.value}`)
+        .join(", ");
+      const customFields: any[] = Array.isArray(session.custom_fields) ? session.custom_fields : [];
+      const fieldCompany =
+        customFields.find((f) => f.key === "company_name")?.text?.value ||
+        session.metadata?.prefillCompany ||
+        customerName ||
+        "Δεν δόθηκε";
+      const fieldDomain =
+        customFields.find((f) => f.key === "desired_domain")?.text?.value ||
+        session.metadata?.prefillDomain ||
+        "Δεν δόθηκε";
+      const addr = session.customer_details?.address;
+      const addrText = addr
+        ? [addr.line1, addr.line2, addr.postal_code, addr.city, addr.country].filter(Boolean).join(", ")
+        : "Δεν δόθηκε";
+
+      const adminSubject = `💳 [STRIPE LIVE] Νέα Παραγγελία Ι.Κ.Ε.: ${amountPaid}€ — ${fieldCompany}`;
+      await dispatchEmailWithFallback({
+        to: "info@sgk.gr",
+        subject: adminSubject,
+        html: buildProfessionalEmailHtml({
+          businessName: "SGK Payments",
+          subject: adminSubject,
+          bodyHtml: `
+            <h2 style="color:#16a34a;font-size:20px;font-weight:800;margin:0 0 12px 0;">
+              Επιτυχής πληρωμή με κάρτα (Stripe)
+            </h2>
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:16px;margin:0 0 14px 0;">
+              <ul style="margin:0;padding-left:18px;font-size:14px;color:#0f172a;line-height:1.65;">
+                <li><strong>Πακέτο:</strong> ${planLabel}</li>
+                <li><strong>Ποσό που εισπράχθηκε:</strong> ${amountPaid} €</li>
+                <li><strong>Επωνυμία:</strong> ${fieldCompany}</li>
+                <li><strong>Επιθυμητό / Υπάρχον Domain:</strong> ${fieldDomain}</li>
+                <li><strong>ΑΦΜ / Tax ID:</strong> ${taxIds || "Δεν δόθηκε"}</li>
+                <li><strong>Email:</strong> ${customerEmail || "Δεν δόθηκε"}</li>
+                <li><strong>Τηλέφωνο:</strong> ${customerPhone}</li>
+                <li><strong>Διεύθυνση χρέωσης:</strong> ${addrText}</li>
+                <li><strong>Stripe Session:</strong> ${session.id}</li>
+              </ul>
+            </div>
+            <p style="font-size:13px;color:#475569;margin:0;">
+              Κάντε <strong>Απάντηση (Reply)</strong> για να ζητήσετε logo/κείμενα (ή να στείλετε DNS εγγραφές αν είναι own domain).
+            </p>
+          `,
+          unsubscribeToken: "admin-alert",
+        }),
+        fromName: "SGK System (Payments)",
+        fromEmail: "info@sgk.gr",
+        replyTo: customerEmail || "info@sgk.gr",
+      });
+
+      if (customerEmail) {
+        const custSubject = "Επιβεβαίωση Πληρωμής — Κατασκευή Ιστοσελίδας Ι.Κ.Ε. | SGK Digital";
+        await dispatchEmailWithFallback({
+          to: customerEmail,
+          subject: custSubject,
+          html: buildProfessionalEmailHtml({
+            businessName: fieldCompany,
+            subject: custSubject,
+            bodyHtml: `
+              <h2 style="color:#0f172a;font-size:20px;font-weight:800;margin:0 0 12px 0;">
+                Σας ευχαριστούμε! Η πληρωμή σας επιβεβαιώθηκε.
+              </h2>
+              <p style="font-size:14.5px;color:#334155;line-height:1.6;">
+                Λάβαμε επιτυχώς την πληρωμή ποσού <strong>${amountPaid} €</strong> για το πακέτο <strong>${planLabel}</strong>.
+              </p>
+              <div style="background:#f0f4ff;border-left:4px solid #3b5bdb;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:14px;color:#1e293b;line-height:1.6;">
+                <strong>Επόμενα βήματα:</strong><br/>
+                • Η ομάδα μας ξεκινά άμεσα την προετοιμασία της ιστοσελίδας σας (παράδοση εντός <strong>24 ωρών</strong>).<br/>
+                • Αν θέλετε να ανεβάσουμε δικό σας λογότυπο, εικόνες ή κείμενα, απαντήστε απλά σε αυτό το email.<br/>
+                • Το νόμιμο τιμολόγιο θα αποσταλεί στο παρόν email.
+              </div>
+              <p style="font-size:13.5px;color:#475569;line-height:1.5;">
+                Για οποιαδήποτε απορία καλέστε μας στο <strong>211 114 0013</strong> ή στο <strong>6999 524 389</strong>.
+              </p>
+            `,
+            unsubscribeToken: "stripe-receipt",
+          }),
+          fromName: "SGK Digital",
+          fromEmail: "info@sgk.gr",
+          replyTo: "info@sgk.gr",
+        });
+      }
+
+      return NextResponse.json({ received: true, orderType });
+    }
+
     const clientId = session.metadata?.clientId || session.client_reference_id;
     const domain = session.metadata?.domain || "";
     const company = session.metadata?.company || "Πελάτης";
